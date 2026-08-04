@@ -2,38 +2,31 @@
 
 ## Overview
 
-ord0 is structured as a layered protocol with four core modules operating on top of a shared verification layer.
+ord0 is an ERC-20 token on Robinhood Chain issued through a bonding curve deployed as a Uniswap v4 hook.
 
-## Modules
+## Components
 
-### curve-core
+### Uniswap v4 Hook
 
-The mathematical foundation. Implements bonding curve functions, computes issuance parameters from first principles, and generates proofs that the curve satisfies required invariants.
+The sole minter and burner. Set at deployment, locked permanently. Handles:
 
-### issuance
+- Minting: accepts ETH, computes curve price, mints ord0
+- Burning: accepts ord0, computes inverse curve price, returns ETH
+- Fee collection: 0.3% on each side of every mint and burn
 
-Handles token minting and burning against the bonding curve. Ensures supply changes follow the proven curve exactly.
+### Reserve Pool
 
-### revenue
+ETH deposited at mint time. Only exits via burns at the inverse curve price. No admin withdrawal, no emergency function.
 
-Distributes protocol revenue to participants based on epoch boundaries. Routing follows the curve — no operator discretion.
+### Revenue Distribution
 
-### registry
+- 50% creator
+- 30% stakers (yield in SOL, hourly)
+- 20% burn
 
-Stores proven curves and their parameters. Each curve is keyed by its proof hash. Once registered, parameters cannot be modified.
+## Invariants
 
-## Verification layer
-
-Every state transition passes through the verification layer before execution. This layer checks:
-
-- Curve invariants hold after the proposed state change
-- Proofs are valid and match the registered curve
-- Supply bounds are respected
-- Revenue distribution sums correctly
-
-## Design principles
-
-1. **No admin keys.** Once deployed, no address has special privileges.
-2. **No upgradability.** The contracts are immutable. New versions deploy as new instances.
-3. **No oracle dependency.** Price is determined by the curve, not by an external feed.
-4. **Atomic transitions.** Every operation either fully completes or fully reverts.
+1. **Reserve backing.** Every token has a corresponding ETH deposit on-chain.
+2. **Monotonic pricing.** Each mint costs more than the last.
+3. **No privilege.** No admin key, no pause, no upgrade path.
+4. **Atomic settlement.** Mint or burn fully completes or fully reverts.

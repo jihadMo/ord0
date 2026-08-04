@@ -1,50 +1,27 @@
 # Invariants
 
-## Core protocol invariants
+## Reserve adequacy
 
-These invariants hold at all times, enforced on-chain:
-
-### 1. Reserve adequacy
+The contract always holds enough ETH to buy back every outstanding token at the curve price.
 
 ```
 reserve_balance >= integral(curve, 0, current_supply)
 ```
 
-The contract always holds enough collateral to buy back every outstanding token at the curve price.
+## Supply ordering
 
-### 2. Supply consistency
+Each mint occupies a unique position on the curve. The supply is a well-ordered set — no reordering is possible.
 
-```
-total_supply == sum(all_balances)
-```
+## No privilege
 
-Token supply equals the sum of all holder balances. No tokens exist outside tracked balances.
+No address has admin, pause, upgrade, or withdrawal rights on the hook or token contract. The 0.3% fee stays in the hook permanently.
 
-### 3. Price monotonicity
+## Atomic settlement
 
-```
-for all s1 < s2: curve(s1) <= curve(s2)
-```
+Every mint or burn either fully completes or fully reverts. There is no partial state.
 
-Price never decreases as supply increases.
+## Anti-gaming
 
-### 4. Atomic settlement
-
-```
-if mint succeeds: supply_after == supply_before + amount AND reserve_after == reserve_before + cost
-if mint reverts: supply_after == supply_before AND reserve_after == reserve_before
-```
-
-State changes are atomic. Partial execution is impossible.
-
-### 5. Fee conservation
-
-```
-total_fees_collected == sum(all_fee_distributions) + undistributed_fees
-```
-
-Fees are never created or destroyed, only routed.
-
-## Verification
-
-Each invariant is checked as a require statement in the corresponding contract function. If any check fails, the entire transaction reverts.
+- Single mint capped at 5 ETH.
+- Burning in the same block as your last mint reverts.
+- Genesis jitter (first 100 blocks): random 0.9–1.1x multiplier on mint amount.

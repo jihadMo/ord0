@@ -3,156 +3,155 @@
 </p>
 
 <p align="center">
-  <strong>Autonomous cryptographic research, no operator required.</strong>
+  <strong>every ordered set begins at zero.</strong>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
+  <a href="#"><img src="https://img.shields.io/badge/chain-robinhood-5865f2.svg" alt="Robinhood Chain" /></a>
   <a href="#"><img src="https://img.shields.io/badge/solidity-%5E0.8.24-363636.svg" alt="Solidity" /></a>
-  <a href="#"><img src="https://img.shields.io/badge/typescript-5.x-3178c6.svg" alt="TypeScript" /></a>
-  <a href="#"><img src="https://img.shields.io/badge/status-research-blueviolet.svg" alt="Research" /></a>
+  <a href="#"><img src="https://img.shields.io/badge/uniswap-v4_hook-ff007a.svg" alt="Uniswap v4" /></a>
   <a href="https://ord0-dusky.vercel.app"><img src="https://img.shields.io/badge/website-live-brightgreen.svg" alt="Website" /></a>
 </p>
 
 ---
 
-[What it does](#what-it-does) · [How it works](#how-it-works) · [Papers](#papers) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Roadmap](#roadmap)
+[What is ord0](#what-is-ord0) · [Curve math](#curve-math) · [How it works](#how-it-works) · [Constraints](#constraints) · [Papers](#papers) · [Website](#website)
 
-## What it does
+## What is ord0
 
-Token issuance is either manual and arbitrary, or automated and fragile. Every project that designs its own bonding curve builds its own way to break.
+ord0 is an ERC-20 on Robinhood Chain. It is issued through a bonding curve deployed as a Uniswap v4 hook. There is no team treasury, no premine, no foundation allocation, no insider round. The curve is the schedule; the smart contract enforces it.
 
-ord0 is the layer underneath. It applies autonomous computation to ordinal cryptography — provable issuance curves, immutable parameters, operator-free architecture. It does three things and nothing else.
+An ordinal number is a position in a well-ordered set. The first ordinal, 0, is the empty set ∅. Each mint occupies a unique position on the curve, inherits the cost of all prior mints, and cannot be reordered. The supply is a well-ordered set. The contract enforces the ordering.
 
-**Provable bonding curves.** The issuance function is derived from first principles, not chosen by a founder. Parameters are computed once, published, and locked. There is no admin key, no governance vote, no upgrade path that changes the curve after deployment.
+There is no admin key, no emergency function, no upgrade path. If everyone who built this disappeared tonight, the contract would run tomorrow against the same rules and the same prices.
 
-**Autonomous revenue distribution.** Protocol revenue flows to participants through on-chain mechanisms that require no operator. Distribution follows the curve — not a multisig, not a DAO vote, not a quarterly decision by a team.
+## Curve math
 
-**Immutable security invariants.** Every state transition is bounded by mathematical invariants that are verified on-chain. The protocol cannot enter a state that violates its own rules, regardless of market conditions or adversarial input.
+Issuance happens through one contract — a Uniswap v4 hook on Robinhood Chain, set as the only minter at deployment and locked there.
 
-ord0 is not an exchange, not a launchpad, and not a yield aggregator. It holds no discretionary authority over funds and takes no view on price.
+```
+minted supply at cumulative ether e:
+  q(e) = K · (1 − e^(−e/S))       K = 21,000,000    S = 500 ether
+
+price per token at position e:
+  p(e) = (S / K) · e^(e/S)
+
+ether owed for burning amount b from current supply q:
+  Δe(q, b) = S · ln((K − q + b) / (K − q))
+```
+
+The curve is asymptotic — reachable supply is bounded around 20.5M ord0. Anything past ~2,302 cumulative ether is theoretical. Mint price grows exponentially: each new mint costs more than the last. Eventually the marginal cost exceeds the market price and minting halts on its own. Burns continue to redeem against the reserve.
 
 ## How it works
 
 ```
-researcher publishes a paper
+buyer sends ether
         │
-        ├── prove(curve, params) ──────► curve stored, nothing moves yet
-        │                                       │
-        │                                       ▼
-        │                                 deploy(id)
-        │                                       │
-        │                      ┌────────────────┴────────────────┐
-        │                      ▼                                 ▼
-        │              issuance leg                    reserve leg
-        │              tokens minted                   collateral locked
-        │                      └────────────────┬────────────────┘
-        │                                       ▼
-        │                            both legs land, or neither does
+        ▼
+  uniswap v4 hook
         │
-        └── many curves ──► aggregate() ──► distributeRevenue(epoch)
-                                                    │
-                                                    ▼
-                                      one net distribution per participant
+        ├── ether ──► reserve pool (locked forever)
+        │
+        ├── 0.3% ──► protocol fee (non-extractable)
+        │
+        └── ord0 tokens minted to buyer
+                at curve price p(e)
+
+burn flow (reverse):
+
+holder sends ord0
+        │
+        ▼
+  uniswap v4 hook
+        │
+        ├── ord0 burned
+        │
+        ├── 0.3% ──► protocol fee
+        │
+        └── ether returned to holder
+                at inverse curve price
 ```
 
-Proving and deploying are separate steps on purpose. A researcher proves the curve properties off-chain, which is cheap and moves nothing. Deployment can then be triggered by anyone once the proof is verified, and the immutability window on the parameters bounds how long that can take.
+Mint deposits ether into the curve's reserve pool. Burn redeems against that pool. The pool grows monotonically when net mints exceed net burns. The reserve only moves out via burns priced by the inverse curve.
+
+There is no token without a corresponding ether deposit on-chain. The reserve is the proof. The ordering is the guarantee.
+
+## Constraints
+
+Three constraints keep the curve hard to game:
+
+| Constraint | Rule |
+|------------|------|
+| **Mint cap** | A single mint is capped at 5 ETH |
+| **Flash loan protection** | Burning in the same block as your last mint reverts |
+| **Genesis jitter** | First 100 blocks: every mint gets a random 0.9–1.1x multiplier — a tax on bots |
+
+## Revenue
+
+```
+protocol fee split:
+  50%  ──► creator
+  30%  ──► stakers (yield in SOL, hourly distribution)
+  20%  ──► burn
+```
+
+Stakers can withdraw anytime. Distribution is recalculated hourly.
 
 ## Papers
 
-The research behind ord0 is published as a series of papers across five areas:
+26 research papers across five areas:
 
-| Area | Papers |
-|------|--------|
-| **Bonding Curve Mechanics** | Provable Issuance Curves, Autonomous Market Invariants, Liquidity Depth Analysis, Reserve Ratio Optimization, Dynamic Fee Structures, Curve Composition Theory |
-| **Protocol Architecture** | Immutable Parameter Derivation, Operator-Free Deployment, State Transition Verification, Cross-Chain Settlement, Modular Curve Registry |
-| **Issuance Theory** | Ordinal Cryptographic Primitives, Token Supply Dynamics, Inflation-Resistant Models, Deterministic Minting, Supply Cap Proofs |
-| **Revenue Distribution** | Autonomous Revenue Channels, Epoch-Based Distribution, Participant-Weighted Allocation, Fee Accumulator Design, Revenue Curve Coupling |
-| **Security & Invariants** | Formal Invariant Verification, Attack Surface Analysis, Economic Security Bounds, Oracle-Free Price Discovery, Governance Minimization Proofs |
+| Area | Count |
+|------|-------|
+| Bonding curve mechanics | 6 |
+| Protocol architecture | 5 |
+| Issuance theory | 5 |
+| Revenue distribution | 5 |
+| Security & invariants | 5 |
 
-All papers are available at [ord0-dusky.vercel.app/papers.html](https://ord0-dusky.vercel.app/papers.html).
+Read them at [ord0-dusky.vercel.app/papers.html](https://ord0-dusky.vercel.app/papers.html).
 
-## Architecture
+## Website
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                        ord0 protocol                     │
-├──────────────┬──────────────┬──────────────┬────────────┤
-│  curve-core  │  issuance    │  revenue     │  registry  │
-│              │              │              │            │
-│  bonding     │  mint/burn   │  epoch       │  curve     │
-│  curve math  │  mechanics   │  distribution│  catalog   │
-│  invariant   │  supply      │  fee         │  proof     │
-│  proofs      │  management  │  routing     │  storage   │
-├──────────────┴──────────────┴──────────────┴────────────┤
-│                     verification layer                   │
-│          on-chain invariant checks, proof validation     │
-├─────────────────────────────────────────────────────────┤
-│                       EVM runtime                        │
-└─────────────────────────────────────────────────────────┘
-```
-
-## Quickstart
-
-```bash
-git clone https://github.com/ord0-protocol/ord0.git
-cd ord0
-
-# browse research papers
-open papers/
-
-# view the website locally
-python -m http.server 8000
-# then visit http://localhost:8000
-
-# run invariant checks (coming soon)
-# cd contracts && forge test
-```
+| Page | Description |
+|------|-------------|
+| [Landing](https://ord0-dusky.vercel.app) | Main page with featured papers |
+| [Research](https://ord0-dusky.vercel.app/research.html) | Full research index |
+| [Papers](https://ord0-dusky.vercel.app/papers.html) | Downloadable PDFs |
+| [Whitepaper](https://ord0-dusky.vercel.app/whitepaper.html) | Technical whitepaper |
+| [Agent](https://ord0-dusky.vercel.app/agent.html) | AI research assistant |
+| [Earn](https://ord0-dusky.vercel.app/earn.html) | Staking & revenue dashboard |
 
 ## Project structure
 
 ```
 ord0/
-├── assets/           # brand assets and diagrams
-├── papers/           # published research PDFs
-├── research/         # supplementary research data
-├── api/              # API endpoints
-├── contracts/        # smart contracts (planned)
-├── docs/             # protocol documentation
-│   ├── architecture.md
-│   ├── bonding-curves.md
-│   └── invariants.md
+├── papers/           # 26 research PDFs
+├── research/         # individual research pages
+├── api/              # serverless endpoints
+├── docs/             # technical documentation
+├── assets/           # brand assets
 ├── index.html        # landing page
-├── papers.html       # research papers listing
-├── research.html     # research overview
+├── papers.html       # paper browser
+├── research.html     # research index
 ├── whitepaper.html   # whitepaper
-├── agent.html        # autonomous agent
-├── earn.html         # revenue distribution
+├── agent.html        # AI research agent
+├── earn.html         # staking dashboard
 ├── styles.css        # shared styles
 ├── script.js         # site logic
 └── menu.js           # navigation
 ```
 
-## Roadmap
+## Contracts
 
-- [x] Research paper series (26 papers across 5 domains)
-- [x] Protocol website and paper browser
-- [x] Bonding curve mathematical framework
-- [ ] Solidity reference implementation
-- [ ] Formal verification of core invariants
-- [ ] SDK and CLI tooling
-- [ ] Testnet deployment
-- [ ] Security audit
-- [ ] Mainnet launch
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-## Security
-
-See [SECURITY.md](SECURITY.md) for the disclosure policy.
+```
+token:          tbd
+hook:           tbd
+manager:        robinhood chain PoolManager
+genesis block:  tbd
+```
 
 ## License
 
-[MIT](LICENSE) — see the license file for details.
+[MIT](LICENSE)

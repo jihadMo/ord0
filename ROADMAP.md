@@ -1,39 +1,23 @@
 # Roadmap
 
-## Phase 1 — Research foundation (complete)
+## Phase 1 — Research (complete)
 
-- [x] Bonding curve mechanics paper series
-- [x] Protocol architecture paper series
-- [x] Issuance theory paper series
-- [x] Revenue distribution paper series
-- [x] Security and invariants paper series
-- [x] Protocol website and paper browser
+- [x] Bonding curve mechanics papers
+- [x] Issuance theory papers
+- [x] Revenue distribution papers
+- [x] Security & invariants papers
+- [x] Website with paper browser and AI agent
 
-## Phase 2 — Reference implementation
+## Phase 2 — Contracts
 
-- [ ] Solidity contracts for core bonding curve
-- [ ] Issuance and burn mechanics
-- [ ] Revenue distribution engine
-- [ ] Curve registry and proof storage
-- [ ] Unit and integration test suites
+- [ ] Uniswap v4 hook (sole minter/burner)
+- [ ] ERC-20 token deployment
+- [ ] Staking and revenue distribution
+- [ ] Testnet on Robinhood Chain
 
-## Phase 3 — Verification and tooling
+## Phase 3 — Launch
 
-- [ ] Formal verification of invariants
-- [ ] TypeScript SDK for curve interaction
-- [ ] CLI for curve inspection and simulation
-- [ ] Documentation site
-
-## Phase 4 — Testnet
-
-- [ ] Deploy to testnet
-- [ ] End-to-end testing against live chain
-- [ ] Community testing program
-- [ ] Bug bounty
-
-## Phase 5 — Production
-
-- [ ] Security audit by external firm
+- [ ] Security audit
 - [ ] Mainnet deployment
-- [ ] SDK and CLI stable release
-- [ ] Cross-chain expansion
+- [ ] Contract verification
+- [ ] Earn page live with real data

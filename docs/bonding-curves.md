@@ -1,34 +1,43 @@
-# Bonding curves
+# Bonding Curve
 
-## Definition
+## Issuance formula
 
-A bonding curve is a mathematical function that defines the relationship between token supply and token price. In ord0, the curve is not chosen — it is derived from a set of constraints and proven to satisfy required invariants before deployment.
+```
+q(e) = K · (1 − e^(−e/S))
+
+K = 21,000,000 (max supply)
+S = 500 ETH (scale parameter)
+```
+
+## Pricing
+
+```
+p(e) = (S / K) · e^(e/S)
+```
+
+Price per token at cumulative ether position `e`. Grows exponentially — each mint costs more than the last.
+
+## Burn redemption
+
+```
+Δe(q, b) = S · ln((K − q + b) / (K − q))
+```
+
+Ether returned when burning `b` tokens from current supply `q`.
 
 ## Properties
 
-Every ord0 bonding curve must satisfy:
+- **Asymptotic supply.** Reachable supply bounded at ~20.5M ord0.
+- **Exponential price.** Past ~2,302 cumulative ETH, minting becomes impractical.
+- **Self-deprecating.** Minting halts naturally when cost exceeds market price.
+- **Reserve-backed.** Every token has ETH in the reserve pool.
 
-1. **Monotonicity.** Price is non-decreasing as a function of supply.
-2. **Continuity.** No discontinuous jumps in price.
-3. **Bounded reserves.** The integral of the curve (total reserves) is bounded for any finite supply.
-4. **Reversibility.** Burning tokens returns collateral according to the same curve.
+## Fees
 
-## Curve families
+0.3% protocol fee on each side of every mint and burn. Stays in the hook permanently. Cannot be withdrawn, governed, or redirected.
 
-The research papers explore several curve families:
+## Constraints
 
-- **Polynomial curves** — `P(s) = a * s^n + b`
-- **Logarithmic curves** — `P(s) = a * ln(s + 1) + b`
-- **Sigmoid curves** — `P(s) = L / (1 + e^(-k(s - s0)))`
-- **Composite curves** — piecewise combinations with smooth transitions
-
-## Parameter derivation
-
-Parameters are not free variables. They are derived from:
-
-- Target supply cap
-- Desired reserve ratio at equilibrium
-- Minimum and maximum price bounds
-- Fee structure requirements
-
-The derivation process is deterministic — the same constraints always produce the same parameters.
+- Mint cap: 5 ETH per transaction.
+- Same-block burn revert: flash loan protection.
+- Genesis jitter: 0.9–1.1x random multiplier for first 100 blocks.
