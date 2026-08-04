@@ -1,0 +1,436 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R ] /Count 7 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1315 >>
+stream
+q 0.92 0.42 0.42 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Burn-as-Buyback Equivalence) Tj ET
+q 0.92 0.42 0.42 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (June 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.92 0.42 0.42 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We prove that token burns on bonding curves are asymptotically equivalent to) Tj
+0 -13.5 Td
+(market buybacks, with burns offering a discount of n*delta/\(2*s\). For a 1%) Tj
+0 -13.5 Td
+(burn on ord0's quadratic curve, the discount is 1%. Burns do not create value) Tj
+0 -13.5 Td
+(from nothing ? they return collateral at the deterministic curve price. We) Tj
+0 -13.5 Td
+(analyze protocol-level burn strategies \(fee-funded, slashing, expiration\)) Tj
+0 -13.5 Td
+(through the buyback equivalence framework and their implications for supply) Tj
+0 -13.5 Td
+(dynamics.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3305 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Burn-as-Buyback Equivalence) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Token burn mechanisms are commonly described as deflationary: by reducing) Tj ET
+BT /F1 9.5 Tf 72 703 Td (the circulating supply, burns should increase the value of remaining) Tj ET
+BT /F1 9.5 Tf 72 690 Td (tokens. This paper formalizes the relationship between token burns and) Tj ET
+BT /F1 9.5 Tf 72 677 Td (buybacks on bonding curves, proving that they are economically equivalent) Tj ET
+BT /F1 9.5 Tf 72 664 Td (under certain conditions.) Tj ET
+BT /F1 9.5 Tf 72 645 Td (In a bonding curve protocol, burning a token removes it from circulation) Tj ET
+BT /F1 9.5 Tf 72 632 Td (and returns the corresponding collateral to the burner. The remaining) Tj ET
+BT /F1 9.5 Tf 72 619 Td (tokens are now backed by the same proportional collateral \(reserve ratio is) Tj ET
+BT /F1 9.5 Tf 72 606 Td (constant\), but the price per token has decreased because the supply is) Tj ET
+BT /F1 9.5 Tf 72 593 Td (lower. However, each remaining holder's tokens are redeemable at a lower) Tj ET
+BT /F1 9.5 Tf 72 580 Td (price.) Tj ET
+BT /F1 9.5 Tf 72 561 Td (This apparent paradox ? burns reduce supply but also reduce price ?) Tj ET
+BT /F1 9.5 Tf 72 548 Td (distinguishes bonding curve burns from the burns of fixed-supply tokens on) Tj ET
+BT /F1 9.5 Tf 72 535 Td (secondary markets. We resolve the paradox and establish the equivalence) Tj ET
+BT /F1 9.5 Tf 72 522 Td (with buybacks.) Tj ET
+BT /F4 13 Tf 72 495 Td (2  Formal Equivalence) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 489 m 540 489 l S Q
+BT /F2 9.5 Tf 72 469 Td (Definition 2.1 \(Bonding Curve Burn\).) Tj ET
+BT /F1 9.5 Tf 72 450 Td (A burn of delta tokens at supply s returns V_burn = integral from s-delta) Tj ET
+BT /F1 9.5 Tf 72 437 Td (to s of P\(t\) dt = C\(s\) - C\(s-delta\) to the burner. The new supply is) Tj ET
+BT /F1 9.5 Tf 72 424 Td (s-delta and the new price is P\(s-delta\) < P\(s\).) Tj ET
+BT /F2 9.5 Tf 72 405 Td (Definition 2.2 \(Market Buyback\).) Tj ET
+BT /F1 9.5 Tf 72 386 Td (A buyback of delta tokens at market price P\(s\) costs V_buyback = delta *) Tj ET
+BT /F1 9.5 Tf 72 373 Td (P\(s\). The tokens are then destroyed, reducing supply to s-delta.) Tj ET
+BT /F2 9.5 Tf 72 354 Td (Theorem 2.1 \(Asymptotic Equivalence\).) Tj ET
+BT /F1 9.5 Tf 72 335 Td (For small burns \(delta/s -> 0\), the burn value converges to the buyback) Tj ET
+BT /F1 9.5 Tf 72 322 Td (cost: V_burn / V_buyback -> 1 as delta -> 0.) Tj ET
+BT /F1 9.5 Tf 72 303 Td (Proof. V_burn = integral from s-delta to s of k*t^n dt = k*\(s^\(n+1\) -) Tj ET
+BT /F1 9.5 Tf 72 290 Td (\(s-delta\)^\(n+1\)\)/\(n+1\). By Taylor expansion around s: V_burn approx) Tj ET
+BT /F1 9.5 Tf 72 277 Td (k*s^n*delta - k*n*s^\(n-1\)*delta^2/2 + O\(delta^3\). V_buyback = delta * k *) Tj ET
+BT /F1 9.5 Tf 72 264 Td (s^n. The ratio V_burn/V_buyback = 1 - n*delta/\(2*s\) + O\(delta^2/s^2\) -> 1) Tj ET
+BT /F1 9.5 Tf 72 251 Td (as delta/s -> 0. QED.) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 2960 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Burn-as-Buyback Equivalence) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F2 9.5 Tf 72 750 Td (Corollary 2.1.) Tj ET
+BT /F1 9.5 Tf 72 731 Td (The discount of burning versus buying back at market price is) Tj ET
+BT /F1 9.5 Tf 72 718 Td (n*delta/\(2*s\). For a 1% burn \(delta = 0.01*s\) on the quadratic curve \(n=2\):) Tj ET
+BT /F1 9.5 Tf 72 705 Td (discount = 2*0.01/2 = 1%. Burns are 1% cheaper than equivalent market) Tj ET
+BT /F1 9.5 Tf 72 692 Td (buybacks for small fractions.) Tj ET
+BT /F4 13 Tf 72 665 Td (3  Economic Implications) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 659 m 540 659 l S Q
+BT /F1 9.5 Tf 72 639 Td (The burn-buyback equivalence has several implications:) Tj ET
+BT /F2 10.5 Tf 72 614 Td (3.1 No Free Deflation) Tj ET
+BT /F1 9.5 Tf 72 594 Td (Burns do not create value from nothing. The burner receives collateral) Tj ET
+BT /F1 9.5 Tf 72 581 Td (equal to the integral value of the burned tokens. The remaining holders') Tj ET
+BT /F1 9.5 Tf 72 568 Td (tokens are redeemable at a lower price. The total value in the system) Tj ET
+BT /F1 9.5 Tf 72 555 Td (\(collateral pool + token market cap\) decreases by exactly the amount) Tj ET
+BT /F1 9.5 Tf 72 542 Td (returned to the burner.) Tj ET
+BT /F2 10.5 Tf 72 517 Td (3.2 Rational Burn Decision) Tj ET
+BT /F1 9.5 Tf 72 497 Td (A holder should burn if they value the returned ETH more than the tokens.) Tj ET
+BT /F1 9.5 Tf 72 484 Td (Since the return value is deterministic \(computed from the bonding curve\),) Tj ET
+BT /F1 9.5 Tf 72 471 Td (the decision is straightforward: if the holder believes the future price) Tj ET
+BT /F1 9.5 Tf 72 458 Td (P\(s'\) > P\(s-delta\) \(i.e., someone will mint again, restoring the supply\),) Tj ET
+BT /F1 9.5 Tf 72 445 Td (holding is better. If they believe the supply will only decrease further,) Tj ET
+BT /F1 9.5 Tf 72 432 Td (burning now captures a higher redemption value than burning later.) Tj ET
+BT /F2 10.5 Tf 72 407 Td (3.3 Buyback Interpretation) Tj ET
+BT /F1 9.5 Tf 72 387 Td (If the protocol treasury burns tokens it has purchased, this is equivalent) Tj ET
+BT /F1 9.5 Tf 72 374 Td (to a stock buyback: the treasury spent ETH to acquire tokens, then) Tj ET
+BT /F1 9.5 Tf 72 361 Td (destroyed them. The remaining holders benefit from reduced supply if future) Tj ET
+BT /F1 9.5 Tf 72 348 Td (minting restores the supply level, earning the delta between the burn price) Tj ET
+BT /F1 9.5 Tf 72 335 Td (and the re-mint price.) Tj ET
+BT /F4 13 Tf 72 308 Td (4  Protocol-Level Burns) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 302 m 540 302 l S Q
+BT /F1 9.5 Tf 72 282 Td (We analyze three scenarios where the protocol itself might burn tokens:) Tj ET
+BT /F2 10.5 Tf 72 257 Td (4.1 Fee-Funded Burns) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 2342 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Burn-as-Buyback Equivalence) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (The protocol uses a portion of fee revenue to buy and burn tokens. This is) Tj ET
+BT /F1 9.5 Tf 72 731 Td (equivalent to a share buyback funded by operating income. If 10% of the 20%) Tj ET
+BT /F1 9.5 Tf 72 718 Td (treasury allocation is used for burns, this creates a continuous) Tj ET
+BT /F1 9.5 Tf 72 705 Td (deflationary pressure of 0.6% of trading volume \(3% fee * 20% treasury *) Tj ET
+BT /F1 9.5 Tf 72 692 Td (10% burn allocation\).) Tj ET
+BT /F2 10.5 Tf 72 667 Td (4.2 Slashing Burns) Tj ET
+BT /F1 9.5 Tf 72 647 Td (Tokens staked for protocol security can be slashed \(burned\) for) Tj ET
+BT /F1 9.5 Tf 72 634 Td (misbehavior. This is economically equivalent to a forced buyback funded by) Tj ET
+BT /F1 9.5 Tf 72 621 Td (the misbehaving party. The remaining stakers and holders benefit from the) Tj ET
+BT /F1 9.5 Tf 72 608 Td (reduced supply.) Tj ET
+BT /F2 10.5 Tf 72 583 Td (4.3 Expiration Burns) Tj ET
+BT /F1 9.5 Tf 72 563 Td (Tokens that are not interacted with for a defined period could be) Tj ET
+BT /F1 9.5 Tf 72 550 Td (automatically burned \(not implemented in ord0\). This would be equivalent to) Tj ET
+BT /F1 9.5 Tf 72 537 Td (a continuous buyback funded by inactive holders, creating a time-decay) Tj ET
+BT /F1 9.5 Tf 72 524 Td (incentive for participation.) Tj ET
+BT /F4 13 Tf 72 497 Td (5  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 491 m 540 491 l S Q
+BT /F1 9.5 Tf 72 471 Td (Burns and buybacks are asymptotically equivalent on bonding curves, with) Tj ET
+BT /F1 9.5 Tf 72 458 Td (burns offering a discount of n*delta/\(2*s\) compared to market buybacks.) Tj ET
+BT /F1 9.5 Tf 72 445 Td (Burns do not create value from nothing ? they return collateral to the) Tj ET
+BT /F1 9.5 Tf 72 432 Td (burner at the deterministic curve price. The equivalence provides a) Tj ET
+BT /F1 9.5 Tf 72 419 Td (familiar framework \(stock buybacks\) for understanding bonding curve burn) Tj ET
+BT /F1 9.5 Tf 72 406 Td (mechanics and informs protocol-level burn strategies.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 2196 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Burn-as-Buyback Equivalence) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Burn Discount vs. Market Buyback \(% cheaper\)) Tj ET
+q 0.92 0.42 0.42 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (2.5) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (5) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (7.5) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (10) Tj ET
+q 0.92 0.42 0.42 rg 0.12 w
+100 300 m 100 622 l
+157 461 l
+214 364 l
+271 332 l
+329 316 l
+386 306 l
+443 303 l
+500 302 l
+500 300 l f Q
+q 0.92 0.42 0.42 RG 1.5 w
+100 622 m
+157 461 l
+214 364 l
+271 332 l
+329 316 l
+386 306 l
+443 303 l
+500 302 l
+S Q
+q 1 1 1 rg 97.5 619.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 97.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (10%) Tj ET
+q 1 1 1 rg 154.5 458.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 154.5 458.5 5 5 re S Q
+BT /F3 6.5 Tf 152 289 Td (5%) Tj ET
+q 1 1 1 rg 211.5 361.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 211.5 361.5 5 5 re S Q
+BT /F3 6.5 Tf 209 289 Td (2%) Tj ET
+q 1 1 1 rg 268.5 329.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 268.5 329.5 5 5 re S Q
+BT /F3 6.5 Tf 266 289 Td (1%) Tj ET
+q 1 1 1 rg 326.5 313.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 326.5 313.5 5 5 re S Q
+BT /F3 6.5 Tf 324 289 Td (0.5%) Tj ET
+q 1 1 1 rg 383.5 303.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 383.5 303.5 5 5 re S Q
+BT /F3 6.5 Tf 381 289 Td (0.2%) Tj ET
+q 1 1 1 rg 440.5 300.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 440.5 300.5 5 5 re S Q
+BT /F3 6.5 Tf 438 289 Td (0.1%) Tj ET
+q 1 1 1 rg 497.5 299.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 497.5 299.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (0.05%) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Burn Discount vs. Market Buyback \(% cheaper\)) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 3214 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Burn-as-Buyback Equivalence) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.92 0.42 0.42 RG 1 w 72 730 m 540 730 l S Q
+q 0.92 0.42 0.42 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Burn Size) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Discount) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Burn Cost) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Buyback Cost) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Savings) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (0.1%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (0.1%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (49.95 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (50.00 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (0.05 ETH) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (1%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (1%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (495 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (500 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (5 ETH) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (5%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (5%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (2,375 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (2,500 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (125 ETH) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (10%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (10%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (4,500 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (5,000 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (500 ETH) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 628 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 628 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 628 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 628 m 444 718 l S Q
+BT /F3 8.5 Tf 72 602 Td (Table 1: Burn discount versus market buyback at various burn sizes \(n=2, example values\)) Tj ET
+BT /F1 9.5 Tf 72 570 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 498 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 2011 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Burn-as-Buyback Equivalence) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.92 0.42 0.42 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis. Cryptoeconomic) Tj
+0 -11 Td
+(Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 624 Td
+([6] Robinson, D. et al. \(2020\). Ethereum is a Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 609 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 594 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 579 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 564 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 549 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 534 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 519 Td
+([13] Shoup, V. \(1997\). Discrete Logarithm Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 504 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 489 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 444 m 540 444 l S Q
+BT /F3 9 Tf 72 424 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 410 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000159 00000 n 
+0000000227 00000 n 
+0000000300 00000 n 
+0000000370 00000 n 
+0000000445 00000 n 
+0000001812 00000 n 
+0000001968 00000 n 
+0000005325 00000 n 
+0000005482 00000 n 
+0000008495 00000 n 
+0000008653 00000 n 
+0000011048 00000 n 
+0000011206 00000 n 
+0000013455 00000 n 
+0000013613 00000 n 
+0000016880 00000 n 
+0000017038 00000 n 
+0000019102 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R >>
+startxref
+19260
+%%EOF

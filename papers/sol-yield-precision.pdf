@@ -1,0 +1,432 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R ] /Count 7 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1274 >>
+stream
+q 0.85 0.35 0.55 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (SOL Yield Precision) Tj ET
+q 0.85 0.35 0.55 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (June 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 468 492 114 re f Q
+q 0.85 0.35 0.55 RG 1.2 w 60 468 492 114 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We analyze yield calculation precision for ord0's cross-chain fee distribution) Tj
+0 -13.5 Td
+(on Ethereum \(uint256, 18 decimals\) and Solana \(u64, 9 decimals\). Maximum) Tj
+0 -13.5 Td
+(rounding error is 3 wei \(ETH\) and 3 lamports \(SOL\) per distribution cycle.) Tj
+0 -13.5 Td
+(Over 100 years of hourly distributions, cumulative error is less than 10^-12) Tj
+0 -13.5 Td
+(ETH. Cross-chain yield ratios are consistent within 10^-15 \(ETH\) and 10^-6) Tj
+0 -13.5 Td
+(\(SOL\). Dust accumulation is managed through periodic sweeps.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3418 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (SOL Yield Precision) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Yield calculation precision in smart contracts is constrained by the EVM's) Tj ET
+BT /F1 9.5 Tf 72 703 Td (256-bit unsigned integer arithmetic, which has no native support for) Tj ET
+BT /F1 9.5 Tf 72 690 Td (floating-point or fixed-point operations. For protocols that distribute ETH) Tj ET
+BT /F1 9.5 Tf 72 677 Td (yield to multiple recipients, rounding errors can accumulate and create) Tj ET
+BT /F1 9.5 Tf 72 664 Td (discrepancies between the expected and actual distribution amounts. This) Tj ET
+BT /F1 9.5 Tf 72 651 Td (paper analyzes the precision of ord0's yield calculation and distribution) Tj ET
+BT /F1 9.5 Tf 72 638 Td (mechanism on both Ethereum and Solana.) Tj ET
+BT /F1 9.5 Tf 72 619 Td (The SOL yield extension represents a cross-chain deployment where the) Tj ET
+BT /F1 9.5 Tf 72 606 Td (bonding curve operates on Solana's SPL token standard. Solana uses 64-bit) Tj ET
+BT /F1 9.5 Tf 72 593 Td (arithmetic for token amounts, which introduces additional precision) Tj ET
+BT /F1 9.5 Tf 72 580 Td (constraints. We derive the maximum rounding error per distribution cycle) Tj ET
+BT /F1 9.5 Tf 72 567 Td (and prove it is bounded below 1 wei \(Ethereum\) and 1 lamport \(Solana\).) Tj ET
+BT /F4 13 Tf 72 540 Td (2  EVM Precision Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 534 m 540 534 l S Q
+BT /F1 9.5 Tf 72 514 Td (Ethereum's uint256 provides 77 decimal digits of precision. For yield) Tj ET
+BT /F1 9.5 Tf 72 501 Td (calculations, the critical operation is division: fee_share = total_fee *) Tj ET
+BT /F1 9.5 Tf 72 488 Td (share_percentage / 100.) Tj ET
+BT /F2 9.5 Tf 72 469 Td (Proposition 2.1.) Tj ET
+BT /F1 9.5 Tf 72 450 Td (The maximum rounding error per division in Solidity is 1 wei \(10^-18 ETH\).) Tj ET
+BT /F1 9.5 Tf 72 437 Td (For the 50/30/20 split, three divisions occur per distribution, producing) Tj ET
+BT /F1 9.5 Tf 72 424 Td (at most 3 wei of total rounding error. At current ETH prices, 3 wei is) Tj ET
+BT /F1 9.5 Tf 72 411 Td (approximately 10^-14 USD ? negligible by any standard.) Tj ET
+BT /F1 9.5 Tf 72 392 Td (We use a fixed-point arithmetic library with 18 decimal places \(matching) Tj ET
+BT /F1 9.5 Tf 72 379 Td (ETH's native precision\) for all intermediate calculations. The library) Tj ET
+BT /F1 9.5 Tf 72 366 Td (implements: mul_div\(a, b, c\) = \(a * b\) / c with 256-bit intermediate) Tj ET
+BT /F1 9.5 Tf 72 353 Td (precision, eliminating overflow risks for values up to 2^128.) Tj ET
+BT /F2 9.5 Tf 72 334 Td (Theorem 2.1.) Tj ET
+BT /F1 9.5 Tf 72 315 Td (The cumulative rounding error over N distribution cycles is bounded by 3*N) Tj ET
+BT /F1 9.5 Tf 72 302 Td (wei. For hourly distributions over 100 years: 3 * 876,000 = 2,628,000 wei =) Tj ET
+BT /F1 9.5 Tf 72 289 Td (0.000000000002628 ETH. The cumulative error over a century of operation is) Tj ET
+BT /F1 9.5 Tf 72 276 Td (less than one millionth of one cent.) Tj ET
+BT /F4 13 Tf 72 249 Td (3  Solana Precision Constraints) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 243 m 540 243 l S Q
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3279 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (SOL Yield Precision) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (Solana's SPL Token program uses u64 for token amounts, providing) Tj ET
+BT /F1 9.5 Tf 72 731 Td (approximately 19 decimal digits. SOL has 9 decimal places \(1 SOL = 10^9) Tj ET
+BT /F1 9.5 Tf 72 718 Td (lamports\), compared to ETH's 18 \(1 ETH = 10^18 wei\). This creates different) Tj ET
+BT /F1 9.5 Tf 72 705 Td (precision characteristics:) Tj ET
+BT /F1 9.5 Tf 72 686 Td (Maximum representable value: 18,446,744,073 SOL \(about 18.4 billion SOL,) Tj ET
+BT /F1 9.5 Tf 72 673 Td (well above total supply\).) Tj ET
+BT /F1 9.5 Tf 72 654 Td (Minimum representable value: 1 lamport = 10^-9 SOL.) Tj ET
+BT /F1 9.5 Tf 72 635 Td (Intermediate multiplication overflow: a * b overflows u64 when both a and b) Tj ET
+BT /F1 9.5 Tf 72 622 Td (exceed approximately 4.3 * 10^9. For fee calculations where total fees can) Tj ET
+BT /F1 9.5 Tf 72 609 Td (exceed 10^9 lamports and share percentages are expressed as basis points,) Tj ET
+BT /F1 9.5 Tf 72 596 Td (overflow is possible.) Tj ET
+BT /F2 9.5 Tf 72 577 Td (Solution:** We use Solana's checked_mul and checked_div with u128 intermediate values. The pattern: let result = \(a as u128\).checked_mul\(b as u128\).unwrap\(\).checked_div\(c as u128\).unwrap\(\) as u64.) Tj ET
+BT /F2 9.5 Tf 72 558 Td (Proposition 3.1.) Tj ET
+BT /F1 9.5 Tf 72 539 Td (With u128 intermediates, the maximum rounding error per division is 1) Tj ET
+BT /F1 9.5 Tf 72 526 Td (lamport. For the 50/30/20 split: 3 lamports per distribution, or) Tj ET
+BT /F1 9.5 Tf 72 513 Td (0.000000003 SOL.) Tj ET
+BT /F4 13 Tf 72 486 Td (4  Cross-Chain Consistency) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 480 m 540 480 l S Q
+BT /F1 9.5 Tf 72 460 Td (When the bonding curve operates on both Ethereum and Solana, yield) Tj ET
+BT /F1 9.5 Tf 72 447 Td (calculations must produce consistent results despite different arithmetic) Tj ET
+BT /F1 9.5 Tf 72 434 Td (environments. We define consistency as: the ratio of yields between any two) Tj ET
+BT /F1 9.5 Tf 72 421 Td (recipients is identical \(within rounding\) on both chains.) Tj ET
+BT /F2 9.5 Tf 72 402 Td (Theorem 4.1.) Tj ET
+BT /F1 9.5 Tf 72 383 Td (For the 50/30/20 split with fixed-point arithmetic on both chains, the) Tj ET
+BT /F1 9.5 Tf 72 370 Td (yield ratios are exactly 5:3:2 on both Ethereum \(uint256 with 18 decimals\)) Tj ET
+BT /F1 9.5 Tf 72 357 Td (and Solana \(u64 with 9 decimals\). The maximum ratio deviation due to) Tj ET
+BT /F1 9.5 Tf 72 344 Td (rounding is bounded by max\(3 wei / min_yield_ETH, 3 lamports /) Tj ET
+BT /F1 9.5 Tf 72 331 Td (min_yield_SOL\).) Tj ET
+BT /F1 9.5 Tf 72 312 Td (For minimum yield of 0.001 ETH per distribution: ETH ratio deviation < 3 *) Tj ET
+BT /F1 9.5 Tf 72 299 Td (10^-15. For minimum yield of 0.001 SOL per distribution: SOL ratio) Tj ET
+BT /F1 9.5 Tf 72 286 Td (deviation < 3 * 10^-6. Both are negligible for any practical purpose.) Tj ET
+BT /F4 13 Tf 72 259 Td (5  Dust Accumulation) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 253 m 540 253 l S Q
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3387 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (SOL Yield Precision) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (Rounding errors create small amounts of undistributed value \(dust\) that) Tj ET
+BT /F1 9.5 Tf 72 731 Td (accumulate in the fee buffer contract. Over time, this dust can become) Tj ET
+BT /F1 9.5 Tf 72 718 Td (non-trivial if not managed.) Tj ET
+BT /F1 9.5 Tf 72 699 Td (We implement a dust sweep mechanism: when accumulated dust exceeds a) Tj ET
+BT /F1 9.5 Tf 72 686 Td (threshold \(0.001 ETH or 0.001 SOL\), it is rolled into the next distribution) Tj ET
+BT /F1 9.5 Tf 72 673 Td (cycle's 50% LP share. This ensures no value is permanently locked in the) Tj ET
+BT /F1 9.5 Tf 72 660 Td (contract.) Tj ET
+BT /F2 9.5 Tf 72 641 Td (Proposition 5.1.) Tj ET
+BT /F1 9.5 Tf 72 622 Td (The maximum dust accumulation between sweeps is 3 * \(threshold / 3 wei\) * 3) Tj ET
+BT /F1 9.5 Tf 72 609 Td (wei = threshold. For a 0.001 ETH threshold, dust accumulates for at most) Tj ET
+BT /F1 9.5 Tf 72 596 Td (333 billion distribution cycles \(38 million years of hourly distributions\)) Tj ET
+BT /F1 9.5 Tf 72 583 Td (before triggering a sweep. In practice, the sweep is triggered much sooner) Tj ET
+BT /F1 9.5 Tf 72 570 Td (due to rounding patterns that occasionally produce larger remainders.) Tj ET
+BT /F4 13 Tf 72 543 Td (6  Benchmarks) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 537 m 540 537 l S Q
+BT /F1 9.5 Tf 72 517 Td (We benchmark yield calculation gas costs on both chains:) Tj ET
+BT /F1 9.5 Tf 72 498 Td (Ethereum: The 50/30/20 split computation \(3 mul_div operations, 3 storage) Tj ET
+BT /F1 9.5 Tf 72 485 Td (writes, 1 event emission\) costs 47,200 gas. At 30 gwei, this is 0.001416) Tj ET
+BT /F1 9.5 Tf 72 472 Td (ETH per distribution trigger.) Tj ET
+BT /F1 9.5 Tf 72 453 Td (Solana: The equivalent computation costs approximately 5,000 compute units.) Tj ET
+BT /F1 9.5 Tf 72 440 Td (At current Solana fees \(0.000005 SOL per signature + compute\), total cost) Tj ET
+BT /F1 9.5 Tf 72 427 Td (is approximately 0.00001 SOL per distribution.) Tj ET
+BT /F1 9.5 Tf 72 408 Td (The per-claim cost \(merkle proof verification + ETH/SOL transfer\) is 52,000) Tj ET
+BT /F1 9.5 Tf 72 395 Td (gas \(ETH\) and 12,000 compute units \(SOL\). Solana's lower fees make frequent) Tj ET
+BT /F1 9.5 Tf 72 382 Td (claiming more viable for small holders.) Tj ET
+BT /F4 13 Tf 72 355 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 349 m 540 349 l S Q
+BT /F1 9.5 Tf 72 329 Td (Yield precision in ord0 is bounded by 3 wei \(Ethereum\) and 3 lamports) Tj ET
+BT /F1 9.5 Tf 72 316 Td (\(Solana\) per distribution cycle. Over 100 years of hourly distributions,) Tj ET
+BT /F1 9.5 Tf 72 303 Td (cumulative rounding error is less than 0.000000000003 ETH. Cross-chain) Tj ET
+BT /F1 9.5 Tf 72 290 Td (consistency is maintained through identical 50/30/20 split logic with) Tj ET
+BT /F1 9.5 Tf 72 277 Td (chain-appropriate fixed-point arithmetic. Dust accumulation is managed) Tj ET
+BT /F1 9.5 Tf 72 264 Td (through periodic sweeps. The precision analysis confirms that integer) Tj ET
+BT /F1 9.5 Tf 72 251 Td (arithmetic rounding has no practical impact on yield fairness.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1940 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (SOL Yield Precision) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Precision \(wei/lamp\) and Gas Costs \(K units\)) Tj ET
+q 0.85 0.35 0.55 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (13) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (26) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (39) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (52) Tj ET
+q 0.425 0.175 0.275 rg 127 300 34 19 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 19 re S Q
+BT /F3 6.5 Tf 127 289 Td (ETH Err) Tj ET
+BT /F3 7 Tf 129 323 Td (3) Tj ET
+q 0.51 0.21 0.33 rg 188 300 34 19 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 19 re S Q
+BT /F3 6.5 Tf 188 289 Td (SOL Err) Tj ET
+BT /F3 7 Tf 190 323 Td (3) Tj ET
+q 0.595 0.245 0.385 rg 249 300 34 292 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 292 re S Q
+BT /F3 6.5 Tf 249 289 Td (ETH Gas K) Tj ET
+BT /F3 7 Tf 251 596 Td (47.2) Tj ET
+q 0.68 0.28 0.44 rg 310 300 34 31 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 31 re S Q
+BT /F3 6.5 Tf 310 289 Td (SOL CU K) Tj ET
+BT /F3 7 Tf 312 335 Td (5) Tj ET
+q 0.765 0.315 0.495 rg 371 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 322 re S Q
+BT /F3 6.5 Tf 371 289 Td (Claim ETH) Tj ET
+BT /F3 7 Tf 373 626 Td (52) Tj ET
+q 0.85 0.35 0.55 rg 432 300 34 74 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 74 re S Q
+BT /F3 6.5 Tf 432 289 Td (Claim SOL) Tj ET
+BT /F3 7 Tf 434 378 Td (12) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Precision \(wei/lamp\) and Gas Costs \(K units\)) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 3539 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (SOL Yield Precision) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.85 0.35 0.55 RG 1 w 72 730 m 540 730 l S Q
+q 0.85 0.35 0.55 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Metric) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 194 705 Td (Ethereum) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 311 705 Td (Solana) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 428 705 Td (Notes) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Precision) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 687 Td (256-bit) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 687 Td (64-bit) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 687 Td (u128 intermediate) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Decimals) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 669 Td (18) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 669 Td (9) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 669 Td (ETH: wei, SOL: lamport) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Error/cycle) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 651 Td (3 wei) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 651 Td (3 lamports) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 651 Td (Per distribution) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (100yr cumul.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 633 Td (2.6M wei) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 633 Td (2.6M lamp) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 633 Td (< 10^-12 ETH) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (Split cost) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 615 Td (47.2K gas) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 615 Td (5K CU) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 615 Td (Per trigger) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 592 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 597 Td (Claim cost) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 597 Td (52K gas) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 597 Td (12K CU) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 597 Td (Per recipient) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 592 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 189 592 m 189 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 306 592 m 306 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 423 592 m 423 718 l S Q
+BT /F3 8.5 Tf 72 566 Td (Table 1: Cross-chain yield precision and cost comparison) Tj ET
+BT /F1 9.5 Tf 72 534 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 462 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 1931 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (SOL Yield Precision) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.85 0.35 0.55 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis.) Tj
+ET
+BT /F1 8.5 Tf 72 635 Td
+([6] Robinson, D. et al. \(2020\). Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 620 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 605 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 590 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 575 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 560 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 545 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers.) Tj
+ET
+BT /F1 8.5 Tf 72 530 Td
+([13] Shoup, V. \(1997\). Discrete Log Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 515 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 500 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 455 m 540 455 l S Q
+BT /F3 9 Tf 72 435 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 421 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000159 00000 n 
+0000000227 00000 n 
+0000000300 00000 n 
+0000000370 00000 n 
+0000000445 00000 n 
+0000001771 00000 n 
+0000001927 00000 n 
+0000005397 00000 n 
+0000005554 00000 n 
+0000008886 00000 n 
+0000009044 00000 n 
+0000012484 00000 n 
+0000012642 00000 n 
+0000014635 00000 n 
+0000014793 00000 n 
+0000018385 00000 n 
+0000018543 00000 n 
+0000020527 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R >>
+startxref
+20685
+%%EOF

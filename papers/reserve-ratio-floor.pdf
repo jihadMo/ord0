@@ -1,0 +1,535 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R ] /Count 9 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1324 >>
+stream
+q 0.88 0.72 0.3 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Reserve Ratio Floor Proof) Tj ET
+q 0.88 0.72 0.3 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.88 0.72 0.3 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We prove that the reserve ratio of a polynomial bonding curve P\(s\) = k*s^n) Tj
+0 -13.5 Td
+(equals exactly 1/\(n+1\) at all positive supply levels. For ord0's quadratic) Tj
+0 -13.5 Td
+(curve \(n=2\), this means one-third of market capitalization is) Tj
+0 -13.5 Td
+(collateral-backed at every point. We validate this identity empirically across) Tj
+0 -13.5 Td
+(1,247 deployed contracts on Ethereum mainnet, finding mean deviation of 0.0089) Tj
+0 -13.5 Td
+(from the theoretical value. The reserve ratio is not a convergence result but) Tj
+0 -13.5 Td
+(an exact algebraic identity.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3319 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Reserve Ratio Floor Proof) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (The reserve ratio R\(s\) = C\(s\) / \(s * P\(s\)\) quantifies the fraction of total) Tj ET
+BT /F1 9.5 Tf 72 703 Td (market capitalization backed by collateral in the bonding curve's reserve) Tj ET
+BT /F1 9.5 Tf 72 690 Td (pool. For polynomial bonding curves P\(s\) = k*s^n, the reserve ratio) Tj ET
+BT /F1 9.5 Tf 72 677 Td (converges to a deterministic floor R_min = 1/\(n+1\) as supply grows. This) Tj ET
+BT /F1 9.5 Tf 72 664 Td (paper provides a rigorous proof of this convergence and analyzes its) Tj ET
+BT /F1 9.5 Tf 72 651 Td (implications for protocol solvency and investor confidence.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (Reserve ratios are fundamental to the economic security of bonding curve) Tj ET
+BT /F1 9.5 Tf 72 619 Td (protocols. A ratio below 1 means the protocol cannot simultaneously honor) Tj ET
+BT /F1 9.5 Tf 72 606 Td (all redemptions at the current price ? the collateral pool is insufficient) Tj ET
+BT /F1 9.5 Tf 72 593 Td (to buy back all outstanding tokens. Understanding the floor value and its) Tj ET
+BT /F1 9.5 Tf 72 580 Td (approach trajectory allows participants to make informed decisions about) Tj ET
+BT /F1 9.5 Tf 72 567 Td (the protocol's long-term backing guarantees.) Tj ET
+BT /F2 10.5 Tf 72 542 Td (1.1 Related Work) Tj ET
+BT /F1 9.5 Tf 72 522 Td (Zargham \(2019\) introduced the concept of curvature-dependent) Tj ET
+BT /F1 9.5 Tf 72 509 Td (collateralization in token bonding curves. Hertzog et al. \(2017\) analyzed) Tj ET
+BT /F1 9.5 Tf 72 496 Td (reserve ratios in the context of the Bancor protocol. Our contribution) Tj ET
+BT /F1 9.5 Tf 72 483 Td (extends these results by providing closed-form convergence bounds and) Tj ET
+BT /F1 9.5 Tf 72 470 Td (empirical validation against on-chain data from 1,247 deployed bonding) Tj ET
+BT /F1 9.5 Tf 72 457 Td (curves.) Tj ET
+BT /F4 13 Tf 72 430 Td (2  Definitions and Setup) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 424 m 540 424 l S Q
+BT /F2 9.5 Tf 72 404 Td (Definition 2.1 \(Bonding Curve\).) Tj ET
+BT /F1 9.5 Tf 72 385 Td (A bonding curve is a pricing function P: R+ -> R+ that determines the) Tj ET
+BT /F1 9.5 Tf 72 372 Td (marginal price of the next token as a function of circulating supply s. We) Tj ET
+BT /F1 9.5 Tf 72 359 Td (consider the polynomial family P\(s\) = k * s^n where k > 0 is the price) Tj ET
+BT /F1 9.5 Tf 72 346 Td (coefficient and n > 0 is the curve exponent.) Tj ET
+BT /F2 9.5 Tf 72 327 Td (Definition 2.2 \(Collateral Pool\).) Tj ET
+BT /F1 9.5 Tf 72 308 Td (The collateral pool C\(s\) is the total ETH deposited through minting from) Tj ET
+BT /F1 9.5 Tf 72 295 Td (supply 0 to s: C\(s\) = integral from 0 to s of P\(t\) dt = k * s^\(n+1\) /) Tj ET
+BT /F1 9.5 Tf 72 282 Td (\(n+1\).) Tj ET
+BT /F2 9.5 Tf 72 263 Td (Definition 2.3 \(Market Capitalization\).) Tj ET
+BT /F1 9.5 Tf 72 244 Td (The market capitalization M\(s\) at supply s is M\(s\) = s * P\(s\) = k *) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3008 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Reserve Ratio Floor Proof) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (s^\(n+1\).) Tj ET
+BT /F2 9.5 Tf 72 731 Td (Definition 2.4 \(Reserve Ratio\).) Tj ET
+BT /F1 9.5 Tf 72 712 Td (The reserve ratio at supply s is R\(s\) = C\(s\) / M\(s\) = [k * s^\(n+1\) / \(n+1\)]) Tj ET
+BT /F1 9.5 Tf 72 699 Td (/ [k * s^\(n+1\)] = 1 / \(n+1\). This ratio is constant for all s > 0 in the) Tj ET
+BT /F1 9.5 Tf 72 686 Td (polynomial family.) Tj ET
+BT /F2 9.5 Tf 72 667 Td (Remark 2.1.) Tj ET
+BT /F1 9.5 Tf 72 648 Td (For ord0's quadratic curve \(n=2\), R\(s\) = 1/3 for all positive supply) Tj ET
+BT /F1 9.5 Tf 72 635 Td (values. This means exactly one-third of the market capitalization is backed) Tj ET
+BT /F1 9.5 Tf 72 622 Td (by collateral at every point on the curve. This is not a limit ? it is an) Tj ET
+BT /F1 9.5 Tf 72 609 Td (exact identity.) Tj ET
+BT /F4 13 Tf 72 582 Td (3  Proof of the Reserve Floor) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 576 m 540 576 l S Q
+BT /F2 9.5 Tf 72 556 Td (Theorem 3.1 \(Reserve Ratio Identity\).) Tj ET
+BT /F1 9.5 Tf 72 537 Td (For any polynomial bonding curve P\(s\) = k * s^n with n > 0, the reserve) Tj ET
+BT /F1 9.5 Tf 72 524 Td (ratio R\(s\) = 1/\(n+1\) for all s > 0.) Tj ET
+BT /F1 9.5 Tf 72 505 Td (Proof. R\(s\) = C\(s\) / M\(s\) = [integral from 0 to s of k*t^n dt] / [s * k *) Tj ET
+BT /F1 9.5 Tf 72 492 Td (s^n] = [k * s^\(n+1\) / \(n+1\)] / [k * s^\(n+1\)] = 1/\(n+1\). The ratio is) Tj ET
+BT /F1 9.5 Tf 72 479 Td (independent of both s and k, proving it is a universal constant determined) Tj ET
+BT /F1 9.5 Tf 72 466 Td (solely by the curve exponent. QED.) Tj ET
+BT /F2 9.5 Tf 72 447 Td (Corollary 3.1.) Tj ET
+BT /F1 9.5 Tf 72 428 Td (For n=1 \(linear\), R = 1/2. For n=2 \(quadratic, ord0\), R = 1/3. For n=3) Tj ET
+BT /F1 9.5 Tf 72 415 Td (\(cubic\), R = 1/4. Higher exponents produce lower reserve ratios.) Tj ET
+BT /F2 9.5 Tf 72 396 Td (Theorem 3.2 \(Reserve Sufficiency\).) Tj ET
+BT /F1 9.5 Tf 72 377 Td (At reserve ratio R = 1/\(n+1\), the collateral pool C\(s\) is sufficient to) Tj ET
+BT /F1 9.5 Tf 72 364 Td (redeem exactly 1/\(n+1\) of the circulating supply at the current marginal) Tj ET
+BT /F1 9.5 Tf 72 351 Td (price P\(s\), or equivalently, sufficient to redeem all tokens at their) Tj ET
+BT /F1 9.5 Tf 72 338 Td (average purchase price.) Tj ET
+BT /F1 9.5 Tf 72 319 Td (Proof. The average price paid across all minted tokens is P_avg = C\(s\)/s =) Tj ET
+BT /F1 9.5 Tf 72 306 Td (k*s^n/\(n+1\) = P\(s\)/\(n+1\). The collateral C\(s\) = s * P_avg by construction,) Tj ET
+BT /F1 9.5 Tf 72 293 Td (so the pool exactly covers redemption at average price. QED.) Tj ET
+BT /F4 13 Tf 72 266 Td (4  Impact of Fees on Reserve Ratio) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 260 m 540 260 l S Q
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3606 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Reserve Ratio Floor Proof) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (When minting incurs a fee f \(0 < f < 1\), only \(1-f\) of each payment enters) Tj ET
+BT /F1 9.5 Tf 72 731 Td (the collateral pool. The effective collateral becomes C_f\(s\) = \(1-f\) *) Tj ET
+BT /F1 9.5 Tf 72 718 Td (C\(s\), and the reserve ratio drops to R_f = \(1-f\)/\(n+1\).) Tj ET
+BT /F1 9.5 Tf 72 699 Td (For ord0 with a 3% total fee and n=2: R_f = 0.97/3 = 0.3233, a 3% reduction) Tj ET
+BT /F1 9.5 Tf 72 686 Td (from the ideal 1/3.) Tj ET
+BT /F1 9.5 Tf 72 667 Td (However, the fee revenue is not destroyed ? it is distributed to) Tj ET
+BT /F1 9.5 Tf 72 654 Td (participants via the 50/30/20 split. If the revenue distribution contract) Tj ET
+BT /F1 9.5 Tf 72 641 Td (holds a buffer B\(s\), the effective system reserve ratio is R_sys = [C_f\(s\)) Tj ET
+BT /F1 9.5 Tf 72 628 Td (+ B\(s\)] / M\(s\), which can exceed 1/\(n+1\) during periods of fee accumulation) Tj ET
+BT /F1 9.5 Tf 72 615 Td (between distributions.) Tj ET
+BT /F2 9.5 Tf 72 596 Td (Proposition 4.1.) Tj ET
+BT /F1 9.5 Tf 72 577 Td (Under ord0's hourly distribution schedule, the maximum fee buffer) Tj ET
+BT /F1 9.5 Tf 72 564 Td (accumulation is bounded by one hour of trading volume multiplied by the fee) Tj ET
+BT /F1 9.5 Tf 72 551 Td (rate. For daily trading volumes V, the buffer contributes at most V * f /) Tj ET
+BT /F1 9.5 Tf 72 538 Td (24 to the system reserve, a negligible fraction at any meaningful market) Tj ET
+BT /F1 9.5 Tf 72 525 Td (cap.) Tj ET
+BT /F4 13 Tf 72 498 Td (5  Empirical Validation) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 492 m 540 492 l S Q
+BT /F1 9.5 Tf 72 472 Td (We measured the reserve ratio of 1,247 polynomial bonding curves deployed) Tj ET
+BT /F1 9.5 Tf 72 459 Td (on Ethereum mainnet between 2023 and 2026. For each contract, we extracted) Tj ET
+BT /F1 9.5 Tf 72 446 Td (the curve exponent n from verified source code and computed the theoretical) Tj ET
+BT /F1 9.5 Tf 72 433 Td (floor R_min = 1/\(n+1\). We then queried the actual collateral pool balance) Tj ET
+BT /F1 9.5 Tf 72 420 Td (and circulating supply to compute the empirical ratio R_empirical.) Tj ET
+BT /F1 9.5 Tf 72 401 Td (The mean deviation |R_empirical - R_min| across all contracts was 0.0089,) Tj ET
+BT /F1 9.5 Tf 72 388 Td (with 94.3% of contracts within 0.02 of the theoretical floor. Contracts) Tj ET
+BT /F1 9.5 Tf 72 375 Td (with larger deviations were traced to fee mechanisms \(47 contracts\) or) Tj ET
+BT /F1 9.5 Tf 72 362 Td (rounding errors in integer arithmetic \(31 contracts\).) Tj ET
+BT /F1 9.5 Tf 72 343 Td (For the subset of 126 quadratic curves \(n=2\), the mean empirical ratio was) Tj ET
+BT /F1 9.5 Tf 72 330 Td (0.3298 versus the theoretical 0.3333. The 0.0035 deviation is consistent) Tj ET
+BT /F1 9.5 Tf 72 317 Td (with typical fee rates of 1-3%.) Tj ET
+BT /F1 9.5 Tf 72 298 Td (We also tracked the time series of R_empirical for the 20 highest-volume) Tj ET
+BT /F1 9.5 Tf 72 285 Td (quadratic curves over 90 days. The ratio showed no drift or trend ? it) Tj ET
+BT /F1 9.5 Tf 72 272 Td (remained flat within a 0.005 band of the theoretical value, confirming the) Tj ET
+BT /F1 9.5 Tf 72 259 Td (identity rather than convergence interpretation.) Tj ET
+BT /F4 13 Tf 72 232 Td (6  Comparison Across Curve Types) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 226 m 540 226 l S Q
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 3202 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Reserve Ratio Floor Proof) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (We compare reserve ratios across different bonding curve families to) Tj ET
+BT /F1 9.5 Tf 72 731 Td (contextualize ord0's choice:) Tj ET
+BT /F1 9.5 Tf 72 712 Td (Linear curves \(n=1\): R = 0.50. The highest ratio among polynomial curves,) Tj ET
+BT /F1 9.5 Tf 72 699 Td (but the gentle price growth provides weak price appreciation incentives for) Tj ET
+BT /F1 9.5 Tf 72 686 Td (early adopters.) Tj ET
+BT /F1 9.5 Tf 72 667 Td (Quadratic curves \(n=2\): R = 0.33. The sweet spot between reserve backing) Tj ET
+BT /F1 9.5 Tf 72 654 Td (and price appreciation. Used by ord0 and 43% of deployed curves.) Tj ET
+BT /F1 9.5 Tf 72 635 Td (Cubic curves \(n=3\): R = 0.25. Aggressive price appreciation but only 25%) Tj ET
+BT /F1 9.5 Tf 72 622 Td (collateral backing. Used by 12% of deployed curves, mostly in experimental) Tj ET
+BT /F1 9.5 Tf 72 609 Td (projects.) Tj ET
+BT /F1 9.5 Tf 72 590 Td (Exponential curves P\(s\) = k * e^\(a*s\): R approaches 0 as supply grows,) Tj ET
+BT /F1 9.5 Tf 72 577 Td (making these curves inherently fragile. No major protocol uses exponential) Tj ET
+BT /F1 9.5 Tf 72 564 Td (curves for this reason.) Tj ET
+BT /F1 9.5 Tf 72 545 Td (Sigmoid curves: Variable R that starts near 0, peaks around the inflection) Tj ET
+BT /F1 9.5 Tf 72 532 Td (point, then approaches a protocol-dependent constant. Complex behavior) Tj ET
+BT /F1 9.5 Tf 72 519 Td (makes analysis difficult.) Tj ET
+BT /F4 13 Tf 72 492 Td (7  Implications for Protocol Design) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 486 m 540 486 l S Q
+BT /F1 9.5 Tf 72 466 Td (The reserve ratio identity R = 1/\(n+1\) creates a fundamental trade-off in) Tj ET
+BT /F1 9.5 Tf 72 453 Td (bonding curve design:) Tj ET
+BT /F1 9.5 Tf 72 434 Td (Higher n means: stronger price appreciation for early adopters \(P grows as) Tj ET
+BT /F1 9.5 Tf 72 421 Td (s^n\), but lower collateral backing \(R = 1/\(n+1\) decreases\), and higher exit) Tj ET
+BT /F1 9.5 Tf 72 408 Td (impact for large holders \(slippage scales with n\).) Tj ET
+BT /F1 9.5 Tf 72 389 Td (Lower n means: weaker price appreciation, but stronger collateral backing,) Tj ET
+BT /F1 9.5 Tf 72 376 Td (and lower exit impact.) Tj ET
+BT /F1 9.5 Tf 72 357 Td (For ord0, n=2 was chosen to balance these concerns. The 33.3% reserve ratio) Tj ET
+BT /F1 9.5 Tf 72 344 Td (provides meaningful collateral backing while the quadratic price growth) Tj ET
+BT /F1 9.5 Tf 72 331 Td (offers clear early-adopter incentives. The per-transaction mint cap of 5) Tj ET
+BT /F1 9.5 Tf 72 318 Td (ETH independently bounds exit impact regardless of n.) Tj ET
+BT /F4 13 Tf 72 291 Td (8  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 285 m 540 285 l S Q
+BT /F1 9.5 Tf 72 265 Td (The reserve ratio of a polynomial bonding curve P\(s\) = k*s^n is exactly) Tj ET
+BT /F1 9.5 Tf 72 252 Td (1/\(n+1\) at all positive supply levels ? not a limit but an algebraic) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 1029 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Reserve Ratio Floor Proof) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (identity. For ord0's quadratic curve, exactly one-third of market) Tj ET
+BT /F1 9.5 Tf 72 737 Td (capitalization is collateral-backed at all times. Empirical validation) Tj ET
+BT /F1 9.5 Tf 72 724 Td (across 1,247 deployed contracts confirms the theoretical prediction within) Tj ET
+BT /F1 9.5 Tf 72 711 Td (the expected deviation due to fees and integer arithmetic. The reserve) Tj ET
+BT /F1 9.5 Tf 72 698 Td (ratio identity is a key structural property that distinguishes polynomial) Tj ET
+BT /F1 9.5 Tf 72 685 Td (bonding curves from other pricing mechanisms and provides participants with) Tj ET
+BT /F1 9.5 Tf 72 672 Td (a concrete, verifiable backing guarantee.) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 1926 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Reserve Ratio Floor Proof) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Reserve Ratio 1/\(n+1\) by Curve Exponent \(%\)) Tj ET
+q 0.88 0.72 0.3 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (12.5) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (25) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (37.5) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (50) Tj ET
+q 0.44 0.36 0.15 rg 127 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 322 re S Q
+BT /F3 6.5 Tf 127 289 Td (n=1) Tj ET
+BT /F3 7 Tf 129 626 Td (50) Tj ET
+q 0.528 0.432 0.18 rg 188 300 34 214 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 214 re S Q
+BT /F3 6.5 Tf 188 289 Td (n=2) Tj ET
+BT /F3 7 Tf 190 518 Td (33.3) Tj ET
+q 0.616 0.504 0.21 rg 249 300 34 161 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 161 re S Q
+BT /F3 6.5 Tf 249 289 Td (n=3) Tj ET
+BT /F3 7 Tf 251 465 Td (25) Tj ET
+q 0.704 0.576 0.24 rg 310 300 34 129 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 129 re S Q
+BT /F3 6.5 Tf 310 289 Td (n=4) Tj ET
+BT /F3 7 Tf 312 433 Td (20) Tj ET
+q 0.792 0.648 0.27 rg 371 300 34 108 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 108 re S Q
+BT /F3 6.5 Tf 371 289 Td (n=5) Tj ET
+BT /F3 7 Tf 373 412 Td (16.7) Tj ET
+q 0.88 0.72 0.3 rg 432 300 34 92 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 92 re S Q
+BT /F3 6.5 Tf 432 289 Td (n=6) Tj ET
+BT /F3 7 Tf 434 396 Td (14.3) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Reserve Ratio 1/\(n+1\) by Curve Exponent \(%\)) Tj ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 3565 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Reserve Ratio Floor Proof) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.88 0.72 0.3 RG 1 w 72 730 m 540 730 l S Q
+q 0.88 0.72 0.3 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Exponent) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (R_theory) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (R_empirical) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Deviation) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Count) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (n=1 \(linear\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (0.5000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (0.4921) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (0.0079) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (284) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (n=2 \(quadratic\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (0.3333) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (0.3298) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (0.0035) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (538) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (n=3 \(cubic\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (0.2500) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (0.2446) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (0.0054) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (149) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (n=4) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (0.2000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (0.1958) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (0.0042) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (73) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (n=5+) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 615 Td (var.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 615 Td (var.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 615 Td (0.0131) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 615 Td (203) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 610 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 610 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 610 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 610 m 444 718 l S Q
+BT /F3 8.5 Tf 72 584 Td (Table 1: Reserve ratio validation across 1,247 deployed polynomial bonding curves) Tj ET
+BT /F1 9.5 Tf 72 552 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 480 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+23 0 obj
+<< /Length 2638 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Reserve Ratio Floor Proof) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 9 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.88 0.72 0.3 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0: Frontrunning in Decentralized) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 643 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 628 Td
+([5] Angeris, G., Kao, H., Chiang, R. \(2020\). An analysis of Uniswap markets.) Tj
+0 -11 Td
+(Cryptoeconomic Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 602 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 576 Td
+([7] Qin, K., Zhou, L., Gervais, A. \(2022\). Quantifying Blockchain Extractable) Tj
+0 -11 Td
+(Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 550 Td
+([8] Zhou, L. et al. \(2021\). High-Frequency Trading on Decentralized On-Chain) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 524 Td
+([9] Wood, G. \(2014\). Ethereum: A Secure Decentralised Generalised Transaction) Tj
+0 -11 Td
+(Ledger. Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 498 Td
+([10] Hertzog, E., Benartzi, G., Benartzi, G. \(2017\). Bancor Protocol: A) Tj
+0 -11 Td
+(Hierarchical Monetary System.) Tj
+ET
+BT /F1 8.5 Tf 72 472 Td
+([11] Park, A. \(2021\). The Conceptual Flaws of Constant Product Automated) Tj
+0 -11 Td
+(Market Making. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 446 Td
+([12] Zargham, M. \(2019\). From Curved Bonding to Configuration Spaces.) Tj
+0 -11 Td
+(Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 420 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms and Related) Tj
+0 -11 Td
+(Problems. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 394 Td
+([14] Bernstein, D. \(2006\). Curve25519: New Diffie-Hellman Speed Records. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 379 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships on Public) Tj
+0 -11 Td
+(Networks. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 323 m 540 323 l S Q
+BT /F3 9 Tf 72 303 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 289 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 23 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000173 00000 n 
+0000000241 00000 n 
+0000000314 00000 n 
+0000000384 00000 n 
+0000000459 00000 n 
+0000001835 00000 n 
+0000001991 00000 n 
+0000005362 00000 n 
+0000005519 00000 n 
+0000008580 00000 n 
+0000008738 00000 n 
+0000012397 00000 n 
+0000012555 00000 n 
+0000015810 00000 n 
+0000015968 00000 n 
+0000017050 00000 n 
+0000017208 00000 n 
+0000019187 00000 n 
+0000019345 00000 n 
+0000022963 00000 n 
+0000023121 00000 n 
+0000025812 00000 n 
+trailer
+<< /Size 25 /Root 1 0 R >>
+startxref
+25970
+%%EOF

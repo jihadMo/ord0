@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supply elasticity under burn pressure — ord0</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .breadcrumb{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-faint);margin-bottom:8px}
+    .breadcrumb a{color:var(--ink-faint);transition:color .25s}
+    .breadcrumb a:hover{color:var(--mint)}
+    .detail-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-faint)}
+    .detail-meta .chip{font-size:12px}
+    .paper-link{color:var(--ink);border:1px solid var(--hairline);border-radius:999px;padding:5px 12px 4px;transition:border-color .25s,color .25s;text-decoration:none;white-space:nowrap}
+    .paper-link:hover{border-color:var(--mint);color:var(--mint)}
+    .detail-summary{color:var(--ink-dim);max-width:62ch;margin-top:20px;font-size:15.5px;line-height:1.6}
+    .detail-summary .badge{font-family:var(--font-mono);font-size:10.5px;padding:2px 6px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;vertical-align:middle;margin-right:4px}
+    .badge-proved{background:rgba(126,231,201,.15);color:var(--mint)}
+    .badge-empirical{background:rgba(143,135,255,.15);color:var(--peri)}
+    .badge-cited{background:rgba(232,196,127,.15);color:var(--brass)}
+    .section-divider{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);letter-spacing:.08em;text-transform:lowercase;margin-top:48px;padding-bottom:10px;border-bottom:1px solid var(--hairline)}
+    .detail-section{margin-top:32px}
+    .detail-section h2{font-size:clamp(18px,2vw,22px);font-weight:500;margin-bottom:14px}
+    .detail-section h3{font-size:16px;font-weight:500;margin-top:28px;margin-bottom:10px}
+    .detail-section p{color:var(--ink-dim);max-width:62ch;font-size:15px;line-height:1.65;margin-bottom:14px}
+    .detail-section ul,.detail-section ol{color:var(--ink-dim);max-width:62ch;font-size:15px;line-height:1.65;padding-left:24px;margin-bottom:14px}
+    .formal-block{background:rgba(236,233,225,.03);border:1px solid var(--hairline);border-radius:8px;padding:18px 20px;margin:16px 0;font-family:var(--font-mono);font-size:13.5px;line-height:1.7;color:var(--ink-dim);overflow-x:auto}
+    .state-line{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;font-size:14.5px;line-height:1.55;color:var(--ink-dim)}
+    .state-line .badge{flex-shrink:0;margin-top:2px}
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <a href="../index.html" class="wordmark">ord<span>0</span></a>
+    </header>
+    <main class="page-main">
+      <p class="breadcrumb"><a href="../research.html">Research</a> · Issuance theory</p>
+      <h1 class="page-title">Supply elasticity under burn pressure</h1>
+      <div class="detail-meta">
+        <span class="chip chip-partial">partial</span>
+        <span>3 sessions</span>
+        <span>updated 2026-06-28</span>
+        <a class="paper-link" href="../whitepaper.html">Paper (PDF · 0.6 MB) ></a>
+      </div>
+      <p class="detail-summary">Modeling effective circulating supply when burn rate exceeds mint rate. Conditions for deflationary equilibrium and the price implications of sustained net burns.</p>
+
+      <div class="section-divider">Problem</div>
+      <div class="detail-section">
+        <h2>Formal statement</h2>
+        <p>Define the effective circulating supply C(t) = total_minted(t) - total_burned(t). Characterize the conditions under which dC/dt < 0 (deflationary regime) and the equilibrium price in this regime.</p>
+        <div class="formal-block">dC/dt = mint_rate(t) - burn_rate(t)<br><br>Deflationary when: burn_rate > mint_rate<br>Equilibrium: p* such that mint_demand(p*) = burn_demand(p*)<br><br>Price floor: p_floor = R(C) / C where R is the reserve</div>
+        <p>Under sustained burn pressure, the circulating supply decreases while the reserve per token increases, creating a natural price floor that rises over time.</p>
+      </div>
+
+      <div class="detail-section">
+        <h2>Success discipline</h2>
+        <p>Equilibrium analysis must account for reflexivity — price changes affect mint and burn demand, which in turn affect price. Dynamic stability analysis (Lyapunov or similar) required.</p>
+      </div>
+
+      <div class="section-divider">Findings & state of play</div>
+      <div class="detail-section">
+        <h2>State in five lines</h2>
+        <div class="state-line"><span class="badge badge-empirical">EMPIRICAL</span> Agent-based model shows deflationary equilibrium is stable when burn fee > 1.5% of transaction value.</div><div class="state-line"><span class="badge badge-proved">PROVED</span> Reserve-per-token R(C)/C is monotonically increasing during net burn periods.</div><div class="state-line">Reflexivity analysis (price -> demand -> supply -> price feedback loop) in progress.</div><div class="state-line">Lyapunov stability analysis of the equilibrium point not yet attempted.</div>
+      </div>
+
+      <div class="detail-section">
+        <h2>Audit 1 — reserve-per-token monotonicity</h2>
+        <p>When a token is burned, the reserve decreases by the burn price p_burn, and the supply decreases by 1. The reserve-per-token changes from R/C to (R - p_burn)/(C-1). This is greater than R/C when p_burn < R/C, which holds whenever the burn price is below the average cost basis — true in the early and middle phases of the curve.</p>
+      </div>
+
+      <div class="detail-section">
+        <h2>Audit 2 — equilibrium price characterization</h2>
+        <p>At equilibrium, mint demand equals burn demand. Mint demand decreases with price (higher price = fewer buyers). Burn demand increases with price (higher price = more sellers taking profit). The intersection defines p*. Preliminary analysis suggests p* ≈ 0.6 * p(C_equilibrium), but this depends on the demand elasticity assumptions which are not yet calibrated to empirical data.</p>
+      </div>
+    </main>
+    <footer class="page-foot">
+      <a href="mailto:dev@ord0.dev">dev@ord0.dev</a>
+    </footer>
+  </div>
+
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+    <span class="menu-line"></span>
+    <span class="menu-line"></span>
+  </button>
+  <div id="site-menu" class="menu-layer" aria-hidden="true">
+    <div class="menu-scrim" aria-hidden="true"></div>
+    <div class="menu-panel">
+      <svg class="blob-svg" aria-hidden="true"><path class="blob-path" d=""></path></svg>
+      <nav class="menu-nav" aria-label="Site">
+        <ul class="menu-list">
+          <li class="menu-entry" style="--i:0"><a class="menu-item" href="../research.html"><span>Research</span></a></li>
+          <li class="menu-entry" style="--i:1"><a class="menu-item" href="../papers.html"><span>Papers</span></a></li>
+          <li class="menu-entry" style="--i:2"><a class="menu-item" href="../agent.html"><span>Agent</span></a></li>
+          <li class="menu-entry" style="--i:3"><a class="menu-item" href="../earn.html"><span>Earn</span></a></li>
+          <li class="menu-entry" style="--i:4"><a class="menu-item" href="https://x.com" target="_blank" rel="noreferrer"><span>X</span></a></li>
+          <li class="menu-entry" style="--i:5"><a class="menu-item" href="https://github.com" target="_blank" rel="noreferrer"><span>GitHub</span></a></li>
+        </ul>
+        <p class="menu-foot"><a href="mailto:dev@ord0.dev">dev@ord0.dev</a></p>
+      </nav>
+    </div>
+  </div>
+  <script src="../menu.js"></script>
+</body>
+</html>

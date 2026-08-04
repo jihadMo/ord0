@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+.pnp.*
+.yarn/
+
+# build
+out/
+dist/
+build/
+cache/
+
+# foundry
+contracts/out/
+contracts/cache/
+
+# environment
+.env
+.env.local
+.env.*.local
+
+# editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# os
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# debug
+*.log
+npm-debug.log*
+
+# coverage
+coverage/
+.nyc_output/
+
+# misc
+*.tgz
+.vercel

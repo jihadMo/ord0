@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent — ord0</title>
+  <meta name="description" content="Query the protocol's reasoning engine directly.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .agent-layout { display: grid; grid-template-columns: 200px 1fr; min-height: 100dvh; }
+    .agent-sidebar { border-right: 1px solid var(--hairline); padding: 0 24px 24px 0; position: relative; display: flex; flex-direction: column; }
+    .agent-sidebar .wordmark { margin-bottom: 24px; }
+    .agent-main { display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .agent-top { display: flex; justify-content: center; padding: 8px 24px; }
+    .agent-chat { flex: 1; overflow-y: auto; padding: 0 clamp(24px, 4vw, 60px) 120px; display: flex; flex-direction: column; }
+    .agent-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .agent-star { color: var(--mint); font-size: 20px; margin-bottom: 8px; }
+    .agent-status { font-family: var(--font-mono); font-size: 13px; color: var(--mint); font-style: italic; margin-bottom: 32px; }
+    .agent-prompts { display: flex; flex-direction: column; gap: 10px; max-width: 560px; width: 100%; }
+    .prompt-btn { font-family: var(--font-serif); font-size: 15px; color: var(--ink-dim); border: 1px solid var(--hairline); border-radius: 10px; padding: 14px 18px; text-align: left; cursor: pointer; background: none; transition: border-color 0.25s, color 0.25s; }
+    .prompt-btn:hover { border-color: rgba(126,231,201,0.3); color: var(--ink); }
+    .msg { max-width: 680px; width: 100%; margin: 0 auto; padding: 16px 0; }
+    .msg-user { border-bottom: 1px solid var(--hairline); }
+    .msg-label { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .msg-body { font-size: 16.5px; line-height: 1.72; color: rgba(236,233,225,0.88); white-space: pre-wrap; word-wrap: break-word; }
+    .msg-body code { font-family: var(--font-mono); font-size: 0.85em; background: rgba(236,233,225,0.06); border-radius: 4px; padding: 2px 6px; }
+    .msg-body pre { background: rgba(236,233,225,0.04); border: 1px solid var(--hairline); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 12px 0; }
+    .msg-body pre code { background: none; padding: 0; }
+    .msg-thinking { display: flex; align-items: center; gap: 8px; padding: 20px 0; max-width: 680px; margin: 0 auto; }
+    .thinking-dot { width: 6px; height: 6px; background: var(--mint); border-radius: 50%; animation: pulse-dot 1.4s ease-in-out infinite; }
+    .thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+    .thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse-dot { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+    .agent-input-area { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px clamp(24px, 4vw, 60px) 20px; background: linear-gradient(to top, var(--void) 60%, transparent); }
+    .agent-input-box { max-width: 600px; margin: 0 auto; position: relative; }
+    .agent-input { width: 100%; font-family: var(--font-serif); font-size: 15px; color: var(--ink); background: rgba(236,233,225,0.04); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px 56px 16px 20px; outline: none; transition: border-color 0.25s; resize: none; }
+    .agent-input::placeholder { color: var(--ink-faint); }
+    .agent-input:focus { border-color: rgba(126,231,201,0.3); }
+    .send-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 1px solid var(--hairline); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--ink-faint); font-size: 16px; cursor: pointer; background: none; transition: border-color 0.25s, color 0.25s, background 0.25s; }
+    .send-btn:hover { border-color: var(--mint); color: var(--mint); }
+    .send-btn.active { background: var(--mint); color: var(--void); border-color: var(--mint); }
+    .agent-toolbar { max-width: 600px; margin: 6px auto 0; display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+    .toolbar-model { margin-left: auto; }
+    .context-pill { font-family: var(--font-mono); font-size: 13px; color: var(--ink-dim); border: 1px solid var(--hairline); border-radius: 999px; padding: 5px 12px; cursor: pointer; background: none; position: relative; }
+    .context-dropdown { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; background: #0e1014; border: 1px solid var(--hairline); border-radius: 10px; padding: 6px 0; min-width: 380px; max-height: 420px; overflow-y: auto; z-index: 100; display: none; }
+    .context-dropdown.open { display: block; }
+    .context-dropdown::-webkit-scrollbar { width: 4px; }
+    .context-dropdown::-webkit-scrollbar-track { background: transparent; }
+    .context-dropdown::-webkit-scrollbar-thumb { background: rgba(236,233,225,0.1); border-radius: 2px; }
+    .ctx-option { display: flex; align-items: baseline; gap: 10px; padding: 9px 16px; cursor: pointer; font-family: var(--font-mono); font-size: 13px; color: var(--ink-dim); transition: background 0.15s; border: none; background: none; width: 100%; text-align: left; }
+    .ctx-option:hover { background: rgba(236,233,225,0.05); }
+    .ctx-option.active { color: var(--ink); }
+    .ctx-option .ctx-id { color: var(--ink-faint); flex-shrink: 0; min-width: 28px; }
+    .ctx-option .ctx-name { color: inherit; }
+    .sidebar-btn { font-family: var(--font-mono); font-size: 13px; color: var(--ink); border: 1px solid var(--hairline); border-radius: 6px; padding: 8px 14px; width: 100%; text-align: left; cursor: pointer; background: none; margin-bottom: 20px; transition: border-color 0.25s; }
+    .sidebar-btn:hover { border-color: var(--mint); }
+    .sidebar-label { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .sidebar-hint { font-size: 13px; color: var(--ink-faint); line-height: 1.5; }
+    .session-item { font-family: var(--font-mono); font-size: 13px; color: var(--ink-dim); padding: 8px 10px; border-radius: 6px; cursor: pointer; margin-bottom: 4px; transition: background 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .session-item:hover { background: rgba(236,233,225,0.06); }
+    .session-item.active { background: rgba(126,231,201,0.08); color: var(--ink); }
+    .sidebar-bottom { margin-top: auto; padding-top: 20px; }
+    .sidebar-connect { font-family: var(--font-mono); font-size: 13px; color: var(--ink); border: 1px solid var(--hairline); border-radius: 999px; padding: 9px 16px; width: 100%; cursor: pointer; background: none; transition: border-color 0.25s, color 0.25s; }
+    .sidebar-connect:hover { color: var(--mint); border-color: rgba(126,231,201,0.45); }
+    @media (max-width: 700px) {
+      .agent-layout { grid-template-columns: 1fr; }
+      .agent-sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" style="padding:0;min-height:auto">
+    <div class="agent-layout">
+      <aside class="agent-sidebar" style="padding: clamp(22px,3.4vh,44px) 0 clamp(20px,3vh,36px) clamp(22px,4.5vw,64px)">
+        <a href="index.html" class="wordmark">ord<span>0</span></a>
+        <button class="sidebar-btn" id="new-session">+ new session</button>
+        <p class="sidebar-label">sessions</p>
+        <div id="session-list"></div>
+        <div class="sidebar-bottom">
+          <button class="sidebar-connect">connect wallet</button>
+        </div>
+      </aside>
+
+      <div class="agent-main">
+        <div class="agent-top">
+          <span style="font-family:var(--font-mono);font-size:13px;color:var(--ink-faint);margin-right:10px">context</span>
+          <div style="position:relative">
+            <button class="context-pill" id="context-btn">ordinal cryptography ▾</button>
+            <div class="context-dropdown" id="context-dropdown" role="listbox" aria-label="Problem context"></div>
+          </div>
+        </div>
+
+        <div class="agent-chat" id="chat">
+          <div class="agent-empty" id="empty-state">
+            <div class="agent-star">✦</div>
+            <p class="agent-status">Ready to reason.</p>
+            <div class="agent-prompts">
+              <button class="prompt-btn" data-prompt="Explain the bonding curve issuance model q(e) = K·(1−e^(−e/S)).">Explain the bonding curve issuance model q(e) = K·(1−e^(−e/S)).</button>
+              <button class="prompt-btn" data-prompt="Why is a zero-operator protocol more secure than admin-key designs?">Why is a zero-operator protocol more secure than admin-key designs?</button>
+              <button class="prompt-btn" data-prompt="Walk me through the exponential deprecation schedule and its game theory.">Walk me through the exponential deprecation schedule and its game theory.</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-input-area">
+          <div class="agent-input-box">
+            <textarea class="agent-input" id="msg-input" placeholder="Ask the protocol…" rows="1"></textarea>
+            <button class="send-btn" id="send-btn" type="button">↑</button>
+          </div>
+          <div class="agent-toolbar">
+            <span>∅ ord0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+    <span class="menu-line"></span>
+    <span class="menu-line"></span>
+  </button>
+  <div id="site-menu" class="menu-layer" aria-hidden="true">
+    <div class="menu-scrim" aria-hidden="true"></div>
+    <div class="menu-panel">
+      <svg class="blob-svg" aria-hidden="true"><path class="blob-path" d=""></path></svg>
+      <nav class="menu-nav" aria-label="Site">
+        <ul class="menu-list">
+          <li class="menu-entry" style="--i:0"><a class="menu-item" href="research.html"><span>Research</span></a></li>
+          <li class="menu-entry" style="--i:1"><a class="menu-item" href="papers.html"><span>Papers</span></a></li>
+          <li class="menu-entry" style="--i:2"><a class="menu-item" href="agent.html"><span>Agent</span></a></li>
+          <li class="menu-entry" style="--i:3"><a class="menu-item" href="earn.html"><span>Earn</span></a></li>
+          <li class="menu-entry" style="--i:4"><a class="menu-item" href="https://x.com" target="_blank" rel="noreferrer"><span>X</span></a></li>
+          <li class="menu-entry" style="--i:5"><a class="menu-item" href="https://github.com" target="_blank" rel="noreferrer"><span>GitHub</span></a></li>
+        </ul>
+        <p class="menu-foot"><a href="mailto:dev@ord0.dev">dev@ord0.dev</a></p>
+      </nav>
+    </div>
+  </div>
+  <script src="menu.js"></script>
+  <script>
+  (() => {
+    const chat = document.getElementById('chat');
+    const emptyState = document.getElementById('empty-state');
+    const input = document.getElementById('msg-input');
+    const sendBtn = document.getElementById('send-btn');
+    const sessionList = document.getElementById('session-list');
+    const newSessionBtn = document.getElementById('new-session');
+    const contextBtn = document.getElementById('context-btn');
+    const contextDropdown = document.getElementById('context-dropdown');
+
+    const CONTEXTS = [
+      { id: null, name: 'ordinal cryptography', prompts: [
+        'Explain the bonding curve issuance model q(e) = K·(1−e^(−e/S)).',
+        'Why is a zero-operator protocol more secure than admin-key designs?',
+        'Walk me through the exponential deprecation schedule and its game theory.'
+      ]},
+      { id: 'B1.1', name: 'Deterministic bonding curve issuance', prompts: [
+        'Derive the issuance function q(e) = K·(1−e^(−e/S)) from first principles.',
+        'What happens to token price as cumulative ETH approaches S?',
+        'Compare this curve to a linear bonding curve in terms of early-mover advantage.'
+      ]},
+      { id: 'B1.2', name: 'On-chain curve parameter verification', prompts: [
+        'How can a smart contract verify K and S without floating-point math?',
+        'What precision loss occurs in fixed-point exponentiation on-chain?',
+        'Describe a verification scheme for curve parameters using Merkle proofs.'
+      ]},
+      { id: 'B1.3', name: 'Genesis jitter for bot resistance', prompts: [
+        'Explain the genesis jitter mechanism and its entropy source.',
+        'How does jitter prevent front-running at launch?',
+        'What is the optimal jitter window to balance fairness and UX?'
+      ]},
+      { id: 'B1.4', name: 'Flash loan attack surface analysis', prompts: [
+        'How does same-block burn revert prevent flash loan exploits?',
+        'Model a flash loan attack against a naive bonding curve.',
+        'What invariants must hold to make flash manipulation unprofitable?'
+      ]},
+      { id: 'P2.1', name: 'Zero-operator protocol formalization', prompts: [
+        'Define zero-operator formally — what properties must hold?',
+        'How does removing admin keys affect upgradeability?',
+        'Compare zero-operator to OpenZeppelin\'s Ownable pattern.'
+      ]},
+      { id: 'P2.2', name: 'Uniswap v4 hook as sole minter', prompts: [
+        'How does a v4 hook act as the exclusive mint/burn authority?',
+        'What lifecycle hooks are needed for bonding curve integration?',
+        'Describe the token flow from ETH deposit to token mint via the hook.'
+      ]},
+      { id: 'P2.3', name: '5 ETH per-transaction mint cap', prompts: [
+        'Why cap individual mints at 5 ETH? What attack does it prevent?',
+        'How does the cap interact with the bonding curve\'s price function?',
+        'Model the effect of the cap on large whale accumulation strategies.'
+      ]},
+      { id: 'I3.1', name: 'Exponential deprecation vs. halving', prompts: [
+        'Compare exponential deprecation to Bitcoin\'s halving schedule.',
+        'What is the game theory behind continuous vs. discrete supply reduction?',
+        'Derive the effective inflation rate under exponential deprecation.'
+      ]},
+      { id: 'I3.2', name: 'Ordinal position as identity', prompts: [
+        'How does ordinal position create a unique on-chain identity?',
+        'What properties does an ordinal-based identity system guarantee?',
+        'Compare ordinal identity to ENS and Soulbound tokens.'
+      ]},
+      { id: 'I3.3', name: 'Asymptotic supply cap mechanics', prompts: [
+        'Prove that total supply converges to K as e → ∞.',
+        'What is the practical difference between a hard cap and an asymptotic cap?',
+        'How does the asymptotic cap affect long-term tokenomics?'
+      ]},
+      { id: 'S4.1', name: 'Earnings distribution model', prompts: [
+        'Explain the 50/30/20 fee split (creator/stakers/burn).',
+        'How are staker rewards calculated on an hourly cycle?',
+        'What mechanism prevents stake-and-dump reward extraction?'
+      ]},
+      { id: 'S4.2', name: 'No lock-up staking game theory', prompts: [
+        'Without lock-up, what prevents rational actors from unstaking immediately?',
+        'Model the Nash equilibrium of the staking/unstaking game.',
+        'How does the burn component create alignment without lock-up?'
+      ]},
+    ];
+
+    let activeContext = CONTEXTS[0];
+    let messages = [];
+    let sessions = JSON.parse(localStorage.getItem('ord0-sessions') || '[]');
+    let currentSessionId = null;
+    let isStreaming = false;
+
+    function buildContextDropdown() {
+      contextDropdown.innerHTML = '';
+      CONTEXTS.forEach((ctx, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'ctx-option' + (ctx === activeContext ? ' active' : '');
+        btn.type = 'button';
+        btn.role = 'option';
+        if (ctx.id) {
+          btn.innerHTML = `<span class="ctx-id">${ctx.id}</span><span class="ctx-name">${ctx.name}</span>`;
+        } else {
+          btn.innerHTML = `<span class="ctx-name">${ctx.name}</span>`;
+        }
+        btn.addEventListener('click', () => {
+          activeContext = ctx;
+          contextBtn.textContent = (ctx.id ? ctx.id + ' — ' : '') + ctx.name + ' ▾';
+          contextDropdown.classList.remove('open');
+          updatePrompts();
+          buildContextDropdown();
+        });
+        contextDropdown.appendChild(btn);
+      });
+    }
+
+    function updatePrompts() {
+      const container = document.querySelector('.agent-prompts');
+      if (!container) return;
+      container.innerHTML = '';
+      activeContext.prompts.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'prompt-btn';
+        btn.dataset.prompt = p;
+        btn.textContent = p;
+        btn.addEventListener('click', () => sendMessage(p));
+        container.appendChild(btn);
+      });
+    }
+
+    contextBtn.addEventListener('click', () => {
+      contextDropdown.classList.toggle('open');
+    });
+
+    document.addEventListener('click', e => {
+      if (!contextBtn.contains(e.target) && !contextDropdown.contains(e.target)) {
+        contextDropdown.classList.remove('open');
+      }
+    });
+
+    buildContextDropdown();
+
+    function generateId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+    function saveSessions() { localStorage.setItem('ord0-sessions', JSON.stringify(sessions)); }
+
+    function renderSessions() {
+      sessionList.innerHTML = '';
+      if (sessions.length === 0) {
+        sessionList.innerHTML = '<p class="sidebar-hint">No sessions yet. Start a conversation.</p>';
+        return;
+      }
+      sessions.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'session-item' + (s.id === currentSessionId ? ' active' : '');
+        div.textContent = s.title || 'New session';
+        div.addEventListener('click', () => loadSession(s.id));
+        sessionList.appendChild(div);
+      });
+    }
+
+    function createSession() {
+      const session = { id: generateId(), title: '', messages: [], created: Date.now() };
+      sessions.unshift(session);
+      currentSessionId = session.id;
+      messages = [];
+      saveSessions();
+      renderSessions();
+      renderChat();
+    }
+
+    function loadSession(id) {
+      const session = sessions.find(s => s.id === id);
+      if (!session) return;
+      currentSessionId = id;
+      messages = [...session.messages];
+      renderSessions();
+      renderChat();
+    }
+
+    function updateCurrentSession() {
+      const session = sessions.find(s => s.id === currentSessionId);
+      if (!session) return;
+      session.messages = [...messages];
+      if (!session.title && messages.length > 0) {
+        const first = messages.find(m => m.role === 'user');
+        if (first) session.title = first.content.slice(0, 40) + (first.content.length > 40 ? '…' : '');
+      }
+      saveSessions();
+      renderSessions();
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function formatContent(text) {
+      let html = escapeHtml(text);
+      html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => `<pre><code>${code}</code></pre>`);
+      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong style="color:var(--ink);font-weight:600">$1</strong>');
+      html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return html;
+    }
+
+    function renderChat() {
+      const existing = chat.querySelectorAll('.msg, .msg-thinking');
+      existing.forEach(el => el.remove());
+
+      if (messages.length === 0) {
+        emptyState.style.display = 'flex';
+        return;
+      }
+      emptyState.style.display = 'none';
+
+      messages.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'msg msg-' + m.role;
+        div.innerHTML = `<div class="msg-label">${m.role === 'user' ? 'you' : 'ord0'}</div><div class="msg-body">${formatContent(m.content)}</div>`;
+        chat.appendChild(div);
+      });
+
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function showThinking() {
+      const div = document.createElement('div');
+      div.className = 'msg-thinking';
+      div.id = 'thinking';
+      div.innerHTML = '<div class="thinking-dot"></div><div class="thinking-dot"></div><div class="thinking-dot"></div>';
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function removeThinking() {
+      document.getElementById('thinking')?.remove();
+    }
+
+    async function sendMessage(text) {
+      if (!text.trim() || isStreaming) return;
+
+      if (!currentSessionId) createSession();
+      emptyState.style.display = 'none';
+
+      messages.push({ role: 'user', content: text.trim() });
+      updateCurrentSession();
+      renderChat();
+      input.value = '';
+      autoResize();
+
+      isStreaming = true;
+      sendBtn.classList.add('active');
+      showThinking();
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: messages.map(m => ({ role: m.role, content: m.content })),
+            context: (activeContext.id ? activeContext.id + ' — ' : '') + activeContext.name
+          })
+        });
+
+        removeThinking();
+
+        if (!res.ok) {
+          const err = await res.text();
+          messages.push({ role: 'assistant', content: `Error: ${res.status} — ${err}` });
+          updateCurrentSession();
+          renderChat();
+          return;
+        }
+
+        messages.push({ role: 'assistant', content: '' });
+        const msgIdx = messages.length - 1;
+
+        const assistantDiv = document.createElement('div');
+        assistantDiv.className = 'msg msg-assistant';
+        assistantDiv.innerHTML = '<div class="msg-label">ord0</div><div class="msg-body"></div>';
+        chat.appendChild(assistantDiv);
+        const bodyEl = assistantDiv.querySelector('.msg-body');
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
+            const data = line.slice(6);
+            if (data === '[DONE]') break;
+            try {
+              const parsed = JSON.parse(data);
+              if (parsed.content) {
+                messages[msgIdx].content += parsed.content;
+                bodyEl.innerHTML = formatContent(messages[msgIdx].content);
+                chat.scrollTop = chat.scrollHeight;
+              }
+            } catch {}
+          }
+        }
+
+        updateCurrentSession();
+      } catch (err) {
+        removeThinking();
+        messages.push({ role: 'assistant', content: `Connection error: ${err.message}` });
+        updateCurrentSession();
+        renderChat();
+      } finally {
+        isStreaming = false;
+        sendBtn.classList.remove('active');
+      }
+    }
+
+    function autoResize() {
+      input.style.height = 'auto';
+      input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+    }
+
+    input.addEventListener('input', autoResize);
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage(input.value);
+      }
+    });
+
+    sendBtn.addEventListener('click', () => sendMessage(input.value));
+
+    newSessionBtn.addEventListener('click', () => {
+      createSession();
+      input.focus();
+    });
+
+    renderSessions();
+    renderChat();
+  })();
+  </script>
+</body>
+</html>

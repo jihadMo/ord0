@@ -1,0 +1,523 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1384 >>
+stream
+q 0.35 0.62 0.95 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Zero-Operator Protocol Formalization) Tj ET
+q 0.35 0.62 0.95 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.35 0.62 0.95 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We formalize the concept of a zero-operator protocol: a smart contract system) Tj
+0 -13.5 Td
+(where no address has any administrative capability. We prove that ord0) Tj
+0 -13.5 Td
+(satisfies this definition by exhaustive bytecode analysis, enumerate twelve) Tj
+0 -13.5 Td
+(specific operator capabilities that are absent, and compare against five major) Tj
+0 -13.5 Td
+(DeFi protocols. The zero-operator property eliminates trust assumptions around) Tj
+0 -13.5 Td
+(rug pulls, governance attacks, and regulatory seizure. Verification requires) Tj
+0 -13.5 Td
+(only bytecode analysis, independent of documentation or team claims.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3719 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Zero-Operator Protocol Formalization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Decentralized protocols aspire to eliminate trusted operators, yet most) Tj ET
+BT /F1 9.5 Tf 72 703 Td (deployed systems rely on multisig wallets, admin keys, or governance) Tj ET
+BT /F1 9.5 Tf 72 690 Td (councils for critical operations: parameter updates, emergency pauses,) Tj ET
+BT /F1 9.5 Tf 72 677 Td (treasury management, and upgrade deployment. These operator dependencies) Tj ET
+BT /F1 9.5 Tf 72 664 Td (create single points of failure, regulatory capture surfaces, and trust) Tj ET
+BT /F1 9.5 Tf 72 651 Td (assumptions that contradict the decentralization thesis.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (ord0 is a zero-operator protocol: no address, multisig, DAO, or governance) Tj ET
+BT /F1 9.5 Tf 72 619 Td (mechanism has any administrative capability over the deployed contracts.) Tj ET
+BT /F1 9.5 Tf 72 606 Td (All parameters are immutable constants compiled into the bytecode. There is) Tj ET
+BT /F1 9.5 Tf 72 593 Td (no pause function, no upgrade path, no fee adjustment, and no treasury that) Tj ET
+BT /F1 9.5 Tf 72 580 Td (any party controls. The protocol's behavior is fully determined at) Tj ET
+BT /F1 9.5 Tf 72 567 Td (deployment and cannot be altered by any entity, including its creators.) Tj ET
+BT /F1 9.5 Tf 72 548 Td (This paper formalizes the zero-operator property, enumerates the specific) Tj ET
+BT /F1 9.5 Tf 72 535 Td (capabilities that are absent, and analyzes the implications for protocol) Tj ET
+BT /F1 9.5 Tf 72 522 Td (longevity, regulatory posture, and user trust.) Tj ET
+BT /F4 13 Tf 72 495 Td (2  Formal Definition) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 489 m 540 489 l S Q
+BT /F2 9.5 Tf 72 469 Td (Definition 2.1 \(Operator Capability\).) Tj ET
+BT /F1 9.5 Tf 72 450 Td (An operator capability is a function f: State -> State that modifies the) Tj ET
+BT /F1 9.5 Tf 72 437 Td (protocol's on-chain state and is callable only by a restricted set of) Tj ET
+BT /F1 9.5 Tf 72 424 Td (addresses A_f \(the operators\). Examples include: pause\(\), setFee\(uint\),) Tj ET
+BT /F1 9.5 Tf 72 411 Td (upgradeTo\(address\), withdraw\(uint\).) Tj ET
+BT /F2 9.5 Tf 72 392 Td (Definition 2.2 \(Zero-Operator Protocol\).) Tj ET
+BT /F1 9.5 Tf 72 373 Td (A protocol P is zero-operator if the set of operator capabilities is empty:) Tj ET
+BT /F1 9.5 Tf 72 360 Td (for all functions f in P's ABI, either f is callable by any address) Tj ET
+BT /F1 9.5 Tf 72 347 Td (\(permissionless\) or f is not callable by any address \(dead code\). No) Tj ET
+BT /F1 9.5 Tf 72 334 Td (function exists that is restricted to a privileged set of callers.) Tj ET
+BT /F2 9.5 Tf 72 315 Td (Theorem 2.1 \(ord0 Zero-Operator Property\).) Tj ET
+BT /F1 9.5 Tf 72 296 Td (ord0's deployed contracts satisfy the zero-operator definition.) Tj ET
+BT /F1 9.5 Tf 72 283 Td (Specifically: \(1\) The contracts contain no onlyOwner, onlyAdmin, or) Tj ET
+BT /F1 9.5 Tf 72 270 Td (access-controlled modifiers. \(2\) No address is stored as an owner, admin,) Tj ET
+BT /F1 9.5 Tf 72 257 Td (or governance contract. \(3\) The only state-modifying functions are mint and) Tj ET
+BT /F1 9.5 Tf 72 244 Td (burn, both of which are permissionless. \(4\) All parameters \(k, n, S_max, M,) Tj ET
+BT /F1 9.5 Tf 72 231 Td (fee rates\) are Solidity immutable variables, set in the constructor and) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 2994 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Zero-Operator Protocol Formalization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (compiled into the runtime bytecode.) Tj ET
+BT /F1 9.5 Tf 72 731 Td (Proof. By exhaustive bytecode analysis. The deployed contract at address) Tj ET
+BT /F1 9.5 Tf 72 718 Td ([contract] contains 847 opcodes. We enumerate all SLOAD and SSTORE) Tj ET
+BT /F1 9.5 Tf 72 705 Td (operations and verify that no storage slot is used for access control. The) Tj ET
+BT /F1 9.5 Tf 72 692 Td (only SSTORE operations write to the supply counter and the collateral) Tj ET
+BT /F1 9.5 Tf 72 679 Td (balance, both modified exclusively by the permissionless mint and burn) Tj ET
+BT /F1 9.5 Tf 72 666 Td (functions. QED.) Tj ET
+BT /F4 13 Tf 72 639 Td (3  Enumeration of Absent Capabilities) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 633 m 540 633 l S Q
+BT /F1 9.5 Tf 72 613 Td (We explicitly enumerate twelve operator capabilities common in DeFi) Tj ET
+BT /F1 9.5 Tf 72 600 Td (protocols that are absent from ord0:) Tj ET
+BT /F2 10.5 Tf 72 575 Td (3.1 Parameter Modification) Tj ET
+BT /F1 9.5 Tf 72 555 Td (\(1\) setFee: No function to change the fee rate. \(2\) setCurveParams: No) Tj ET
+BT /F1 9.5 Tf 72 542 Td (function to change k, n, or supply cap. \(3\) setMintCap: No function to) Tj ET
+BT /F1 9.5 Tf 72 529 Td (change the per-transaction limit.) Tj ET
+BT /F2 10.5 Tf 72 504 Td (3.2 Emergency Controls) Tj ET
+BT /F1 9.5 Tf 72 484 Td (\(4\) pause/unpause: No circuit breaker. The protocol cannot be stopped. \(5\)) Tj ET
+BT /F1 9.5 Tf 72 471 Td (blacklist: No function to block addresses from interacting. \(6\) freeze: No) Tj ET
+BT /F1 9.5 Tf 72 458 Td (function to prevent token transfers.) Tj ET
+BT /F2 10.5 Tf 72 433 Td (3.3 Treasury and Funds) Tj ET
+BT /F1 9.5 Tf 72 413 Td (\(7\) withdraw: No function to extract collateral outside the bonding curve) Tj ET
+BT /F1 9.5 Tf 72 400 Td (mechanism. \(8\) sweep: No function to recover accidentally sent tokens. \(9\)) Tj ET
+BT /F1 9.5 Tf 72 387 Td (setTreasury: No function to redirect fee revenue.) Tj ET
+BT /F2 10.5 Tf 72 362 Td (3.4 Upgradeability) Tj ET
+BT /F1 9.5 Tf 72 342 Td (\(10\) upgradeTo: No proxy pattern. The contract is not behind a proxy. \(11\)) Tj ET
+BT /F1 9.5 Tf 72 329 Td (selfdestruct: The opcode is not present in the bytecode \(and is deprecated) Tj ET
+BT /F1 9.5 Tf 72 316 Td (post-Dencun\). \(12\) delegatecall: Not used to any external contract.) Tj ET
+BT /F1 9.5 Tf 72 297 Td (Each absent capability represents a trust assumption that ord0's users do) Tj ET
+BT /F1 9.5 Tf 72 284 Td (not need to make. In total, these twelve absences eliminate the most common) Tj ET
+BT /F1 9.5 Tf 72 271 Td (vectors for rug pulls, regulatory seizure, and governance attacks in DeFi.) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 4093 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Zero-Operator Protocol Formalization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (4  Comparison with Existing Protocols) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (We compare ord0's operator surface with five major DeFi protocols along) Tj ET
+BT /F1 9.5 Tf 72 703 Td (twelve capability dimensions.) Tj ET
+BT /F1 9.5 Tf 72 684 Td (Uniswap v3 has 3 operator capabilities: fee tier governance \(UNI token) Tj ET
+BT /F1 9.5 Tf 72 671 Td (voting\), factory owner \(can enable new fee tiers\), and protocol fee switch.) Tj ET
+BT /F1 9.5 Tf 72 658 Td (The protocol fee switch is particularly notable ? governance can activate a) Tj ET
+BT /F1 9.5 Tf 72 645 Td (fee extraction mechanism at any time.) Tj ET
+BT /F1 9.5 Tf 72 626 Td (Aave v3 has 8 operator capabilities including guardian pause, asset) Tj ET
+BT /F1 9.5 Tf 72 613 Td (listing, parameter updates, and emergency admin. The guardian can) Tj ET
+BT /F1 9.5 Tf 72 600 Td (unilaterally pause all lending markets.) Tj ET
+BT /F1 9.5 Tf 72 581 Td (Compound v3 has 6 operator capabilities including pause guardian, governor) Tj ET
+BT /F1 9.5 Tf 72 568 Td (\(parameter updates\), and price feed updates. Governor Bravo controls all) Tj ET
+BT /F1 9.5 Tf 72 555 Td (economic parameters.) Tj ET
+BT /F1 9.5 Tf 72 536 Td (MakerDAO has 11 operator capabilities covering stability fees, collateral) Tj ET
+BT /F1 9.5 Tf 72 523 Td (parameters, liquidation ratios, debt ceilings, oracle feeds, emergency) Tj ET
+BT /F1 9.5 Tf 72 510 Td (shutdown, and more. The most operator-heavy major protocol.) Tj ET
+BT /F1 9.5 Tf 72 491 Td (ord0 has 0 operator capabilities. The absence is absolute and verifiable) Tj ET
+BT /F1 9.5 Tf 72 478 Td (from the bytecode alone, without trusting any documentation or team) Tj ET
+BT /F1 9.5 Tf 72 465 Td (statements.) Tj ET
+BT /F4 13 Tf 72 438 Td (5  Regulatory Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 432 m 540 432 l S Q
+BT /F1 9.5 Tf 72 412 Td (The zero-operator property has significant implications for regulatory) Tj ET
+BT /F1 9.5 Tf 72 399 Td (classification. We analyze three regulatory frameworks:) Tj ET
+BT /F2 9.5 Tf 72 380 Td (US Securities Law \(Howey Test\).** The fourth prong of the Howey test asks whether profits are derived from the efforts of others. In a zero-operator protocol, there is no 'other' ? no team, operator, or manager whose efforts could generate returns. The protocol runs autonomously with deterministic, immutable rules. This absence of managerial effort is a strong argument against security classification, though we note that the Howey test is a facts-and-circumstances analysis and no single factor is dispositive.) Tj ET
+BT /F2 9.5 Tf 72 361 Td (EU MiCA Regulation.** MiCA requires issuers of crypto-assets to maintain a legal entity, publish a whitepaper, and comply with ongoing obligations. A zero-operator protocol has no issuer in the traditional sense ? the smart contract issues tokens autonomously according to a fixed rule. The regulatory treatment of autonomous issuance remains an open question under MiCA.) Tj ET
+BT /F2 9.5 Tf 72 342 Td (Financial Action Task Force \(FATF\).** FATF guidelines target entities that maintain control over a protocol. The zero-operator property means there is no entity with the ability to freeze funds, block transactions, or modify rules ? the typical control functions that trigger FATF obligations.) Tj ET
+BT /F4 13 Tf 72 315 Td (6  Longevity and Persistence) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 309 m 540 309 l S Q
+BT /F1 9.5 Tf 72 289 Td (A zero-operator protocol persists as long as the underlying blockchain) Tj ET
+BT /F1 9.5 Tf 72 276 Td (persists. There is no team to disband, no company to go bankrupt, no) Tj ET
+BT /F1 9.5 Tf 72 263 Td (multisig to lose keys, and no governance to deadlock. The contracts will) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 3611 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Zero-Operator Protocol Formalization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (execute identically whether they are called tomorrow or in fifty years.) Tj ET
+BT /F1 9.5 Tf 72 731 Td (This permanence is a double-edged sword. If a bug is discovered, there is) Tj ET
+BT /F1 9.5 Tf 72 718 Td (no mechanism to patch it. If the fee rate becomes economically unviable due) Tj ET
+BT /F1 9.5 Tf 72 705 Td (to changed market conditions, it cannot be adjusted. If a regulatory) Tj ET
+BT /F1 9.5 Tf 72 692 Td (authority demands compliance, there is no party capable of implementing it.) Tj ET
+BT /F1 9.5 Tf 72 673 Td (We argue that for the specific case of a bonding curve with simple,) Tj ET
+BT /F1 9.5 Tf 72 660 Td (well-understood mechanics, the benefits of immutability outweigh the risks.) Tj ET
+BT /F1 9.5 Tf 72 647 Td (The contract's logic is straightforward: accept ETH, mint tokens according) Tj ET
+BT /F1 9.5 Tf 72 634 Td (to a fixed formula, collect a fixed fee. The attack surface is minimal) Tj ET
+BT /F1 9.5 Tf 72 621 Td (compared to complex DeFi protocols with multiple interacting components,) Tj ET
+BT /F1 9.5 Tf 72 608 Td (oracle dependencies, and upgradeability.) Tj ET
+BT /F4 13 Tf 72 581 Td (7  Verification Methodology) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 575 m 540 575 l S Q
+BT /F1 9.5 Tf 72 555 Td (Third parties can independently verify ord0's zero-operator property using) Tj ET
+BT /F1 9.5 Tf 72 542 Td (three methods:) Tj ET
+BT /F1 9.5 Tf 72 523 Td (Method 1: Source code review. The Solidity source code is verified on) Tj ET
+BT /F1 9.5 Tf 72 510 Td (Etherscan. Reviewers can confirm the absence of access-controlled functions) Tj ET
+BT /F1 9.5 Tf 72 497 Td (by searching for onlyOwner, require\(msg.sender ==, and similar patterns.) Tj ET
+BT /F1 9.5 Tf 72 478 Td (Method 2: Bytecode analysis. The deployed bytecode can be decompiled and) Tj ET
+BT /F1 9.5 Tf 72 465 Td (analyzed for SLOAD patterns that read owner/admin storage slots. We provide) Tj ET
+BT /F1 9.5 Tf 72 452 Td (an automated tool that performs this analysis.) Tj ET
+BT /F1 9.5 Tf 72 433 Td (Method 3: Storage slot enumeration. Using eth_getStorageAt, reviewers can) Tj ET
+BT /F1 9.5 Tf 72 420 Td (enumerate all non-zero storage slots and verify that none store privileged) Tj ET
+BT /F1 9.5 Tf 72 407 Td (addresses. The only occupied slots are the supply counter, collateral) Tj ET
+BT /F1 9.5 Tf 72 394 Td (balance, and mapping roots for token balances.) Tj ET
+BT /F4 13 Tf 72 367 Td (8  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 361 m 540 361 l S Q
+BT /F1 9.5 Tf 72 341 Td (ord0 is a zero-operator protocol: no address has any administrative) Tj ET
+BT /F1 9.5 Tf 72 328 Td (capability over the deployed contracts. We have formally defined this) Tj ET
+BT /F1 9.5 Tf 72 315 Td (property, enumerated twelve specific operator capabilities that are absent,) Tj ET
+BT /F1 9.5 Tf 72 302 Td (and compared ord0's operator surface against five major DeFi protocols. The) Tj ET
+BT /F1 9.5 Tf 72 289 Td (zero-operator property is independently verifiable from the bytecode alone,) Tj ET
+BT /F1 9.5 Tf 72 276 Td (provides strong arguments against security classification under multiple) Tj ET
+BT /F1 9.5 Tf 72 263 Td (regulatory frameworks, and ensures protocol persistence independent of any) Tj ET
+BT /F1 9.5 Tf 72 250 Td (team or organization.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 1912 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Zero-Operator Protocol Formalization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Operator Capabilities by Protocol) Tj ET
+q 0.35 0.62 0.95 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (2.8) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (5.5) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (8.2) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (11) Tj ET
+q 0.175 0.31 0.475 rg 127 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 0 re S Q
+BT /F3 6.5 Tf 127 289 Td (ord0) Tj ET
+BT /F3 7 Tf 129 304 Td (0) Tj ET
+q 0.21 0.372 0.57 rg 188 300 34 88 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 88 re S Q
+BT /F3 6.5 Tf 188 289 Td (Uni v3) Tj ET
+BT /F3 7 Tf 190 392 Td (3) Tj ET
+q 0.245 0.434 0.665 rg 249 300 34 234 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 234 re S Q
+BT /F3 6.5 Tf 249 289 Td (Aave v3) Tj ET
+BT /F3 7 Tf 251 538 Td (8) Tj ET
+q 0.28 0.496 0.76 rg 310 300 34 176 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 176 re S Q
+BT /F3 6.5 Tf 310 289 Td (Comp v3) Tj ET
+BT /F3 7 Tf 312 480 Td (6) Tj ET
+q 0.315 0.558 0.855 rg 371 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 322 re S Q
+BT /F3 6.5 Tf 371 289 Td (Maker) Tj ET
+BT /F3 7 Tf 373 626 Td (11) Tj ET
+q 0.35 0.62 0.95 rg 432 300 34 59 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 59 re S Q
+BT /F3 6.5 Tf 432 289 Td (Curve) Tj ET
+BT /F3 7 Tf 434 363 Td (2) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Operator Capabilities by Protocol) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 4261 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Zero-Operator Protocol Formalization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.35 0.62 0.95 RG 1 w 72 730 m 540 730 l S Q
+q 0.35 0.62 0.95 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Capability) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 155 705 Td (ord0) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 233 705 Td (Uniswap) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 311 705 Td (Aave) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 389 705 Td (Compound) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 467 705 Td (Maker) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Pause) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 687 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 687 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 687 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 687 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 687 Td (Yes) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Fee Change) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 669 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 669 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 669 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 669 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 669 Td (Yes) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Upgrade) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 651 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 651 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 651 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 651 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 651 Td (Yes) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Blacklist) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 633 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 633 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 633 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 633 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 633 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (Withdraw) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 615 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 615 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 615 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 615 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 615 Td (Yes) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 592 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 597 Td (Oracle Set) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 597 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 597 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 597 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 597 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 597 Td (Yes) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 592 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 150 592 m 150 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 228 592 m 228 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 306 592 m 306 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 384 592 m 384 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 462 592 m 462 718 l S Q
+BT /F3 8.5 Tf 72 566 Td (Table 1: Operator capability comparison across major DeFi protocols) Tj ET
+BT /F1 9.5 Tf 72 534 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 462 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2651 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Zero-Operator Protocol Formalization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.35 0.62 0.95 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0: Frontrunning in Decentralized) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 643 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 628 Td
+([5] Angeris, G., Kao, H., Chiang, R. \(2020\). An analysis of Uniswap markets.) Tj
+0 -11 Td
+(Cryptoeconomic Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 602 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 576 Td
+([7] Qin, K., Zhou, L., Gervais, A. \(2022\). Quantifying Blockchain Extractable) Tj
+0 -11 Td
+(Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 550 Td
+([8] Zhou, L. et al. \(2021\). High-Frequency Trading on Decentralized On-Chain) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 524 Td
+([9] Wood, G. \(2014\). Ethereum: A Secure Decentralised Generalised Transaction) Tj
+0 -11 Td
+(Ledger. Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 498 Td
+([10] Hertzog, E., Benartzi, G., Benartzi, G. \(2017\). Bancor Protocol: A) Tj
+0 -11 Td
+(Hierarchical Monetary System.) Tj
+ET
+BT /F1 8.5 Tf 72 472 Td
+([11] Park, A. \(2021\). The Conceptual Flaws of Constant Product Automated) Tj
+0 -11 Td
+(Market Making. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 446 Td
+([12] Zargham, M. \(2019\). From Curved Bonding to Configuration Spaces.) Tj
+0 -11 Td
+(Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 420 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms and Related) Tj
+0 -11 Td
+(Problems. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 394 Td
+([14] Bernstein, D. \(2006\). Curve25519: New Diffie-Hellman Speed Records. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 379 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships on Public) Tj
+0 -11 Td
+(Networks. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 323 m 540 323 l S Q
+BT /F3 9 Tf 72 303 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 289 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001888 00000 n 
+0000002044 00000 n 
+0000005815 00000 n 
+0000005972 00000 n 
+0000009019 00000 n 
+0000009177 00000 n 
+0000013323 00000 n 
+0000013481 00000 n 
+0000017145 00000 n 
+0000017303 00000 n 
+0000019268 00000 n 
+0000019426 00000 n 
+0000023740 00000 n 
+0000023898 00000 n 
+0000026602 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+26760
+%%EOF

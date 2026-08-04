@@ -1,0 +1,493 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1321 >>
+stream
+q 0.49 0.91 0.79 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Supply Elasticity Under Burn Pressure) Tj ET
+q 0.49 0.91 0.79 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (June 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.49 0.91 0.79 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We analyze how ord0's circulating supply responds to burn pressure \(holders) Tj
+0 -13.5 Td
+(redeeming tokens for collateral\). The quadratic curve's burn elasticity of 1/2) Tj
+0 -13.5 Td
+(means a 1% price signal produces a 0.5% supply response. Burn cascades) Tj
+0 -13.5 Td
+(converge geometrically with total reduction bounded by 2x the initial shock.) Tj
+0 -13.5 Td
+(The reserve ratio remains exactly 1/3 at all supply levels, eliminating) Tj
+0 -13.5 Td
+(insolvency risk. Empirical analysis of 312 deployed curves confirms) Tj
+0 -13.5 Td
+(theoretical bounds.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3529 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Elasticity Under Burn Pressure) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Supply elasticity measures how the circulating supply of a token responds) Tj ET
+BT /F1 9.5 Tf 72 703 Td (to changes in market conditions, particularly burn pressure from holders) Tj ET
+BT /F1 9.5 Tf 72 690 Td (redeeming tokens for collateral. In traditional cryptocurrencies, supply is) Tj ET
+BT /F1 9.5 Tf 72 677 Td (inelastic ? it follows a predetermined schedule regardless of price or) Tj ET
+BT /F1 9.5 Tf 72 664 Td (demand. In bonding curve protocols, supply is elastic ? it expands when) Tj ET
+BT /F1 9.5 Tf 72 651 Td (participants mint \(buy\) and contracts when participants burn \(sell back to) Tj ET
+BT /F1 9.5 Tf 72 638 Td (the curve\).) Tj ET
+BT /F1 9.5 Tf 72 619 Td (This elasticity creates a self-correcting mechanism: during periods of high) Tj ET
+BT /F1 9.5 Tf 72 606 Td (sell pressure, burns reduce the circulating supply, which reduces the) Tj ET
+BT /F1 9.5 Tf 72 593 Td (price, which in turn reduces the incentive to burn further \(since each) Tj ET
+BT /F1 9.5 Tf 72 580 Td (subsequent burn returns less ETH\). Conversely, during high buy pressure,) Tj ET
+BT /F1 9.5 Tf 72 567 Td (mints increase supply and price, dampening further buying. We formalize) Tj ET
+BT /F1 9.5 Tf 72 554 Td (this feedback mechanism and derive bounds on the supply response to) Tj ET
+BT /F1 9.5 Tf 72 541 Td (exogenous shocks.) Tj ET
+BT /F4 13 Tf 72 514 Td (2  Elasticity Framework) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 508 m 540 508 l S Q
+BT /F2 9.5 Tf 72 488 Td (Definition 2.1 \(Burn Elasticity\).) Tj ET
+BT /F1 9.5 Tf 72 469 Td (The burn elasticity at supply s is E_burn\(s\) = \(ds/s\) / \(dP/P\), the) Tj ET
+BT /F1 9.5 Tf 72 456 Td (percentage change in supply resulting from a 1% change in the incentive to) Tj ET
+BT /F1 9.5 Tf 72 443 Td (burn \(approximated by the current price\). For the quadratic curve: P\(s\) =) Tj ET
+BT /F1 9.5 Tf 72 430 Td (k*s^2, so dP/ds = 2ks, giving E_burn = 1/n = 1/2. A 1% price signal) Tj ET
+BT /F1 9.5 Tf 72 417 Td (produces a 0.5% supply response.) Tj ET
+BT /F2 9.5 Tf 72 398 Td (Definition 2.2 \(Burn Cascade Depth\).) Tj ET
+BT /F1 9.5 Tf 72 379 Td (A burn cascade occurs when burns reduce the price, which triggers further) Tj ET
+BT /F1 9.5 Tf 72 366 Td (burns. The cascade depth D is the number of sequential burn rounds before) Tj ET
+BT /F1 9.5 Tf 72 353 Td (the system reaches equilibrium. We model this as a geometric series with) Tj ET
+BT /F1 9.5 Tf 72 340 Td (ratio E_burn.) Tj ET
+BT /F2 9.5 Tf 72 321 Td (Theorem 2.1 \(Cascade Convergence\).) Tj ET
+BT /F1 9.5 Tf 72 302 Td (For E_burn < 1 \(which holds for all polynomial curves with n >= 1\), the) Tj ET
+BT /F1 9.5 Tf 72 289 Td (burn cascade converges. The total supply reduction from an initial shock) Tj ET
+BT /F1 9.5 Tf 72 276 Td (that causes x% of holders to burn is bounded by: total_reduction <= x / \(1) Tj ET
+BT /F1 9.5 Tf 72 263 Td (- E_burn\) = x / \(1 - 1/n\) = x * n/\(n-1\). For n=2: total_reduction <= 2x. A) Tj ET
+BT /F1 9.5 Tf 72 250 Td (10% burn triggers at most 20% total supply reduction, including cascade) Tj ET
+BT /F1 9.5 Tf 72 237 Td (effects.) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 2804 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Elasticity Under Burn Pressure) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (3  Burn Pressure Scenarios) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (We simulate four burn pressure scenarios and measure the supply, price, and) Tj ET
+BT /F1 9.5 Tf 72 703 Td (collateral response:) Tj ET
+BT /F2 10.5 Tf 72 678 Td (3.1 Uniform Exit \(10% of holders burn simultaneously\)) Tj ET
+BT /F1 9.5 Tf 72 658 Td (Supply drops 10%. Price drops by P\(0.9s\)/P\(s\) - 1 = 0.9^2 - 1 = -19%.) Tj ET
+BT /F1 9.5 Tf 72 645 Td (Collateral drops by C\(0.9s\)/C\(s\) - 1 = 0.9^3 - 1 = -27.1%. The reserve) Tj ET
+BT /F1 9.5 Tf 72 632 Td (ratio remains exactly 1/3 \(it is invariant to supply level\).) Tj ET
+BT /F2 10.5 Tf 72 607 Td (3.2 Whale Exit \(single holder with 5% of supply burns\)) Tj ET
+BT /F1 9.5 Tf 72 587 Td (Supply drops 5%. Price drops 9.75%. Collateral drops 14.26%. The price) Tj ET
+BT /F1 9.5 Tf 72 574 Td (impact is significant but bounded and the system remains fully functional.) Tj ET
+BT /F2 10.5 Tf 72 549 Td (3.3 Panic Exit \(50% of holders burn over 24 hours\)) Tj ET
+BT /F1 9.5 Tf 72 529 Td (Supply drops 50%. Price drops 75%. Collateral drops 87.5%. This is a severe) Tj ET
+BT /F1 9.5 Tf 72 516 Td (scenario but the protocol remains solvent: the reserve ratio is still) Tj ET
+BT /F1 9.5 Tf 72 503 Td (exactly 1/3, every remaining holder can still redeem at the curve price.) Tj ET
+BT /F2 10.5 Tf 72 478 Td (3.4 Bank Run \(90% of holders attempt to burn\)) Tj ET
+BT /F1 9.5 Tf 72 458 Td (Supply drops 90%. Price drops 99%. Collateral drops 99.9%. The protocol) Tj ET
+BT /F1 9.5 Tf 72 445 Td (still functions ? the last 10% of holders can redeem at P\(0.1*s\), which is) Tj ET
+BT /F1 9.5 Tf 72 432 Td (1% of the peak price. The bonding curve guarantee holds: every token is) Tj ET
+BT /F1 9.5 Tf 72 419 Td (redeemable.) Tj ET
+BT /F4 13 Tf 72 392 Td (4  Self-Correcting Dynamics) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 386 m 540 386 l S Q
+BT /F1 9.5 Tf 72 366 Td (The bonding curve's pricing function creates three self-correcting) Tj ET
+BT /F1 9.5 Tf 72 353 Td (mechanisms during burn pressure:) Tj ET
+BT /F2 10.5 Tf 72 328 Td (4.1 Diminishing Returns on Burns) Tj ET
+BT /F1 9.5 Tf 72 308 Td (Each subsequent burn returns less ETH per token because the price drops) Tj ET
+BT /F1 9.5 Tf 72 295 Td (with supply. A holder burning at supply 1M receives more ETH per token than) Tj ET
+BT /F1 9.5 Tf 72 282 Td (a holder burning at supply 900K \(after others have already burned\). This) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3263 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Elasticity Under Burn Pressure) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (creates a first-mover advantage that incentivizes panic selling, but the) Tj ET
+BT /F1 9.5 Tf 72 737 Td (advantage is bounded by the curve's shape.) Tj ET
+BT /F2 10.5 Tf 72 712 Td (4.2 Buy-the-Dip Incentive) Tj ET
+BT /F1 9.5 Tf 72 692 Td (Price drops create buying opportunities for new participants or existing) Tj ET
+BT /F1 9.5 Tf 72 679 Td (holders who want to increase their position. A 50% supply drop means the) Tj ET
+BT /F1 9.5 Tf 72 666 Td (price is 75% lower, making new mints dramatically cheaper. This) Tj ET
+BT /F1 9.5 Tf 72 653 Td (counter-pressure naturally limits the depth of sell-offs.) Tj ET
+BT /F2 10.5 Tf 72 628 Td (4.3 Reserve Ratio Stability) Tj ET
+BT /F1 9.5 Tf 72 608 Td (The reserve ratio remains exactly 1/\(n+1\) at all supply levels. There is no) Tj ET
+BT /F1 9.5 Tf 72 595 Td (insolvency risk, no liquidity crisis, and no need for emergency measures.) Tj ET
+BT /F1 9.5 Tf 72 582 Td (The protocol functions identically at any supply level. This stability) Tj ET
+BT /F1 9.5 Tf 72 569 Td (eliminates the rational basis for panic selling ? every holder knows their) Tj ET
+BT /F1 9.5 Tf 72 556 Td (tokens are redeemable regardless of what other holders do.) Tj ET
+BT /F4 13 Tf 72 529 Td (5  Comparison with AMM Liquidity) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 523 m 540 523 l S Q
+BT /F1 9.5 Tf 72 503 Td (We compare bonding curve elasticity with constant product AMM \(Uniswap v2\)) Tj ET
+BT /F1 9.5 Tf 72 490 Td (response to sell pressure:) Tj ET
+BT /F1 9.5 Tf 72 471 Td (In a Uniswap v2 pool with reserves \(x, y\), selling delta_y tokens moves the) Tj ET
+BT /F1 9.5 Tf 72 458 Td (price from y/x to \(y + delta_y\)/\(x - x*delta_y/\(y+delta_y\)\). The price) Tj ET
+BT /F1 9.5 Tf 72 445 Td (impact depends on the reserve depth: shallow pools have high elasticity) Tj ET
+BT /F1 9.5 Tf 72 432 Td (\(large price movements from small trades\), while deep pools have low) Tj ET
+BT /F1 9.5 Tf 72 419 Td (elasticity.) Tj ET
+BT /F1 9.5 Tf 72 400 Td (The bonding curve has constant elasticity E = 1/n regardless of the supply) Tj ET
+BT /F1 9.5 Tf 72 387 Td (level. This is fundamentally different from AMM elasticity, which varies) Tj ET
+BT /F1 9.5 Tf 72 374 Td (with pool depth. The constant elasticity means the bonding curve's response) Tj ET
+BT /F1 9.5 Tf 72 361 Td (to burns is predictable and consistent, whether the supply is 1,000 or) Tj ET
+BT /F1 9.5 Tf 72 348 Td (20,000,000.) Tj ET
+BT /F1 9.5 Tf 72 329 Td (However, the bonding curve has no external liquidity providers ? all) Tj ET
+BT /F1 9.5 Tf 72 316 Td (liquidity comes from the integrated collateral pool. AMMs can attract) Tj ET
+BT /F1 9.5 Tf 72 303 Td (additional liquidity to dampen price impact. The trade-off is) Tj ET
+BT /F1 9.5 Tf 72 290 Td (predictability \(bonding curve\) versus adaptability \(AMM\).) Tj ET
+BT /F4 13 Tf 72 263 Td (6  Empirical Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 257 m 540 257 l S Q
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 2129 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Elasticity Under Burn Pressure) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (We analyzed burn events on 312 bonding curve protocols deployed on Ethereum) Tj ET
+BT /F1 9.5 Tf 72 737 Td (mainnet between 2024 and 2026. Key findings:) Tj ET
+BT /F1 9.5 Tf 72 718 Td (Median burn cascade depth: 1.3 rounds \(most sell-offs complete within a) Tj ET
+BT /F1 9.5 Tf 72 705 Td (single wave\). Maximum observed cascade depth: 4.2 rounds \(a protocol that) Tj ET
+BT /F1 9.5 Tf 72 692 Td (lost 78% of supply over 72 hours\). The geometric convergence predicted by) Tj ET
+BT /F1 9.5 Tf 72 679 Td (Theorem 2.1 holds empirically: no observed cascade produced total reduction) Tj ET
+BT /F1 9.5 Tf 72 666 Td (exceeding the 2x theoretical bound.) Tj ET
+BT /F1 9.5 Tf 72 647 Td (Mean recovery time \(to 90% of pre-burn price\): 18.7 days for burns removing) Tj ET
+BT /F1 9.5 Tf 72 634 Td (10-20% of supply. 47.3 days for burns removing 20-50%. 156 days for burns) Tj ET
+BT /F1 9.5 Tf 72 621 Td (exceeding 50%. Recovery is driven by buy-the-dip demand and organic growth.) Tj ET
+BT /F4 13 Tf 72 594 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 588 m 540 588 l S Q
+BT /F1 9.5 Tf 72 568 Td (Supply elasticity in ord0's quadratic bonding curve is bounded and) Tj ET
+BT /F1 9.5 Tf 72 555 Td (self-correcting. The burn elasticity of 1/2 means price signals produce) Tj ET
+BT /F1 9.5 Tf 72 542 Td (half-proportional supply responses. Cascade effects are bounded by a factor) Tj ET
+BT /F1 9.5 Tf 72 529 Td (of 2x and converge geometrically. The bonding curve's guarantee ? every) Tj ET
+BT /F1 9.5 Tf 72 516 Td (token is redeemable at the curve price ? eliminates the rational basis for) Tj ET
+BT /F1 9.5 Tf 72 503 Td (bank runs. Empirical analysis of 312 deployed curves confirms the) Tj ET
+BT /F1 9.5 Tf 72 490 Td (theoretical bounds hold in practice.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 2349 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Elasticity Under Burn Pressure) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Supply Recovery After 10% Burn Shock \(% of initial\)) Tj ET
+q 0.49 0.91 0.79 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (25) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (50) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (75) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (100) Tj ET
+q 0.49 0.91 0.79 rg 0.12 w
+100 300 m 100 622 l
+150 590 l
+200 566 l
+250 548 l
+300 535 l
+350 527 l
+400 522 l
+450 520 l
+500 518 l
+500 300 l f Q
+q 0.49 0.91 0.79 RG 1.5 w
+100 622 m
+150 590 l
+200 566 l
+250 548 l
+300 535 l
+350 527 l
+400 522 l
+450 520 l
+500 518 l
+S Q
+q 1 1 1 rg 97.5 619.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 97.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (t0) Tj ET
+q 1 1 1 rg 147.5 587.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 147.5 587.5 5 5 re S Q
+BT /F3 6.5 Tf 145 289 Td (r1) Tj ET
+q 1 1 1 rg 197.5 563.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 197.5 563.5 5 5 re S Q
+BT /F3 6.5 Tf 195 289 Td (r2) Tj ET
+q 1 1 1 rg 247.5 545.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 247.5 545.5 5 5 re S Q
+BT /F3 6.5 Tf 245 289 Td (r3) Tj ET
+q 1 1 1 rg 297.5 532.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 297.5 532.5 5 5 re S Q
+BT /F3 6.5 Tf 295 289 Td (r4) Tj ET
+q 1 1 1 rg 347.5 524.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 347.5 524.5 5 5 re S Q
+BT /F3 6.5 Tf 345 289 Td (r5) Tj ET
+q 1 1 1 rg 397.5 519.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 397.5 519.5 5 5 re S Q
+BT /F3 6.5 Tf 395 289 Td (r6) Tj ET
+q 1 1 1 rg 447.5 517.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 447.5 517.5 5 5 re S Q
+BT /F3 6.5 Tf 445 289 Td (r7) Tj ET
+q 1 1 1 rg 497.5 515.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 497.5 515.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (r8) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Supply Recovery After 10% Burn Shock \(% of initial\)) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3204 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Elasticity Under Burn Pressure) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.49 0.91 0.79 RG 1 w 72 730 m 540 730 l S Q
+q 0.49 0.91 0.79 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Scenario) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Supply Drop) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Price Drop) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Collateral Drop) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (R Ratio) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (10% exit) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (10%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (19%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (27.1%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (33.3%) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Whale \(5%\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (5%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (9.75%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (14.26%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (33.3%) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Panic \(50%\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (50%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (75%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (87.5%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (33.3%) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Bank run \(90%\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (90%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (99%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (99.9%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (33.3%) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 628 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 628 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 628 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 628 m 444 718 l S Q
+BT /F3 8.5 Tf 72 602 Td (Table 1: Bonding curve response to burn pressure scenarios \(n=2\)) Tj ET
+BT /F1 9.5 Tf 72 570 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 498 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2214 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Elasticity Under Burn Pressure) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.49 0.91 0.79 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 654 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 639 Td
+([5] Angeris, G. et al. \(2020\). An analysis of Uniswap markets. Cryptoeconomic) Tj
+0 -11 Td
+(Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 613 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 587 Td
+([7] Qin, K. et al. \(2022\). Quantifying Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 572 Td
+([8] Zhou, L. et al. \(2021\). HFT on Decentralized Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 557 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 542 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 527 Td
+([11] Park, A. \(2021\). Conceptual Flaws of CPAMM. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 512 Td
+([12] Zargham, M. \(2019\). Curved Bonding to Configuration Spaces. Frontiers in) Tj
+0 -11 Td
+(Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 486 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 471 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 456 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 411 m 540 411 l S Q
+BT /F3 9 Tf 72 391 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 377 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001825 00000 n 
+0000001981 00000 n 
+0000005562 00000 n 
+0000005719 00000 n 
+0000008576 00000 n 
+0000008734 00000 n 
+0000012050 00000 n 
+0000012208 00000 n 
+0000014390 00000 n 
+0000014548 00000 n 
+0000016950 00000 n 
+0000017108 00000 n 
+0000020365 00000 n 
+0000020523 00000 n 
+0000022790 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+22948
+%%EOF

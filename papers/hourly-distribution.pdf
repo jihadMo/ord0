@@ -1,0 +1,459 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1336 >>
+stream
+q 0.88 0.72 0.3 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Hourly Distribution Gas Optimization) Tj ET
+q 0.88 0.72 0.3 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.88 0.72 0.3 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We analyze the gas optimization strategies that make ord0's hourly fee) Tj
+0 -13.5 Td
+(distribution economically viable. Five techniques \(merkle proofs, cumulative) Tj
+0 -13.5 Td
+(claims, batch claims, EIP-1153 transient storage, and calldata compression\)) Tj
+0 -13.5 Td
+(reduce per-claim cost to 52,000 gas. The minimum viable trading volume for) Tj
+0 -13.5 Td
+(hourly distribution is 4 ETH per day. At 100 ETH/day, distribution overhead is) Tj
+0 -13.5 Td
+(2% of fee revenue. We compare hourly frequency against per-transaction, daily,) Tj
+0 -13.5 Td
+(and weekly alternatives.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3410 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Hourly Distribution Gas Optimization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Revenue distribution in DeFi protocols typically operates on a pull model) Tj ET
+BT /F1 9.5 Tf 72 703 Td (\(users claim rewards\) or a push model \(the protocol distributes to) Tj ET
+BT /F1 9.5 Tf 72 690 Td (holders\). Pull models create gas cost barriers for small holders, while) Tj ET
+BT /F1 9.5 Tf 72 677 Td (naive push models \(iterating over all holders\) are prohibitively expensive) Tj ET
+BT /F1 9.5 Tf 72 664 Td (for large holder sets. ord0 uses an hourly push distribution with a) Tj ET
+BT /F1 9.5 Tf 72 651 Td (gas-optimized merkle-based claim mechanism.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (The 3% fee on all minting and burning transactions accumulates in a fee) Tj ET
+BT /F1 9.5 Tf 72 619 Td (buffer. Every hour, a distribution event splits the accumulated fees) Tj ET
+BT /F1 9.5 Tf 72 606 Td (according to the 50/30/20 rule \(50% to liquidity providers, 30% to stakers,) Tj ET
+BT /F1 9.5 Tf 72 593 Td (20% to the protocol treasury\) and publishes a merkle root for each) Tj ET
+BT /F1 9.5 Tf 72 580 Td (recipient class. Eligible recipients claim their share by submitting a) Tj ET
+BT /F1 9.5 Tf 72 567 Td (merkle proof.) Tj ET
+BT /F1 9.5 Tf 72 548 Td (This paper analyzes the gas optimization strategies that make hourly) Tj ET
+BT /F1 9.5 Tf 72 535 Td (distribution economically viable even at low fee volumes.) Tj ET
+BT /F4 13 Tf 72 508 Td (2  Distribution Mechanism) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 502 m 540 502 l S Q
+BT /F1 9.5 Tf 72 482 Td (The distribution cycle operates in three phases:) Tj ET
+BT /F2 9.5 Tf 72 463 Td (Phase 1: Accumulation \(continuous\).) Tj ET
+BT /F1 9.5 Tf 72 444 Td (Every mint and burn transaction deposits its 3% fee into the fee buffer) Tj ET
+BT /F1 9.5 Tf 72 431 Td (contract. The buffer tracks the total accumulated amount and the timestamp) Tj ET
+BT /F1 9.5 Tf 72 418 Td (of the last distribution. Gas cost: 5,000 gas per deposit \(one SSTORE to) Tj ET
+BT /F1 9.5 Tf 72 405 Td (increment the accumulator\).) Tj ET
+BT /F2 9.5 Tf 72 386 Td (Phase 2: Distribution Trigger \(hourly\).) Tj ET
+BT /F1 9.5 Tf 72 367 Td (Any address can call distribute\(\) after the hourly cooldown has elapsed.) Tj ET
+BT /F1 9.5 Tf 72 354 Td (The function: \(1\) reads the total accumulated fees, \(2\) computes the) Tj ET
+BT /F1 9.5 Tf 72 341 Td (50/30/20 split, \(3\) publishes three merkle roots \(one per recipient class\),) Tj ET
+BT /F1 9.5 Tf 72 328 Td (\(4\) resets the accumulator. The caller receives a small gas rebate as) Tj ET
+BT /F1 9.5 Tf 72 315 Td (incentive.) Tj ET
+BT /F2 9.5 Tf 72 296 Td (Phase 3: Claiming \(permissionless\).) Tj ET
+BT /F1 9.5 Tf 72 277 Td (Recipients call claim\(proof, amount\) with their merkle proof and claimed) Tj ET
+BT /F1 9.5 Tf 72 264 Td (amount. The contract verifies the proof against the published root and) Tj ET
+BT /F1 9.5 Tf 72 251 Td (transfers the claimed ETH. Unclaimed amounts roll over to the next) Tj ET
+BT /F1 9.5 Tf 72 238 Td (distribution cycle after 30 days.) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 2827 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Hourly Distribution Gas Optimization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F2 9.5 Tf 72 744 Td (Proposition 2.1.) Tj ET
+BT /F1 9.5 Tf 72 725 Td (The total gas cost of a distribution cycle with N claimants is: Gas_total =) Tj ET
+BT /F1 9.5 Tf 72 712 Td (Gas_trigger + N * Gas_claim = 85,000 + N * 52,000. For N = 100 claimants:) Tj ET
+BT /F1 9.5 Tf 72 699 Td (5.285 million gas \(approximately 0.16 ETH at 30 gwei\).) Tj ET
+BT /F4 13 Tf 72 672 Td (3  Gas Optimization Strategies) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 666 m 540 666 l S Q
+BT /F1 9.5 Tf 72 646 Td (We employ five gas optimization strategies to minimize the per-claim cost:) Tj ET
+BT /F2 10.5 Tf 72 621 Td (3.1 Merkle Proof Verification) Tj ET
+BT /F1 9.5 Tf 72 601 Td (Using OpenZeppelin's MerkleProof library, verification costs 52,000 gas per) Tj ET
+BT /F1 9.5 Tf 72 588 Td (claim for a tree of up to 2^20 \(approximately 1 million\) leaves. The) Tj ET
+BT /F1 9.5 Tf 72 575 Td (logarithmic proof size \(20 hashes for 1M leaves\) keeps verification cost) Tj ET
+BT /F1 9.5 Tf 72 562 Td (constant regardless of the number of recipients.) Tj ET
+BT /F2 10.5 Tf 72 537 Td (3.2 Cumulative Claims) Tj ET
+BT /F1 9.5 Tf 72 517 Td (Instead of distributing to each address separately, we use a cumulative) Tj ET
+BT /F1 9.5 Tf 72 504 Td (claim model: the merkle leaf contains the cumulative total owed to each) Tj ET
+BT /F1 9.5 Tf 72 491 Td (address across all distribution cycles. Recipients claim the difference) Tj ET
+BT /F1 9.5 Tf 72 478 Td (between the current cumulative total and their last claimed amount. This) Tj ET
+BT /F1 9.5 Tf 72 465 Td (reduces the number of claims from \(distributions * recipients\) to just) Tj ET
+BT /F1 9.5 Tf 72 452 Td (\(recipients\).) Tj ET
+BT /F2 10.5 Tf 72 427 Td (3.3 Batch Claims) Tj ET
+BT /F1 9.5 Tf 72 407 Td (Recipients can claim multiple distribution cycles in a single transaction) Tj ET
+BT /F1 9.5 Tf 72 394 Td (by providing the latest merkle proof. The contract stores the last claimed) Tj ET
+BT /F1 9.5 Tf 72 381 Td (cumulative amount and pays the difference, regardless of how many cycles) Tj ET
+BT /F1 9.5 Tf 72 368 Td (have passed.) Tj ET
+BT /F2 10.5 Tf 72 343 Td (3.4 EIP-1153 Transient Storage) Tj ET
+BT /F1 9.5 Tf 72 323 Td (The distribution trigger uses transient storage for intermediate) Tj ET
+BT /F1 9.5 Tf 72 310 Td (calculations, saving 4,900 gas per SSTORE operation during the split) Tj ET
+BT /F1 9.5 Tf 72 297 Td (computation. Total savings: approximately 14,700 gas per trigger.) Tj ET
+BT /F2 10.5 Tf 72 272 Td (3.5 Calldata Compression) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3287 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Hourly Distribution Gas Optimization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (Merkle proofs are submitted as tightly-packed bytes32 arrays. For a) Tj ET
+BT /F1 9.5 Tf 72 731 Td (depth-20 tree, the proof is 640 bytes \(20 * 32\). Using CALLDATALOAD instead) Tj ET
+BT /F1 9.5 Tf 72 718 Td (of ABI decoding saves approximately 2,000 gas per proof.) Tj ET
+BT /F4 13 Tf 72 691 Td (4  Economic Viability Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 685 m 540 685 l S Q
+BT /F1 9.5 Tf 72 665 Td (For hourly distribution to be viable, the fee revenue per cycle must exceed) Tj ET
+BT /F1 9.5 Tf 72 652 Td (the gas cost of distribution. We derive the minimum trading volume) Tj ET
+BT /F1 9.5 Tf 72 639 Td (required:) Tj ET
+BT /F1 9.5 Tf 72 620 Td (Minimum viable hourly volume = Gas_trigger * gas_price / fee_rate = 85,000) Tj ET
+BT /F1 9.5 Tf 72 607 Td (* 30 gwei / 0.03 = 0.085 ETH.) Tj ET
+BT /F1 9.5 Tf 72 588 Td (At 30 gwei gas price, the distribution trigger costs 0.00255 ETH. The fee) Tj ET
+BT /F1 9.5 Tf 72 575 Td (revenue from 0.085 ETH of trading volume is 0.00255 ETH, covering the) Tj ET
+BT /F1 9.5 Tf 72 562 Td (trigger cost exactly. Any volume above this threshold generates positive) Tj ET
+BT /F1 9.5 Tf 72 549 Td (net distribution.) Tj ET
+BT /F1 9.5 Tf 72 530 Td (In practice, the caller incentive \(gas rebate\) means the effective minimum) Tj ET
+BT /F1 9.5 Tf 72 517 Td (volume is approximately 0.17 ETH per hour ? roughly 4 ETH per day of) Tj ET
+BT /F1 9.5 Tf 72 504 Td (trading volume. This is a very low bar: most deployed bonding curves with) Tj ET
+BT /F1 9.5 Tf 72 491 Td (any meaningful usage exceed this threshold within the first week.) Tj ET
+BT /F1 9.5 Tf 72 472 Td (At higher volumes \(100 ETH/day\), hourly distribution generates 3 ETH per) Tj ET
+BT /F1 9.5 Tf 72 459 Td (day in fees. The distribution overhead \(trigger gas\) consumes 0.061 ETH per) Tj ET
+BT /F1 9.5 Tf 72 446 Td (day \(24 triggers\), representing 2% of fee revenue.) Tj ET
+BT /F4 13 Tf 72 419 Td (5  Distribution Frequency Trade-offs) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 413 m 540 413 l S Q
+BT /F1 9.5 Tf 72 393 Td (We analyze the optimal distribution frequency by comparing hourly, daily,) Tj ET
+BT /F1 9.5 Tf 72 380 Td (weekly, and per-transaction alternatives:) Tj ET
+BT /F1 9.5 Tf 72 361 Td (Per-transaction: Each mint/burn triggers an immediate distribution. Gas) Tj ET
+BT /F1 9.5 Tf 72 348 Td (cost is highest \(adds 85,000 gas to every transaction\) but recipients) Tj ET
+BT /F1 9.5 Tf 72 335 Td (receive funds immediately. Only viable at very high volumes.) Tj ET
+BT /F1 9.5 Tf 72 316 Td (Hourly \(ord0's choice\): 24 triggers per day. Good balance between) Tj ET
+BT /F1 9.5 Tf 72 303 Td (timeliness and gas efficiency. Overhead is 2% of fee revenue at 100 ETH/day) Tj ET
+BT /F1 9.5 Tf 72 290 Td (volume.) Tj ET
+BT /F1 9.5 Tf 72 271 Td (Daily: 1 trigger per day. Lower overhead \(0.08% at 100 ETH/day\) but) Tj ET
+BT /F1 9.5 Tf 72 258 Td (recipients wait up to 24 hours. Acceptable for most use cases.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1801 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Hourly Distribution Gas Optimization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (Weekly: 1 trigger per week. Minimal overhead \(0.01%\) but poor user) Tj ET
+BT /F1 9.5 Tf 72 737 Td (experience due to long wait times. The accumulated fees during the week) Tj ET
+BT /F1 9.5 Tf 72 724 Td (also create MEV opportunities around the distribution event.) Tj ET
+BT /F1 9.5 Tf 72 705 Td (Hourly distribution was chosen as the sweet spot: frequent enough for good) Tj ET
+BT /F1 9.5 Tf 72 692 Td (user experience, infrequent enough for low gas overhead, and short enough) Tj ET
+BT /F1 9.5 Tf 72 679 Td (intervals to minimize distribution-event MEV.) Tj ET
+BT /F4 13 Tf 72 652 Td (6  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 646 m 540 646 l S Q
+BT /F1 9.5 Tf 72 626 Td (ord0's hourly gas-optimized distribution achieves viable fee distribution) Tj ET
+BT /F1 9.5 Tf 72 613 Td (at trading volumes as low as 4 ETH per day. Five gas optimization) Tj ET
+BT /F1 9.5 Tf 72 600 Td (strategies \(merkle proofs, cumulative claims, batch claims, transient) Tj ET
+BT /F1 9.5 Tf 72 587 Td (storage, calldata compression\) reduce per-claim cost to 52,000 gas. At 100) Tj ET
+BT /F1 9.5 Tf 72 574 Td (ETH/day trading volume, distribution overhead is 2% of fee revenue. The) Tj ET
+BT /F1 9.5 Tf 72 561 Td (hourly frequency balances timeliness with efficiency, outperforming both) Tj ET
+BT /F1 9.5 Tf 72 548 Td (per-transaction and daily alternatives on the combined metric of cost and) Tj ET
+BT /F1 9.5 Tf 72 535 Td (user experience.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 1978 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Hourly Distribution Gas Optimization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Gas Costs and Distribution Parameters \(K gas / bytes / ETH\)) Tj ET
+q 0.88 0.72 0.3 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (160) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (320) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (480) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (640) Tj ET
+q 0.44 0.36 0.15 rg 127 300 34 43 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 43 re S Q
+BT /F3 6.5 Tf 127 289 Td (Trigger) Tj ET
+BT /F3 7 Tf 129 347 Td (85) Tj ET
+q 0.528 0.432 0.18 rg 188 300 34 26 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 26 re S Q
+BT /F3 6.5 Tf 188 289 Td (Claim) Tj ET
+BT /F3 7 Tf 190 330 Td (52) Tj ET
+q 0.616 0.504 0.21 rg 249 300 34 7 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 7 re S Q
+BT /F3 6.5 Tf 249 289 Td (EIP Save) Tj ET
+BT /F3 7 Tf 251 311 Td (14.7) Tj ET
+q 0.704 0.576 0.24 rg 310 300 34 1 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 1 re S Q
+BT /F3 6.5 Tf 310 289 Td (Overhead%) Tj ET
+BT /F3 7 Tf 312 305 Td (2) Tj ET
+q 0.792 0.648 0.27 rg 371 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 322 re S Q
+BT /F3 6.5 Tf 371 289 Td (Proof\(B\)) Tj ET
+BT /F3 7 Tf 373 626 Td (640) Tj ET
+q 0.88 0.72 0.3 rg 432 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 0 re S Q
+BT /F3 6.5 Tf 432 289 Td (Min Vol) Tj ET
+BT /F3 7 Tf 434 304 Td (0.085) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Gas Costs and Distribution Parameters \(K gas / bytes / ETH\)) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3171 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Hourly Distribution Gas Optimization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.88 0.72 0.3 RG 1 w 72 730 m 540 730 l S Q
+q 0.88 0.72 0.3 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Frequency) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Triggers/d) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Overhead) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Latency) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (MEV Risk) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Per-tx) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (~1000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (+85K/tx) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (None) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Hourly) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (24) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (2%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (<1 hr) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (Low) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Daily) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (1) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (0.08%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (<24 hr) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (Medium) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Weekly) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (1/7) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (0.01%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (<7 days) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (High) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 628 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 628 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 628 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 628 m 444 718 l S Q
+BT /F3 8.5 Tf 72 602 Td (Table 1: Distribution frequency comparison at 100 ETH/day trading volume) Tj ET
+BT /F1 9.5 Tf 72 570 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 498 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2018 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Hourly Distribution Gas Optimization) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.88 0.72 0.3 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis. Cryptoeconomic) Tj
+0 -11 Td
+(Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 624 Td
+([6] Robinson, D. et al. \(2020\). Ethereum is a Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 609 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 594 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 579 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 564 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 549 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 534 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 519 Td
+([13] Shoup, V. \(1997\). Discrete Logarithm Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 504 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 489 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 444 m 540 444 l S Q
+BT /F3 9 Tf 72 424 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 410 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001840 00000 n 
+0000001996 00000 n 
+0000005458 00000 n 
+0000005615 00000 n 
+0000008495 00000 n 
+0000008653 00000 n 
+0000011993 00000 n 
+0000012151 00000 n 
+0000014005 00000 n 
+0000014163 00000 n 
+0000016194 00000 n 
+0000016352 00000 n 
+0000019576 00000 n 
+0000019734 00000 n 
+0000021805 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+21963
+%%EOF

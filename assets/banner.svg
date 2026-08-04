@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a0a0f"/>
+      <stop offset="100%" stop-color="#12121a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="300" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#6366f1" stop-opacity="0.6"/>
+      <stop offset="80%" stop-color="#8b5cf6" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)" rx="12"/>
+  <rect x="0" y="296" width="1200" height="4" fill="url(#line)"/>
+  <!-- grid dots -->
+  <g fill="#ffffff" opacity="0.03">
+    <circle cx="60" cy="60" r="1.5"/><circle cx="120" cy="60" r="1.5"/><circle cx="180" cy="60" r="1.5"/><circle cx="240" cy="60" r="1.5"/><circle cx="300" cy="60" r="1.5"/><circle cx="360" cy="60" r="1.5"/><circle cx="420" cy="60" r="1.5"/><circle cx="480" cy="60" r="1.5"/><circle cx="540" cy="60" r="1.5"/><circle cx="600" cy="60" r="1.5"/><circle cx="660" cy="60" r="1.5"/><circle cx="720" cy="60" r="1.5"/><circle cx="780" cy="60" r="1.5"/><circle cx="840" cy="60" r="1.5"/><circle cx="900" cy="60" r="1.5"/><circle cx="960" cy="60" r="1.5"/><circle cx="1020" cy="60" r="1.5"/><circle cx="1080" cy="60" r="1.5"/><circle cx="1140" cy="60" r="1.5"/>
+    <circle cx="60" cy="120" r="1.5"/><circle cx="120" cy="120" r="1.5"/><circle cx="180" cy="120" r="1.5"/><circle cx="240" cy="120" r="1.5"/><circle cx="300" cy="120" r="1.5"/><circle cx="360" cy="120" r="1.5"/><circle cx="420" cy="120" r="1.5"/><circle cx="480" cy="120" r="1.5"/><circle cx="540" cy="120" r="1.5"/><circle cx="600" cy="120" r="1.5"/><circle cx="660" cy="120" r="1.5"/><circle cx="720" cy="120" r="1.5"/><circle cx="780" cy="120" r="1.5"/><circle cx="840" cy="120" r="1.5"/><circle cx="900" cy="120" r="1.5"/><circle cx="960" cy="120" r="1.5"/><circle cx="1020" cy="120" r="1.5"/><circle cx="1080" cy="120" r="1.5"/><circle cx="1140" cy="120" r="1.5"/>
+    <circle cx="60" cy="180" r="1.5"/><circle cx="120" cy="180" r="1.5"/><circle cx="180" cy="180" r="1.5"/><circle cx="240" cy="180" r="1.5"/><circle cx="300" cy="180" r="1.5"/><circle cx="360" cy="180" r="1.5"/><circle cx="420" cy="180" r="1.5"/><circle cx="480" cy="180" r="1.5"/><circle cx="540" cy="180" r="1.5"/><circle cx="600" cy="180" r="1.5"/><circle cx="660" cy="180" r="1.5"/><circle cx="720" cy="180" r="1.5"/><circle cx="780" cy="180" r="1.5"/><circle cx="840" cy="180" r="1.5"/><circle cx="900" cy="180" r="1.5"/><circle cx="960" cy="180" r="1.5"/><circle cx="1020" cy="180" r="1.5"/><circle cx="1080" cy="180" r="1.5"/><circle cx="1140" cy="180" r="1.5"/>
+    <circle cx="60" cy="240" r="1.5"/><circle cx="120" cy="240" r="1.5"/><circle cx="180" cy="240" r="1.5"/><circle cx="240" cy="240" r="1.5"/><circle cx="300" cy="240" r="1.5"/><circle cx="360" cy="240" r="1.5"/><circle cx="420" cy="240" r="1.5"/><circle cx="480" cy="240" r="1.5"/><circle cx="540" cy="240" r="1.5"/><circle cx="600" cy="240" r="1.5"/><circle cx="660" cy="240" r="1.5"/><circle cx="720" cy="240" r="1.5"/><circle cx="780" cy="240" r="1.5"/><circle cx="840" cy="240" r="1.5"/><circle cx="900" cy="240" r="1.5"/><circle cx="960" cy="240" r="1.5"/><circle cx="1020" cy="240" r="1.5"/><circle cx="1080" cy="240" r="1.5"/><circle cx="1140" cy="240" r="1.5"/>
+  </g>
+  <!-- curve visualization -->
+  <path d="M 100 220 C 200 220 250 200 350 180 C 450 160 500 100 600 90 C 700 80 750 85 800 100 C 850 115 900 140 950 130 C 1000 120 1050 110 1100 105" stroke="url(#accent)" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+  <path d="M 100 240 C 200 235 300 220 400 200 C 500 180 550 140 650 120 C 750 100 800 110 850 115 C 900 120 950 105 1050 95 C 1100 90 1120 88 1140 87" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.2"/>
+  <!-- logo -->
+  <text x="600" y="140" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="bold" fill="#ffffff" letter-spacing="-2">
+    ord<tspan fill="url(#accent)">0</tspan>
+  </text>
+  <text x="600" y="185" text-anchor="middle" font-family="'SF Mono', 'Fira Code', 'Cascadia Code', monospace" font-size="16" fill="#a1a1aa" letter-spacing="4">
+    AUTONOMOUS CRYPTOGRAPHIC RESEARCH
+  </text>
+</svg>

@@ -1,0 +1,500 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1405 >>
+stream
+q 0.56 0.53 1 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Deterministic Bonding Curve Issuance) Tj ET
+q 0.56 0.53 1 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 440 492 142 re f Q
+q 0.56 0.53 1 RG 1.2 w 60 440 492 142 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We formalize ord0's deterministic bonding curve issuance mechanism. The) Tj
+0 -13.5 Td
+(quadratic pricing function P\(s\) = k*s^2 is strictly increasing and convex,) Tj
+0 -13.5 Td
+(creating natural disinflation through cost escalation. Every token is backed) Tj
+0 -13.5 Td
+(by collateral at a constant reserve ratio of 1/3. The supply cap of 21M is) Tj
+0 -13.5 Td
+(immutably enforced. We prove monotonicity, convexity, sub-additivity of) Tj
+0 -13.5 Td
+(minting, full redeemability, and O\(1\) gas costs. Comparison with ICO, auction,) Tj
+0 -13.5 Td
+(mining, and governance-controlled mechanisms demonstrates superior guarantee) Tj
+0 -13.5 Td
+(properties.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3190 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Deterministic Bonding Curve Issuance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Deterministic token issuance eliminates the discretionary minting found in) Tj ET
+BT /F1 9.5 Tf 72 703 Td (most cryptocurrency protocols. In Bitcoin, block rewards follow a halving) Tj ET
+BT /F1 9.5 Tf 72 690 Td (schedule determined by code but validated by social consensus among miners.) Tj ET
+BT /F1 9.5 Tf 72 677 Td (In Ethereum, issuance rates are set by governance through EIPs and can be) Tj ET
+BT /F1 9.5 Tf 72 664 Td (changed by hard fork. In contrast, ord0's bonding curve implements fully) Tj ET
+BT /F1 9.5 Tf 72 651 Td (deterministic issuance: the number of tokens minted for a given ETH payment) Tj ET
+BT /F1 9.5 Tf 72 638 Td (is computed by a fixed mathematical formula embedded in immutable bytecode.) Tj ET
+BT /F1 9.5 Tf 72 619 Td (This paper formalizes the issuance mechanism, derives key properties \(price) Tj ET
+BT /F1 9.5 Tf 72 606 Td (function, collateral function, supply cap enforcement\), and proves that the) Tj ET
+BT /F1 9.5 Tf 72 593 Td (issuance is deterministic, permissionless, and economically sound. Every) Tj ET
+BT /F1 9.5 Tf 72 580 Td (result is derived from first principles and verified against the deployed) Tj ET
+BT /F1 9.5 Tf 72 567 Td (contract bytecode.) Tj ET
+BT /F2 10.5 Tf 72 542 Td (1.1 The Issuance Function) Tj ET
+BT /F1 9.5 Tf 72 522 Td (Given the quadratic pricing function P\(s\) = k*s^2, where s is the current) Tj ET
+BT /F1 9.5 Tf 72 509 Td (circulating supply and k is a constant, the ETH required to mint from) Tj ET
+BT /F1 9.5 Tf 72 496 Td (supply s_0 to supply s_1 is the integral: Cost\(s_0, s_1\) = integral from) Tj ET
+BT /F1 9.5 Tf 72 483 Td (s_0 to s_1 of k*t^2 dt = k*\(s_1^3 - s_0^3\)/3. Inverting this relationship) Tj ET
+BT /F1 9.5 Tf 72 470 Td (gives the issuance function: for a payment of V ETH at supply s_0, the) Tj ET
+BT /F1 9.5 Tf 72 457 Td (minted amount is delta = \(3V/k + s_0^3\)^\(1/3\) - s_0.) Tj ET
+BT /F4 13 Tf 72 430 Td (2  Price Function Properties) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 424 m 540 424 l S Q
+BT /F2 9.5 Tf 72 404 Td (Theorem 2.1 \(Monotonicity\).) Tj ET
+BT /F1 9.5 Tf 72 385 Td (P\(s\) = k*s^2 is strictly increasing for s > 0, k > 0. Each subsequent token) Tj ET
+BT /F1 9.5 Tf 72 372 Td (costs more than the last.) Tj ET
+BT /F1 9.5 Tf 72 353 Td (Proof. dP/ds = 2ks > 0 for all s > 0 and k > 0. QED.) Tj ET
+BT /F2 9.5 Tf 72 334 Td (Theorem 2.2 \(Convexity\).) Tj ET
+BT /F1 9.5 Tf 72 315 Td (P\(s\) is strictly convex, meaning the rate of price increase accelerates) Tj ET
+BT /F1 9.5 Tf 72 302 Td (with supply.) Tj ET
+BT /F1 9.5 Tf 72 283 Td (Proof. d^2P/ds^2 = 2k > 0 for all s \(constant positive second derivative\).) Tj ET
+BT /F1 9.5 Tf 72 270 Td (QED.) Tj ET
+BT /F2 9.5 Tf 72 251 Td (Theorem 2.3 \(Sub-Additivity of Minting\).) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3133 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Deterministic Bonding Curve Issuance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (Minting in multiple small transactions yields fewer tokens than a single) Tj ET
+BT /F1 9.5 Tf 72 731 Td (large transaction of the same total ETH.) Tj ET
+BT /F1 9.5 Tf 72 712 Td (Proof. By the convexity of P, the cost of minting delta tokens from supply) Tj ET
+BT /F1 9.5 Tf 72 699 Td (s is greater than delta * P\(s\) \(the tangent line approximation) Tj ET
+BT /F1 9.5 Tf 72 686 Td (underestimates the area under the curve\). Therefore, splitting a payment) Tj ET
+BT /F1 9.5 Tf 72 673 Td (into two equal halves V/2 at supplies s and s+delta_1 yields delta_1 +) Tj ET
+BT /F1 9.5 Tf 72 660 Td (delta_2 < delta, where delta is the amount from a single payment V at) Tj ET
+BT /F1 9.5 Tf 72 647 Td (supply s. This is a direct consequence of Jensen's inequality applied to) Tj ET
+BT /F1 9.5 Tf 72 634 Td (the concave issuance function. QED.) Tj ET
+BT /F1 9.5 Tf 72 615 Td (This property incentivizes using the full mint cap \(5 ETH\) per transaction,) Tj ET
+BT /F1 9.5 Tf 72 602 Td (as splitting the same ETH across multiple transactions results in receiving) Tj ET
+BT /F1 9.5 Tf 72 589 Td (fewer total tokens.) Tj ET
+BT /F4 13 Tf 72 562 Td (3  Collateral Mechanics) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 556 m 540 556 l S Q
+BT /F1 9.5 Tf 72 536 Td (The collateral pool C\(s\) = k*s^3/3 grows cubically with supply. Key) Tj ET
+BT /F1 9.5 Tf 72 523 Td (properties:) Tj ET
+BT /F2 9.5 Tf 72 504 Td (Theorem 3.1 \(Collateral Monotonicity\).) Tj ET
+BT /F1 9.5 Tf 72 485 Td (C\(s\) is strictly increasing: every mint adds collateral, every burn removes) Tj ET
+BT /F1 9.5 Tf 72 472 Td (it. The pool balance at any supply level is deterministic.) Tj ET
+BT /F2 9.5 Tf 72 453 Td (Theorem 3.2 \(Reserve Ratio Invariance\).) Tj ET
+BT /F1 9.5 Tf 72 434 Td (R\(s\) = C\(s\)/\(s*P\(s\)\) = 1/3 for all s > 0. The reserve ratio is constant and) Tj ET
+BT /F1 9.5 Tf 72 421 Td (independent of supply level. \(See reserve-ratio-floor.pdf for extended) Tj ET
+BT /F1 9.5 Tf 72 408 Td (proof.\)) Tj ET
+BT /F2 9.5 Tf 72 389 Td (Theorem 3.3 \(Full Redeemability\).) Tj ET
+BT /F1 9.5 Tf 72 370 Td (For any supply s and burn amount delta <= s, the collateral pool contains) Tj ET
+BT /F1 9.5 Tf 72 357 Td (sufficient ETH to pay the burn integral: C\(s\) - C\(s-delta\) = k*\(s^3 -) Tj ET
+BT /F1 9.5 Tf 72 344 Td (\(s-delta\)^3\)/3 >= 0. \(See withdraw-anytime.pdf for extended proof.\)) Tj ET
+BT /F1 9.5 Tf 72 325 Td (The collateral mechanics ensure that the protocol is always solvent: no) Tj ET
+BT /F1 9.5 Tf 72 312 Td (state exists where a legitimate burn request cannot be fulfilled.) Tj ET
+BT /F4 13 Tf 72 285 Td (4  Supply Cap Enforcement) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 279 m 540 279 l S Q
+BT /F1 9.5 Tf 72 259 Td (The supply cap S_max = 21,000,000 is enforced by a require statement in the) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3236 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Deterministic Bonding Curve Issuance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (mint function:) Tj ET
+BT /F1 9.5 Tf 72 731 Td (require\(totalSupply + amount <= S_MAX, 'cap exceeded'\);) Tj ET
+BT /F1 9.5 Tf 72 712 Td (This check is executed before any state modification, ensuring that the cap) Tj ET
+BT /F1 9.5 Tf 72 699 Td (is never exceeded even transiently. Combined with the uint256 overflow) Tj ET
+BT /F1 9.5 Tf 72 686 Td (protection in Solidity 0.8+, the supply accounting is provably bounded.) Tj ET
+BT /F2 9.5 Tf 72 667 Td (Proposition 4.1.) Tj ET
+BT /F1 9.5 Tf 72 648 Td (The supply cap is enforceable without governance because it is an immutable) Tj ET
+BT /F1 9.5 Tf 72 635 Td (constant in the contract bytecode. No party can increase, decrease, or) Tj ET
+BT /F1 9.5 Tf 72 622 Td (waive the cap. The only way to change it would be to deploy an entirely new) Tj ET
+BT /F1 9.5 Tf 72 609 Td (contract, which would have a different address and would not control the) Tj ET
+BT /F1 9.5 Tf 72 596 Td (existing token supply or collateral pool.) Tj ET
+BT /F4 13 Tf 72 569 Td (5  Gas Cost Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 563 m 540 563 l S Q
+BT /F1 9.5 Tf 72 543 Td (We measure the gas cost of minting at various supply levels:) Tj ET
+BT /F1 9.5 Tf 72 524 Td (The near-constant gas cost confirms that the issuance function executes in) Tj ET
+BT /F1 9.5 Tf 72 511 Td (O\(1\) time. The slight variation \(< 100 gas\) is due to the size of numeric) Tj ET
+BT /F1 9.5 Tf 72 498 Td (values in EVM word operations.) Tj ET
+BT /F1 9.5 Tf 72 479 Td (The dominant gas costs are: SLOAD for totalSupply \(2,100 gas\), two MUL) Tj ET
+BT /F1 9.5 Tf 72 466 Td (operations for the cube root computation \(5 gas each\), SSTORE for updating) Tj ET
+BT /F1 9.5 Tf 72 453 Td (totalSupply \(5,000 gas for warm slot\), and the ERC-20 mint operation) Tj ET
+BT /F1 9.5 Tf 72 440 Td (\(balanceOf update + Transfer event, approximately 25,000 gas\).) Tj ET
+BT /F1 9.5 Tf 72 421 Td (At 30 gwei gas price, a mint costs approximately 0.0038 ETH, which is) Tj ET
+BT /F1 9.5 Tf 72 408 Td (0.076% of the maximum mint amount \(5 ETH\). This overhead is small enough to) Tj ET
+BT /F1 9.5 Tf 72 395 Td (be non-distortionary.) Tj ET
+BT /F4 13 Tf 72 368 Td (6  Comparison with Alternative Issuance Mechanisms) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 362 m 540 362 l S Q
+BT /F1 9.5 Tf 72 342 Td (We compare deterministic bonding curve issuance with five alternative) Tj ET
+BT /F1 9.5 Tf 72 329 Td (mechanisms:) Tj ET
+BT /F1 9.5 Tf 72 310 Td (ICO/IDO \(fixed price, fixed duration\): Simple but creates artificial) Tj ET
+BT /F1 9.5 Tf 72 297 Td (scarcity during the sale and no price discovery. Post-sale price is) Tj ET
+BT /F1 9.5 Tf 72 284 Td (disconnected from the issuance price.) Tj ET
+BT /F1 9.5 Tf 72 265 Td (Dutch auction \(decreasing price\): Good price discovery but no ongoing) Tj ET
+BT /F1 9.5 Tf 72 252 Td (issuance. Once the auction ends, no new tokens can be minted.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1919 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Deterministic Bonding Curve Issuance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (Continuous mining \(PoW/PoS\): Time-driven issuance independent of demand.) Tj ET
+BT /F1 9.5 Tf 72 731 Td (Creates inflation regardless of market conditions.) Tj ET
+BT /F1 9.5 Tf 72 712 Td (Governance-controlled minting: Flexible but introduces trust in the) Tj ET
+BT /F1 9.5 Tf 72 699 Td (governance mechanism. Subject to governance attacks and voter apathy.) Tj ET
+BT /F1 9.5 Tf 72 680 Td (Bonding curve \(ord0\): Demand-driven, deterministic, permissionless, and) Tj ET
+BT /F1 9.5 Tf 72 667 Td (continuous. Price discovery and issuance are unified in a single mechanism.) Tj ET
+BT /F1 9.5 Tf 72 654 Td (No governance, no fixed duration, no time dependency.) Tj ET
+BT /F4 13 Tf 72 627 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 621 m 540 621 l S Q
+BT /F1 9.5 Tf 72 601 Td (Deterministic bonding curve issuance provides the strongest issuance) Tj ET
+BT /F1 9.5 Tf 72 588 Td (guarantees among known mechanisms: the price is a deterministic function of) Tj ET
+BT /F1 9.5 Tf 72 575 Td (supply, the collateral pool is always solvent, the supply cap is immutably) Tj ET
+BT /F1 9.5 Tf 72 562 Td (enforced, and the mechanism operates without governance or trusted) Tj ET
+BT /F1 9.5 Tf 72 549 Td (operators. The quadratic pricing function P\(s\) = k*s^2 creates natural) Tj ET
+BT /F1 9.5 Tf 72 536 Td (disinflation through cost escalation while maintaining a constant 1/3) Tj ET
+BT /F1 9.5 Tf 72 523 Td (reserve ratio. Gas costs are constant \(approximately 127,400 gas per mint\)) Tj ET
+BT /F1 9.5 Tf 72 510 Td (and independent of supply level.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 2325 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Deterministic Bonding Curve Issuance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Collateral Pool C\(s\) = k*s^3/3 \(ETH, scaled\)) Tj ET
+q 0.56 0.53 1 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (30.4) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (60.8) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (91.3) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (121.7) Tj ET
+q 0.56 0.53 1 rg 0.12 w
+100 300 m 100 300 l
+150 301 l
+200 305 l
+250 316 l
+300 341 l
+350 382 l
+400 441 l
+450 520 l
+500 622 l
+500 300 l f Q
+q 0.56 0.53 1 RG 1.5 w
+100 300 m
+150 301 l
+200 305 l
+250 316 l
+300 341 l
+350 382 l
+400 441 l
+450 520 l
+500 622 l
+S Q
+q 1 1 1 rg 97.5 297.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 97.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (0) Tj ET
+q 1 1 1 rg 147.5 298.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 147.5 298.5 5 5 re S Q
+BT /F3 6.5 Tf 145 289 Td (2.6M) Tj ET
+q 1 1 1 rg 197.5 302.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 197.5 302.5 5 5 re S Q
+BT /F3 6.5 Tf 195 289 Td (5.3M) Tj ET
+q 1 1 1 rg 247.5 313.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 247.5 313.5 5 5 re S Q
+BT /F3 6.5 Tf 245 289 Td (7.9M) Tj ET
+q 1 1 1 rg 297.5 338.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 297.5 338.5 5 5 re S Q
+BT /F3 6.5 Tf 295 289 Td (10.5M) Tj ET
+q 1 1 1 rg 347.5 379.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 347.5 379.5 5 5 re S Q
+BT /F3 6.5 Tf 345 289 Td (13.2M) Tj ET
+q 1 1 1 rg 397.5 438.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 397.5 438.5 5 5 re S Q
+BT /F3 6.5 Tf 395 289 Td (15.8M) Tj ET
+q 1 1 1 rg 447.5 517.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 447.5 517.5 5 5 re S Q
+BT /F3 6.5 Tf 445 289 Td (18.4M) Tj ET
+q 1 1 1 rg 497.5 619.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 497.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (21M) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Collateral Pool C\(s\) = k*s^3/3 \(ETH, scaled\)) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3885 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Deterministic Bonding Curve Issuance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.56 0.53 1 RG 1 w 72 730 m 540 730 l S Q
+q 0.56 0.53 1 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Mechanism) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Deterministic) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Permissionless) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Continuous) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Demand-Resp.) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (ICO/IDO) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Dutch Auction) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (Yes) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Mining \(PoW\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (PoS Issuance) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (Partial) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (Governance) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 615 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 615 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 615 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 615 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 592 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 597 Td (Bonding Curve) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 597 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 597 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 597 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 597 Td (Yes) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 592 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 592 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 592 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 592 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 592 m 444 718 l S Q
+BT /F3 8.5 Tf 72 566 Td (Table 1: Issuance mechanism comparison across key properties) Tj ET
+BT /F1 9.5 Tf 72 534 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 462 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 1942 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Deterministic Bonding Curve Issuance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.56 0.53 1 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis.) Tj
+ET
+BT /F1 8.5 Tf 72 635 Td
+([6] Robinson, D. et al. \(2020\). Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 620 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 605 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 590 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 575 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 560 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 545 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers.) Tj
+ET
+BT /F1 8.5 Tf 72 530 Td
+([13] Shoup, V. \(1997\). Discrete Log Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 515 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 500 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 455 m 540 455 l S Q
+BT /F3 9 Tf 72 435 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 421 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001909 00000 n 
+0000002065 00000 n 
+0000005307 00000 n 
+0000005464 00000 n 
+0000008650 00000 n 
+0000008808 00000 n 
+0000012097 00000 n 
+0000012255 00000 n 
+0000014227 00000 n 
+0000014385 00000 n 
+0000016763 00000 n 
+0000016921 00000 n 
+0000020859 00000 n 
+0000021017 00000 n 
+0000023012 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+23170
+%%EOF

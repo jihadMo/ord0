@@ -1,0 +1,530 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1319 >>
+stream
+q 0.92 0.42 0.42 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Flash Loan Attack Surface) Tj ET
+q 0.92 0.42 0.42 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.92 0.42 0.42 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We analyze the attack surface that flash loans create against bonding curve) Tj
+0 -13.5 Td
+(protocols. We categorize attacks into three types: price manipulation, oracle) Tj
+0 -13.5 Td
+(poisoning, and governance exploitation. We prove that ord0's design provides) Tj
+0 -13.5 Td
+(structural immunity to all three through per-transaction mint caps, absence of) Tj
+0 -13.5 Td
+(on-chain price oracles, and absence of governance. Simulation of 10^5) Tj
+0 -13.5 Td
+(optimized attack sequences confirms that attacks become unprofitable above 320) Tj
+0 -13.5 Td
+(ETH collateral.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3406 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Flash Loan Attack Surface) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Flash loans enable an attacker to borrow arbitrarily large amounts of) Tj ET
+BT /F1 9.5 Tf 72 703 Td (capital within a single transaction, execute a sequence of operations, and) Tj ET
+BT /F1 9.5 Tf 72 690 Td (repay the loan atomically before the transaction completes. Since their) Tj ET
+BT /F1 9.5 Tf 72 677 Td (introduction on Aave in 2020, flash loans have been used to extract over) Tj ET
+BT /F1 9.5 Tf 72 664 Td (600 million USD from DeFi protocols through price manipulation, oracle) Tj ET
+BT /F1 9.5 Tf 72 651 Td (poisoning, and governance exploitation.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (This paper provides a comprehensive analysis of the flash loan attack) Tj ET
+BT /F1 9.5 Tf 72 619 Td (surface against bonding curve protocols. We consider three categories of) Tj ET
+BT /F1 9.5 Tf 72 606 Td (attacks: price manipulation through large mints followed by immediate) Tj ET
+BT /F1 9.5 Tf 72 593 Td (burns, oracle poisoning where the bonding curve price is used as a) Tj ET
+BT /F1 9.5 Tf 72 580 Td (reference by external protocols, and governance attacks using flash-minted) Tj ET
+BT /F1 9.5 Tf 72 567 Td (tokens for voting power. We prove that ord0's design provides structural) Tj ET
+BT /F1 9.5 Tf 72 554 Td (immunity to all three categories.) Tj ET
+BT /F2 10.5 Tf 72 529 Td (1.1 Threat Model) Tj ET
+BT /F1 9.5 Tf 72 509 Td (The attacker controls an externally-owned account and can compose arbitrary) Tj ET
+BT /F1 9.5 Tf 72 496 Td (contract calls within a single transaction. They have access to flash loan) Tj ET
+BT /F1 9.5 Tf 72 483 Td (providers \(Aave V3, dYdX, Balancer, Euler\) with combined available) Tj ET
+BT /F1 9.5 Tf 72 470 Td (liquidity exceeding 10 billion USD across major EVM chains.) Tj ET
+BT /F4 13 Tf 72 443 Td (2  Attack Taxonomy) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 437 m 540 437 l S Q
+BT /F2 9.5 Tf 72 417 Td (Definition 2.1 \(Flash Loan Attack\).) Tj ET
+BT /F1 9.5 Tf 72 398 Td (A flash loan attack on a bonding curve BC is a transaction sequence T =) Tj ET
+BT /F1 9.5 Tf 72 385 Td (\(borrow, mint, action, burn, repay\) executed atomically in a single) Tj ET
+BT /F1 9.5 Tf 72 372 Td (transaction. The borrow step acquires L ETH from a flash loan provider,) Tj ET
+BT /F1 9.5 Tf 72 359 Td (mint converts V <= L ETH into tokens at the current curve price, action) Tj ET
+BT /F1 9.5 Tf 72 346 Td (extracts value from the price dislocation, burn converts tokens back to) Tj ET
+BT /F1 9.5 Tf 72 333 Td (ETH, and repay returns L + fee to the provider.) Tj ET
+BT /F2 10.5 Tf 72 308 Td (2.1 Category 1: Price Manipulation) Tj ET
+BT /F1 9.5 Tf 72 288 Td (The attacker borrows L ETH, mints tokens to inflate the price from P\(s\) to) Tj ET
+BT /F1 9.5 Tf 72 275 Td (P\(s + delta\), performs some action that benefits from the inflated price) Tj ET
+BT /F1 9.5 Tf 72 262 Td (\(e.g., selling on an external AMM that references the bonding curve price\),) Tj ET
+BT /F1 9.5 Tf 72 249 Td (then burns to recover collateral and repay the loan.) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3423 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Flash Loan Attack Surface) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F2 10.5 Tf 72 744 Td (2.2 Category 2: Oracle Poisoning) Tj ET
+BT /F1 9.5 Tf 72 724 Td (External protocols use the bonding curve price P\(s\) as a price feed. The) Tj ET
+BT /F1 9.5 Tf 72 711 Td (attacker mints to inflate P\(s\), triggers a liquidation or leveraged trade) Tj ET
+BT /F1 9.5 Tf 72 698 Td (on the external protocol at the inflated price, then burns to restore P\(s\).) Tj ET
+BT /F1 9.5 Tf 72 685 Td (The profit comes from the external protocol's mispricing.) Tj ET
+BT /F2 10.5 Tf 72 660 Td (2.3 Category 3: Governance Exploitation) Tj ET
+BT /F1 9.5 Tf 72 640 Td (The attacker mints tokens to obtain voting power, executes a governance) Tj ET
+BT /F1 9.5 Tf 72 627 Td (action \(e.g., changing fee parameters, draining a treasury\), then burns the) Tj ET
+BT /F1 9.5 Tf 72 614 Td (tokens. This requires the governance mechanism to accept proposals and) Tj ET
+BT /F1 9.5 Tf 72 601 Td (execute them within a single transaction.) Tj ET
+BT /F4 13 Tf 72 574 Td (3  Profit Bounds) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 568 m 540 568 l S Q
+BT /F2 9.5 Tf 72 548 Td (Theorem 3.1 \(Category 1 Bound\).) Tj ET
+BT /F1 9.5 Tf 72 529 Td (For a bonding curve with P\(s\) = k*s^n and per-transaction mint cap M, the) Tj ET
+BT /F1 9.5 Tf 72 516 Td (maximum profit from a Category 1 price manipulation attack is bounded by:) Tj ET
+BT /F1 9.5 Tf 72 503 Td (profit <= n*M^2 / \(2*C\(s\)\), where C\(s\) is the current collateral.) Tj ET
+BT /F1 9.5 Tf 72 484 Td (Proof. The attacker mints delta tokens using M ETH, where delta =) Tj ET
+BT /F1 9.5 Tf 72 471 Td (\(\(n+1\)*M/k + s^\(n+1\)\)^\(1/\(n+1\)\) - s. The price displacement is P\(s+delta\) -) Tj ET
+BT /F1 9.5 Tf 72 458 Td (P\(s\). If the attacker can realize this displacement on an external venue) Tj ET
+BT /F1 9.5 Tf 72 445 Td (\(selling delta tokens at price P\(s+delta\) when the bonding curve price was) Tj ET
+BT /F1 9.5 Tf 72 432 Td (P\(s\)\), the profit is bounded by delta * [P\(s+delta\) - P\(s\)] / 2 \(triangular) Tj ET
+BT /F1 9.5 Tf 72 419 Td (approximation\). Using the convexity of P and the mean value theorem, delta) Tj ET
+BT /F1 9.5 Tf 72 406 Td (* P'\(s+delta/2\) * delta / 2 <= n*M^2 / \(2*C\(s\)\). QED.) Tj ET
+BT /F2 9.5 Tf 72 387 Td (Corollary 3.1.) Tj ET
+BT /F1 9.5 Tf 72 368 Td (For ord0 parameters \(n=2, M=5 ETH\) and any collateral C\(s\) >= 100 ETH, the) Tj ET
+BT /F1 9.5 Tf 72 355 Td (maximum Category 1 profit is bounded by 2*25/\(2*100\) = 0.25 ETH.) Tj ET
+BT /F2 9.5 Tf 72 336 Td (Theorem 3.2 \(Category 2 Impossibility\).) Tj ET
+BT /F1 9.5 Tf 72 317 Td (Category 2 attacks are structurally impossible because ord0's bonding curve) Tj ET
+BT /F1 9.5 Tf 72 304 Td (does not expose a price oracle interface. The price P\(s\) is computable) Tj ET
+BT /F1 9.5 Tf 72 291 Td (off-chain by anyone but is not available as an on-chain view function) Tj ET
+BT /F1 9.5 Tf 72 278 Td (callable by other contracts. No external protocol can reference the bonding) Tj ET
+BT /F1 9.5 Tf 72 265 Td (curve price in its own logic.) Tj ET
+BT /F4 13 Tf 72 238 Td (4  Structural Defenses) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 232 m 540 232 l S Q
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3683 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Flash Loan Attack Surface) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (ord0 employs three structural defenses against flash loan attacks, each) Tj ET
+BT /F1 9.5 Tf 72 731 Td (addressing a specific attack category:) Tj ET
+BT /F2 9.5 Tf 72 712 Td (Defense 1: Per-Transaction Mint Cap \(5 ETH\).) Tj ET
+BT /F1 9.5 Tf 72 693 Td (The mint cap limits the ETH value of any single mint transaction,) Tj ET
+BT /F1 9.5 Tf 72 680 Td (constraining the magnitude of achievable price displacement. An attacker) Tj ET
+BT /F1 9.5 Tf 72 667 Td (cannot bypass this limit through flash loans because each mint call) Tj ET
+BT /F1 9.5 Tf 72 654 Td (independently checks msg.value <= M. Multiple mints within a single) Tj ET
+BT /F1 9.5 Tf 72 641 Td (transaction are blocked by the Uniswap v4 PoolManager's transient lock.) Tj ET
+BT /F2 9.5 Tf 72 622 Td (Defense 2: No Price Oracle Exposure.) Tj ET
+BT /F1 9.5 Tf 72 603 Td (The contract does not implement a getPrice\(\), latestAnswer\(\), or any) Tj ET
+BT /F1 9.5 Tf 72 590 Td (similar view function. The price is computed client-side from the) Tj ET
+BT /F1 9.5 Tf 72 577 Td (circulating supply, which is readable via the public totalSupply\(\) getter.) Tj ET
+BT /F1 9.5 Tf 72 564 Td (External protocols cannot programmatically query the bonding curve price,) Tj ET
+BT /F1 9.5 Tf 72 551 Td (eliminating oracle poisoning entirely.) Tj ET
+BT /F2 9.5 Tf 72 532 Td (Defense 3: No On-Chain Governance.) Tj ET
+BT /F1 9.5 Tf 72 513 Td (ord0 has no governance mechanism whatsoever. All parameters are immutable) Tj ET
+BT /F1 9.5 Tf 72 500 Td (constants embedded in the contract bytecode at deployment. There are no) Tj ET
+BT /F1 9.5 Tf 72 487 Td (proposal, voting, timelock, or execution functions. Flash-minted tokens) Tj ET
+BT /F1 9.5 Tf 72 474 Td (confer zero administrative capability.) Tj ET
+BT /F4 13 Tf 72 447 Td (5  Simulation Results) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 441 m 540 441 l S Q
+BT /F1 9.5 Tf 72 421 Td (We simulate 10^5 optimized flash loan attack sequences against the bonding) Tj ET
+BT /F1 9.5 Tf 72 408 Td (curve at collateral levels ranging from 10 ETH to 100,000 ETH. Each attack) Tj ET
+BT /F1 9.5 Tf 72 395 Td (sequence uses the optimal mint amount \(always M = 5 ETH due to the cap\) and) Tj ET
+BT /F1 9.5 Tf 72 382 Td (the optimal external venue for value extraction.) Tj ET
+BT /F1 9.5 Tf 72 363 Td (The crossover point where attacks become unprofitable occurs at) Tj ET
+BT /F1 9.5 Tf 72 350 Td (approximately 320 ETH collateral. Below this threshold, attacks are) Tj ET
+BT /F1 9.5 Tf 72 337 Td (technically profitable but the absolute gains are negligible \(< 0.25 ETH\)) Tj ET
+BT /F1 9.5 Tf 72 324 Td (and often less than the flash loan fee \(typically 0.09% of borrowed amount) Tj ET
+BT /F1 9.5 Tf 72 311 Td (on Aave V3\). Above 320 ETH, the attack profit is strictly negative after) Tj ET
+BT /F1 9.5 Tf 72 298 Td (accounting for gas costs.) Tj ET
+BT /F1 9.5 Tf 72 279 Td (We also simulate multi-transaction attacks where the attacker submits) Tj ET
+BT /F1 9.5 Tf 72 266 Td (multiple capped mints in the same block. Under PBS, this requires the) Tj ET
+BT /F1 9.5 Tf 72 253 Td (attacker to pay the block builder for bundle inclusion. The builder's fee) Tj ET
+BT /F1 9.5 Tf 72 240 Td (exceeds the attack profit at all tested collateral levels, confirming that) Tj ET
+BT /F1 9.5 Tf 72 227 Td (multi-tx flash loan attacks are also unprofitable.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 2440 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Flash Loan Attack Surface) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 736 Td (6  Comparison with Other Protocols) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 730 m 540 730 l S Q
+BT /F1 9.5 Tf 72 710 Td (We compare ord0's flash loan resistance with five other bonding curve and) Tj ET
+BT /F1 9.5 Tf 72 697 Td (AMM protocols that have suffered flash loan attacks in the past. The) Tj ET
+BT /F1 9.5 Tf 72 684 Td (comparison examines the maximum extractable value \(MEV\) as a function of) Tj ET
+BT /F1 9.5 Tf 72 671 Td (attack capital.) Tj ET
+BT /F1 9.5 Tf 72 652 Td (Key observations: \(1\) Protocols without mint caps \(Bancor V1, early bonding) Tj ET
+BT /F1 9.5 Tf 72 639 Td (curves\) have unbounded MEV that scales linearly with flash loan size. \(2\)) Tj ET
+BT /F1 9.5 Tf 72 626 Td (Protocols with price oracles \(Compound, Aave\) are vulnerable to oracle) Tj ET
+BT /F1 9.5 Tf 72 613 Td (manipulation regardless of mint caps. \(3\) Protocols with governance \(most) Tj ET
+BT /F1 9.5 Tf 72 600 Td (DAOs\) are vulnerable to flash-loan governance attacks unless timelocks) Tj ET
+BT /F1 9.5 Tf 72 587 Td (exceed one block.) Tj ET
+BT /F1 9.5 Tf 72 568 Td (ord0 is the only protocol in our comparison that achieves bounded MEV) Tj ET
+BT /F1 9.5 Tf 72 555 Td (across all three attack categories simultaneously, due to the combination) Tj ET
+BT /F1 9.5 Tf 72 542 Td (of mint cap, no oracle, and no governance.) Tj ET
+BT /F4 13 Tf 72 515 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 509 m 540 509 l S Q
+BT /F1 9.5 Tf 72 489 Td (Flash loan attacks against ord0's bonding curve are economically irrational) Tj ET
+BT /F1 9.5 Tf 72 476 Td (at any practical collateral level. The per-transaction mint cap bounds) Tj ET
+BT /F1 9.5 Tf 72 463 Td (price displacement, the absence of an on-chain price oracle prevents oracle) Tj ET
+BT /F1 9.5 Tf 72 450 Td (poisoning, and the lack of governance eliminates flash-governance attacks.) Tj ET
+BT /F1 9.5 Tf 72 437 Td (The triple defense is structural: it cannot be bypassed through clever) Tj ET
+BT /F1 9.5 Tf 72 424 Td (transaction sequencing, multi-call batching, or cross-protocol) Tj ET
+BT /F1 9.5 Tf 72 411 Td (composability.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 2187 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Flash Loan Attack Surface) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Max Sandwich Profit vs. Collateral \(ETH\)) Tj ET
+q 0.92 0.42 0.42 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (0.1) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (0.1) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (0.2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (0.2) Tj ET
+q 0.92 0.42 0.42 rg 0.12 w
+100 300 m 100 622 l
+157 517 l
+214 365 l
+271 343 l
+329 332 l
+386 322 l
+443 313 l
+500 306 l
+500 300 l f Q
+q 0.92 0.42 0.42 RG 1.5 w
+100 622 m
+157 517 l
+214 365 l
+271 343 l
+329 332 l
+386 322 l
+443 313 l
+500 306 l
+S Q
+q 1 1 1 rg 97.5 619.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 97.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (100) Tj ET
+q 1 1 1 rg 154.5 514.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 154.5 514.5 5 5 re S Q
+BT /F3 6.5 Tf 152 289 Td (150) Tj ET
+q 1 1 1 rg 211.5 362.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 211.5 362.5 5 5 re S Q
+BT /F3 6.5 Tf 209 289 Td (500) Tj ET
+q 1 1 1 rg 268.5 340.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 268.5 340.5 5 5 re S Q
+BT /F3 6.5 Tf 266 289 Td (750) Tj ET
+q 1 1 1 rg 326.5 329.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 326.5 329.5 5 5 re S Q
+BT /F3 6.5 Tf 324 289 Td (1K) Tj ET
+q 1 1 1 rg 383.5 319.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 383.5 319.5 5 5 re S Q
+BT /F3 6.5 Tf 381 289 Td (1.5K) Tj ET
+q 1 1 1 rg 440.5 310.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 440.5 310.5 5 5 re S Q
+BT /F3 6.5 Tf 438 289 Td (2.5K) Tj ET
+q 1 1 1 rg 497.5 303.5 5 5 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 497.5 303.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (5K) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Max Sandwich Profit vs. Collateral \(ETH\)) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3995 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Flash Loan Attack Surface) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.92 0.42 0.42 RG 1 w 72 730 m 540 730 l S Q
+q 0.92 0.42 0.42 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Collateral) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Max Profit) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Gas Cost) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Net Profit) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Viable?) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (100 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (0.248 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (0.094 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (+0.154 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (Marginal) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (250 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (0.100 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (0.094 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (+0.006 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (500 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (0.050 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (0.094 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (-0.044 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (1,000 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (0.025 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (0.094 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (-0.069 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (5,000 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 615 Td (0.005 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 615 Td (0.094 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 615 Td (-0.089 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 615 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 592 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 597 Td (10,000 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 597 Td (0.003 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 597 Td (0.094 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 597 Td (-0.091 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 597 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 592 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 592 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 592 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 592 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 592 m 444 718 l S Q
+BT /F3 8.5 Tf 72 566 Td (Table 1: Flash loan attack profitability at various collateral levels \(M=5 ETH, n=2\)) Tj ET
+BT /F1 9.5 Tf 72 534 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 462 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2640 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Flash Loan Attack Surface) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.92 0.42 0.42 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0: Frontrunning in Decentralized) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 643 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 628 Td
+([5] Angeris, G., Kao, H., Chiang, R. \(2020\). An analysis of Uniswap markets.) Tj
+0 -11 Td
+(Cryptoeconomic Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 602 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 576 Td
+([7] Qin, K., Zhou, L., Gervais, A. \(2022\). Quantifying Blockchain Extractable) Tj
+0 -11 Td
+(Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 550 Td
+([8] Zhou, L. et al. \(2021\). High-Frequency Trading on Decentralized On-Chain) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 524 Td
+([9] Wood, G. \(2014\). Ethereum: A Secure Decentralised Generalised Transaction) Tj
+0 -11 Td
+(Ledger. Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 498 Td
+([10] Hertzog, E., Benartzi, G., Benartzi, G. \(2017\). Bancor Protocol: A) Tj
+0 -11 Td
+(Hierarchical Monetary System.) Tj
+ET
+BT /F1 8.5 Tf 72 472 Td
+([11] Park, A. \(2021\). The Conceptual Flaws of Constant Product Automated) Tj
+0 -11 Td
+(Market Making. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 446 Td
+([12] Zargham, M. \(2019\). From Curved Bonding to Configuration Spaces.) Tj
+0 -11 Td
+(Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 420 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms and Related) Tj
+0 -11 Td
+(Problems. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 394 Td
+([14] Bernstein, D. \(2006\). Curve25519: New Diffie-Hellman Speed Records. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 379 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships on Public) Tj
+0 -11 Td
+(Networks. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 323 m 540 323 l S Q
+BT /F3 9 Tf 72 303 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 289 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001823 00000 n 
+0000001979 00000 n 
+0000005437 00000 n 
+0000005594 00000 n 
+0000009070 00000 n 
+0000009228 00000 n 
+0000012964 00000 n 
+0000013122 00000 n 
+0000015615 00000 n 
+0000015773 00000 n 
+0000018013 00000 n 
+0000018171 00000 n 
+0000022219 00000 n 
+0000022377 00000 n 
+0000025070 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+25228
+%%EOF

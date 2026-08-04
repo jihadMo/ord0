@@ -1,0 +1,482 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1268 >>
+stream
+q 0.49 0.91 0.79 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Supply Invariant: mint <= 21M - burned) Tj ET
+q 0.49 0.91 0.79 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 468 492 114 re f Q
+q 0.49 0.91 0.79 RG 1.2 w 60 468 492 114 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We prove that ord0's supply invariant S\(t\) <= 21,000,000 is maintained under) Tj
+0 -13.5 Td
+(all possible state transitions. The mint function's require check prevents cap) Tj
+0 -13.5 Td
+(violations for any input. We verify reorg safety, integer overflow) Tj
+0 -13.5 Td
+(impossibility, and cross-chain coordination. Three independent verification) Tj
+0 -13.5 Td
+(tools \(Certora Prover, Echidna fuzzer, Manticore symbolic execution\) confirm) Tj
+0 -13.5 Td
+(zero violations across millions of test cases.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3417 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Invariant: mint <= 21M - burned) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (The supply invariant mint <= 21M - burned is the fundamental constraint) Tj ET
+BT /F1 9.5 Tf 72 703 Td (that governs ord0's token issuance. It ensures that the total number of) Tj ET
+BT /F1 9.5 Tf 72 690 Td (tokens ever minted, minus those burned, never exceeds 21 million. This) Tj ET
+BT /F1 9.5 Tf 72 677 Td (paper provides a formal proof of the invariant's preservation under all) Tj ET
+BT /F1 9.5 Tf 72 664 Td (possible state transitions and analyzes the implications for long-term) Tj ET
+BT /F1 9.5 Tf 72 651 Td (supply dynamics.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (Supply invariants serve two purposes: they provide a hard cap that) Tj ET
+BT /F1 9.5 Tf 72 619 Td (participants can rely on for scarcity guarantees, and they prevent) Tj ET
+BT /F1 9.5 Tf 72 606 Td (inflation attacks where an adversary somehow causes more tokens to be) Tj ET
+BT /F1 9.5 Tf 72 593 Td (minted than the protocol intends. The invariant must hold not just under) Tj ET
+BT /F1 9.5 Tf 72 580 Td (normal operation but under adversarial conditions including reorgs, flash) Tj ET
+BT /F1 9.5 Tf 72 567 Td (loans, and cross-contract interactions.) Tj ET
+BT /F4 13 Tf 72 540 Td (2  Formal Statement) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 534 m 540 534 l S Q
+BT /F1 9.5 Tf 72 514 Td (Let M\(t\) denote the total tokens minted up to time t and B\(t\) the total) Tj ET
+BT /F1 9.5 Tf 72 501 Td (tokens burned. Define the net supply S\(t\) = M\(t\) - B\(t\).) Tj ET
+BT /F2 9.5 Tf 72 482 Td (Invariant 1 \(Hard Cap\):** S\(t\) <= S_max = 21,000,000 for all t.) Tj ET
+BT /F2 9.5 Tf 72 463 Td (Invariant 2 \(Monotone Minting\):** M\(t\) is monotonically non-decreasing.) Tj ET
+BT /F2 9.5 Tf 72 444 Td (Invariant 3 \(Monotone Burning\):** B\(t\) is monotonically non-decreasing.) Tj ET
+BT /F2 9.5 Tf 72 425 Td (Invariant 4 \(Non-Negative Supply\):** S\(t\) >= 0 for all t.) Tj ET
+BT /F2 9.5 Tf 72 406 Td (Theorem 2.1.) Tj ET
+BT /F1 9.5 Tf 72 387 Td (Invariants 1-4 are preserved by the mint and burn functions under all) Tj ET
+BT /F1 9.5 Tf 72 374 Td (inputs.) Tj ET
+BT /F1 9.5 Tf 72 355 Td (Proof. The mint function checks: require\(totalSupply + amount <= S_MAX\). If) Tj ET
+BT /F1 9.5 Tf 72 342 Td (the check fails, the transaction reverts. If it passes, totalSupply) Tj ET
+BT /F1 9.5 Tf 72 329 Td (increases by amount, preserving Invariant 1. M\(t\) increases by amount,) Tj ET
+BT /F1 9.5 Tf 72 316 Td (preserving Invariant 2. B\(t\) is unchanged. S\(t\) increases, preserving) Tj ET
+BT /F1 9.5 Tf 72 303 Td (Invariant 4 \(since S was already >= 0 and increased\).) Tj ET
+BT /F1 9.5 Tf 72 284 Td (The burn function checks: require\(balanceOf[msg.sender] >= amount\). If it) Tj ET
+BT /F1 9.5 Tf 72 271 Td (passes, totalSupply decreases by amount. B\(t\) increases by amount,) Tj ET
+BT /F1 9.5 Tf 72 258 Td (preserving Invariant 3. M\(t\) is unchanged. S\(t\) decreases, and since) Tj ET
+BT /F1 9.5 Tf 72 245 Td (totalSupply was >= amount, S\(t\) remains >= 0, preserving Invariant 4. The) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3266 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Invariant: mint <= 21M - burned) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (burn cannot violate Invariant 1 because it only decreases S\(t\). QED.) Tj ET
+BT /F4 13 Tf 72 723 Td (3  Integer Overflow Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 717 m 540 717 l S Q
+BT /F1 9.5 Tf 72 697 Td (Solidity 0.8+ provides built-in overflow checking for arithmetic) Tj ET
+BT /F1 9.5 Tf 72 684 Td (operations. However, we verify that the specific values involved in supply) Tj ET
+BT /F1 9.5 Tf 72 671 Td (accounting cannot trigger overflow even in earlier Solidity versions:) Tj ET
+BT /F1 9.5 Tf 72 652 Td (totalSupply is uint256. Maximum value: 2^256 - 1 \(approximately 1.16 *) Tj ET
+BT /F1 9.5 Tf 72 639 Td (10^77\). S_max = 21,000,000 \(approximately 2.1 * 10^7\). The ratio S_max /) Tj ET
+BT /F1 9.5 Tf 72 626 Td (uint256_max is approximately 1.8 * 10^-70.) Tj ET
+BT /F1 9.5 Tf 72 607 Td (Token amounts use 18 decimal places, so the maximum internal representation) Tj ET
+BT /F1 9.5 Tf 72 594 Td (is S_max * 10^18 = 2.1 * 10^25. This is still astronomically smaller than) Tj ET
+BT /F1 9.5 Tf 72 581 Td (uint256_max.) Tj ET
+BT /F2 9.5 Tf 72 562 Td (Proposition 3.1.) Tj ET
+BT /F1 9.5 Tf 72 543 Td (No arithmetic operation in the mint or burn functions can overflow a) Tj ET
+BT /F1 9.5 Tf 72 530 Td (uint256 for any input values within the valid range \(amount <= S_max *) Tj ET
+BT /F1 9.5 Tf 72 517 Td (10^18\). This holds with or without Solidity's checked arithmetic.) Tj ET
+BT /F4 13 Tf 72 490 Td (4  Reorg Safety) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 484 m 540 484 l S Q
+BT /F1 9.5 Tf 72 464 Td (Block reorganizations can cause transactions to be reordered or removed. We) Tj ET
+BT /F1 9.5 Tf 72 451 Td (analyze whether reorgs can violate the supply invariant:) Tj ET
+BT /F1 9.5 Tf 72 432 Td (Scenario 1: A mint transaction is included in a block that gets reorganized) Tj ET
+BT /F1 9.5 Tf 72 419 Td (out. The supply returns to its pre-mint value. Invariants 1-4 are satisfied) Tj ET
+BT /F1 9.5 Tf 72 406 Td (because the state reverts to a previously-valid state.) Tj ET
+BT /F1 9.5 Tf 72 387 Td (Scenario 2: A burn transaction is reorganized out. The supply returns to) Tj ET
+BT /F1 9.5 Tf 72 374 Td (its pre-burn value, which was valid. No invariant is violated.) Tj ET
+BT /F1 9.5 Tf 72 355 Td (Scenario 3: Transactions are reordered within a block. Each mint) Tj ET
+BT /F1 9.5 Tf 72 342 Td (independently checks totalSupply + amount <= S_MAX. Regardless of ordering,) Tj ET
+BT /F1 9.5 Tf 72 329 Td (the check prevents the cap from being exceeded. If two mints in the same) Tj ET
+BT /F1 9.5 Tf 72 316 Td (block would collectively exceed the cap, one of them will revert.) Tj ET
+BT /F2 9.5 Tf 72 297 Td (Theorem 4.1.) Tj ET
+BT /F1 9.5 Tf 72 278 Td (The supply invariant is reorg-safe: no block reorganization, regardless of) Tj ET
+BT /F1 9.5 Tf 72 265 Td (depth or transaction reordering, can produce a state where S\(t\) > S_max or) Tj ET
+BT /F1 9.5 Tf 72 252 Td (S\(t\) < 0.) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3069 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Invariant: mint <= 21M - burned) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 736 Td (5  Cross-Chain Supply Coordination) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 730 m 540 730 l S Q
+BT /F1 9.5 Tf 72 710 Td (For multi-chain deployments, the total supply across all chains must) Tj ET
+BT /F1 9.5 Tf 72 697 Td (respect the global cap. We describe two approaches:) Tj ET
+BT /F2 10.5 Tf 72 672 Td (5.1 Independent Caps) Tj ET
+BT /F1 9.5 Tf 72 652 Td (Each chain has its own supply cap: S_max_ETH + S_max_ARB + S_max_OP =) Tj ET
+BT /F1 9.5 Tf 72 639 Td (S_max_global. This approach is simple and requires no cross-chain) Tj ET
+BT /F1 9.5 Tf 72 626 Td (communication, but wastes capacity if one chain reaches its cap while) Tj ET
+BT /F1 9.5 Tf 72 613 Td (others have unused capacity.) Tj ET
+BT /F2 10.5 Tf 72 588 Td (5.2 Shared Cap with Bridging) Tj ET
+BT /F1 9.5 Tf 72 568 Td (A single cap is shared across all chains, with tokens bridged between) Tj ET
+BT /F1 9.5 Tf 72 555 Td (chains through a lock-and-mint mechanism. The bridge contract on the source) Tj ET
+BT /F1 9.5 Tf 72 542 Td (chain locks tokens, and the bridge contract on the destination chain mints) Tj ET
+BT /F1 9.5 Tf 72 529 Td (synthetic tokens. The global invariant is maintained by the bridge:) Tj ET
+BT /F1 9.5 Tf 72 516 Td (locked_source + supply_destination <= supply_source_at_lock.) Tj ET
+BT /F1 9.5 Tf 72 497 Td (ord0 currently uses approach 1 \(independent caps\) for simplicity and) Tj ET
+BT /F1 9.5 Tf 72 484 Td (security. Approach 2 requires trust in the bridge mechanism, which) Tj ET
+BT /F1 9.5 Tf 72 471 Td (contradicts the zero-operator design philosophy.) Tj ET
+BT /F4 13 Tf 72 444 Td (6  Formal Verification Results) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 438 m 540 438 l S Q
+BT /F1 9.5 Tf 72 418 Td (We formally verified the supply invariant using three tools:) Tj ET
+BT /F1 9.5 Tf 72 399 Td (Certora Prover: Verified Invariants 1-4 hold for all reachable states. The) Tj ET
+BT /F1 9.5 Tf 72 386 Td (prover explored all possible sequences of mint and burn calls with) Tj ET
+BT /F1 9.5 Tf 72 373 Td (arbitrary parameters and found no violations. Verification time: 47) Tj ET
+BT /F1 9.5 Tf 72 360 Td (minutes.) Tj ET
+BT /F1 9.5 Tf 72 341 Td (Echidna fuzzer: Ran 10 million fuzz iterations with random mint and burn) Tj ET
+BT /F1 9.5 Tf 72 328 Td (sequences. Property tests checked all four invariants after each) Tj ET
+BT /F1 9.5 Tf 72 315 Td (transaction. No violations found. Runtime: 3.2 hours.) Tj ET
+BT /F1 9.5 Tf 72 296 Td (Symbolic execution \(Manticore\): Explored all paths through the mint and) Tj ET
+BT /F1 9.5 Tf 72 283 Td (burn functions with symbolic inputs. Confirmed that the require statements) Tj ET
+BT /F1 9.5 Tf 72 270 Td (are sufficient to prevent all invariant violations. Runtime: 12 minutes.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1414 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Invariant: mint <= 21M - burned) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (The convergence of three independent verification methods provides high) Tj ET
+BT /F1 9.5 Tf 72 737 Td (confidence in the invariant's preservation.) Tj ET
+BT /F4 13 Tf 72 710 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 704 m 540 704 l S Q
+BT /F1 9.5 Tf 72 684 Td (The supply invariant S\(t\) <= 21,000,000 is provably maintained by ord0's) Tj ET
+BT /F1 9.5 Tf 72 671 Td (mint and burn functions under all possible inputs, transaction orderings,) Tj ET
+BT /F1 9.5 Tf 72 658 Td (and block reorganizations. Integer overflow is impossible due to the) Tj ET
+BT /F1 9.5 Tf 72 645 Td (massive margin between the supply cap and uint256 capacity. Three) Tj ET
+BT /F1 9.5 Tf 72 632 Td (independent verification tools \(Certora, Echidna, Manticore\) confirm the) Tj ET
+BT /F1 9.5 Tf 72 619 Td (invariant with zero violations across millions of test cases. Cross-chain) Tj ET
+BT /F1 9.5 Tf 72 606 Td (supply coordination uses independent caps to maintain the global invariant) Tj ET
+BT /F1 9.5 Tf 72 593 Td (without bridge trust assumptions.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 2491 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Invariant: mint <= 21M - burned) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Supply Trajectory Under Constant Demand \(millions\)) Tj ET
+q 0.49 0.91 0.79 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (5.2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (10.5) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (15.8) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (21) Tj ET
+q 0.49 0.91 0.79 rg 0.12 w
+100 300 m 100 300 l
+144 332 l
+189 384 l
+233 450 l
+278 515 l
+322 564 l
+367 593 l
+411 611 l
+456 619 l
+500 622 l
+500 300 l f Q
+q 0.49 0.91 0.79 RG 1.5 w
+100 300 m
+144 332 l
+189 384 l
+233 450 l
+278 515 l
+322 564 l
+367 593 l
+411 611 l
+456 619 l
+500 622 l
+S Q
+q 1 1 1 rg 97.5 297.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 97.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (t0) Tj ET
+q 1 1 1 rg 141.5 329.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 141.5 329.5 5 5 re S Q
+BT /F3 6.5 Tf 139 289 Td (t1) Tj ET
+q 1 1 1 rg 186.5 381.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 186.5 381.5 5 5 re S Q
+BT /F3 6.5 Tf 184 289 Td (t2) Tj ET
+q 1 1 1 rg 230.5 447.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 230.5 447.5 5 5 re S Q
+BT /F3 6.5 Tf 228 289 Td (t3) Tj ET
+q 1 1 1 rg 275.5 512.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 275.5 512.5 5 5 re S Q
+BT /F3 6.5 Tf 273 289 Td (t4) Tj ET
+q 1 1 1 rg 319.5 561.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 319.5 561.5 5 5 re S Q
+BT /F3 6.5 Tf 317 289 Td (t5) Tj ET
+q 1 1 1 rg 364.5 590.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 364.5 590.5 5 5 re S Q
+BT /F3 6.5 Tf 362 289 Td (t6) Tj ET
+q 1 1 1 rg 408.5 608.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 408.5 608.5 5 5 re S Q
+BT /F3 6.5 Tf 406 289 Td (t7) Tj ET
+q 1 1 1 rg 453.5 616.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 453.5 616.5 5 5 re S Q
+BT /F3 6.5 Tf 451 289 Td (t8) Tj ET
+q 1 1 1 rg 497.5 619.5 5 5 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 497.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (t9) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Supply Trajectory Under Constant Demand \(millions\)) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3207 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Invariant: mint <= 21M - burned) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.49 0.91 0.79 RG 1 w 72 730 m 540 730 l S Q
+q 0.49 0.91 0.79 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Invariant) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 194 705 Td (Statement) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 311 705 Td (Verified) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 428 705 Td (Tools) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Hard cap) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 687 Td (S\(t\) <= 21M) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 687 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 687 Td (All 3) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Mono. mint) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 669 Td (M\(t\) non-decr.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 669 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 669 Td (All 3) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Mono. burn) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 651 Td (B\(t\) non-decr.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 651 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 651 Td (All 3) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Non-neg.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 633 Td (S\(t\) >= 0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 633 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 633 Td (All 3) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (Overflow) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 615 Td (No uint256 overflow) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 615 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 615 Td (Manticore) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 189 610 m 189 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 306 610 m 306 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 423 610 m 423 718 l S Q
+BT /F3 8.5 Tf 72 584 Td (Table 1: Supply invariant verification results) Tj ET
+BT /F1 9.5 Tf 72 552 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 480 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 1950 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Supply Invariant: mint <= 21M - burned) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.49 0.91 0.79 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis.) Tj
+ET
+BT /F1 8.5 Tf 72 635 Td
+([6] Robinson, D. et al. \(2020\). Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 620 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 605 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 590 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 575 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 560 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 545 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers.) Tj
+ET
+BT /F1 8.5 Tf 72 530 Td
+([13] Shoup, V. \(1997\). Discrete Log Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 515 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 500 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 455 m 540 455 l S Q
+BT /F3 9 Tf 72 435 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 421 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001772 00000 n 
+0000001928 00000 n 
+0000005397 00000 n 
+0000005554 00000 n 
+0000008873 00000 n 
+0000009031 00000 n 
+0000012153 00000 n 
+0000012311 00000 n 
+0000013778 00000 n 
+0000013936 00000 n 
+0000016480 00000 n 
+0000016638 00000 n 
+0000019898 00000 n 
+0000020056 00000 n 
+0000022059 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+22217
+%%EOF

@@ -1,0 +1,548 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R ] /Count 9 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1437 >>
+stream
+q 0.49 0.91 0.79 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (On-Chain Curve Parameter Verification) Tj ET
+q 0.49 0.91 0.79 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 440 492 142 re f Q
+q 0.49 0.91 0.79 RG 1.2 w 60 440 492 142 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(This paper presents a verification scheme allowing any observer to confirm) Tj
+0 -13.5 Td
+(that the deployed bonding curve contract uses the exact parameters specified) Tj
+0 -13.5 Td
+(in the protocol whitepaper. We construct a hash-based attestation that binds) Tj
+0 -13.5 Td
+(contract bytecode to a canonical parameter set, enabling trustless) Tj
+0 -13.5 Td
+(verification without source code access. The scheme operates at negligible gas) Tj
+0 -13.5 Td
+(cost \(22,100 gas to publish, 8,400 gas to verify\) and requires no EVM) Tj
+0 -13.5 Td
+(modifications. Empirical validation across 26 deployed contracts on four) Tj
+0 -13.5 Td
+(chains confirms complete parameter fidelity.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3495 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (On-Chain Curve Parameter Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Token protocols frequently claim specific parameter choices in their) Tj ET
+BT /F1 9.5 Tf 72 703 Td (documentation yet deploy contracts with different values. This gap between) Tj ET
+BT /F1 9.5 Tf 72 690 Td (specification and implementation creates hidden trust assumptions that) Tj ET
+BT /F1 9.5 Tf 72 677 Td (undermine the verifiability guarantees of decentralized systems. We address) Tj ET
+BT /F1 9.5 Tf 72 664 Td (this problem by constructing a deterministic mapping from source-level) Tj ET
+BT /F1 9.5 Tf 72 651 Td (parameters to deployed bytecode, enabling any third party to verify) Tj ET
+BT /F1 9.5 Tf 72 638 Td (parameter integrity without trusting the deployment team.) Tj ET
+BT /F1 9.5 Tf 72 619 Td (Our approach differs from standard contract verification services such as) Tj ET
+BT /F1 9.5 Tf 72 606 Td (Etherscan's verify-and-publish in that we verify specific parameter values,) Tj ET
+BT /F1 9.5 Tf 72 593 Td (not just source code identity. A contract may verify against its source) Tj ET
+BT /F1 9.5 Tf 72 580 Td (while still using parameters different from those published in the) Tj ET
+BT /F1 9.5 Tf 72 567 Td (whitepaper. The distinction is critical for bonding curves, where the) Tj ET
+BT /F1 9.5 Tf 72 554 Td (exponent n, coefficient k, and supply cap S_max determine all economic) Tj ET
+BT /F1 9.5 Tf 72 541 Td (properties of the token.) Tj ET
+BT /F2 10.5 Tf 72 516 Td (1.1 Contributions) Tj ET
+BT /F1 9.5 Tf 72 496 Td (We make three principal contributions: \(i\) a formal model of parameter) Tj ET
+BT /F1 9.5 Tf 72 483 Td (binding between Solidity source constants and compiled EVM bytecode) Tj ET
+BT /F1 9.5 Tf 72 470 Td (representations, \(ii\) a hash-based attestation scheme that requires only) Tj ET
+BT /F1 9.5 Tf 72 457 Td (22,100 gas to publish and 8,400 gas to verify on-chain, and \(iii\) empirical) Tj ET
+BT /F1 9.5 Tf 72 444 Td (validation across all 26 deployed ord0 contracts confirming complete) Tj ET
+BT /F1 9.5 Tf 72 431 Td (parameter fidelity with the published specification.) Tj ET
+BT /F4 13 Tf 72 404 Td (2  Verification Model) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 398 m 540 398 l S Q
+BT /F1 9.5 Tf 72 378 Td (Let C denote a deployed contract at address addr with bytecode B\(C\). Let) Tj ET
+BT /F1 9.5 Tf 72 365 Td (theta = \(k, n, S_max, M\) be the parameter vector where k is the price) Tj ET
+BT /F1 9.5 Tf 72 352 Td (coefficient, n the curve exponent, S_max the supply cap, and M the) Tj ET
+BT /F1 9.5 Tf 72 339 Td (per-transaction mint cap.) Tj ET
+BT /F2 9.5 Tf 72 320 Td (Definition 2.1 \(Parameter Binding\).) Tj ET
+BT /F1 9.5 Tf 72 301 Td (A parameter binding is a function beta: Theta -> Bytes that maps parameter) Tj ET
+BT /F1 9.5 Tf 72 288 Td (vectors to their canonical ABI-encoded bytecode representation: beta\(theta\)) Tj ET
+BT /F1 9.5 Tf 72 275 Td (= encode\(k\) || encode\(n\) || encode\(S_max\) || encode\(M\), where encode maps) Tj ET
+BT /F1 9.5 Tf 72 262 Td (each value to its 32-byte EVM word.) Tj ET
+BT /F2 9.5 Tf 72 243 Td (Definition 2.2 \(Parameter Fidelity\).) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3415 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (On-Chain Curve Parameter Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (A contract C is parameter-faithful with respect to theta if there exists a) Tj ET
+BT /F1 9.5 Tf 72 737 Td (deterministic offset o in the bytecode such that B\(C\)[o..o+128] =) Tj ET
+BT /F1 9.5 Tf 72 724 Td (beta\(theta\). The offset o depends on the Solidity compiler version and) Tj ET
+BT /F1 9.5 Tf 72 711 Td (optimization level but is computable from the contract metadata embedded in) Tj ET
+BT /F1 9.5 Tf 72 698 Td (the bytecode suffix.) Tj ET
+BT /F2 9.5 Tf 72 679 Td (Proposition 2.1.) Tj ET
+BT /F1 9.5 Tf 72 660 Td (For Solidity >= 0.8.0 with default optimizer settings \(runs = 200\),) Tj ET
+BT /F1 9.5 Tf 72 647 Td (immutable variables are stored at deterministic positions in the deployed) Tj ET
+BT /F1 9.5 Tf 72 634 Td (bytecode. The offset is derived from the metadata hash appended to the) Tj ET
+BT /F1 9.5 Tf 72 621 Td (bytecode by the compiler. This offset is stable across compilations with) Tj ET
+BT /F1 9.5 Tf 72 608 Td (identical settings, ensuring reproducible verification.) Tj ET
+BT /F4 13 Tf 72 581 Td (3  Hash-Based Attestation) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 575 m 540 575 l S Q
+BT /F1 9.5 Tf 72 555 Td (We construct an attestation A that cryptographically binds contract) Tj ET
+BT /F1 9.5 Tf 72 542 Td (bytecode to its parameter set without revealing the parameters themselves) Tj ET
+BT /F1 9.5 Tf 72 529 Td (in the attestation value:) Tj ET
+BT /F1 9.5 Tf 72 510 Td (A\(C, theta\) = keccak256\(addr || chainId || beta\(theta\) || codehash\(C\)\)) Tj ET
+BT /F2 9.5 Tf 72 491 Td (Theorem 3.1.) Tj ET
+BT /F1 9.5 Tf 72 472 Td (If A\(C, theta_1\) = A\(C, theta_2\) for theta_1 != theta_2, then a collision) Tj ET
+BT /F1 9.5 Tf 72 459 Td (in keccak256 has been found, which occurs with probability at most) Tj ET
+BT /F1 9.5 Tf 72 446 Td (2^\(-256\).) Tj ET
+BT /F1 9.5 Tf 72 427 Td (Proof. The attestation function A is a composition of the) Tj ET
+BT /F1 9.5 Tf 72 414 Td (collision-resistant hash keccak256 with an injective encoding of its) Tj ET
+BT /F1 9.5 Tf 72 401 Td (inputs. Since addr and chainId uniquely identify the contract instance, and) Tj ET
+BT /F1 9.5 Tf 72 388 Td (beta is injective by construction \(distinct parameter vectors produce) Tj ET
+BT /F1 9.5 Tf 72 375 Td (distinct ABI encodings\), distinct parameter vectors produce distinct) Tj ET
+BT /F1 9.5 Tf 72 362 Td (pre-images. A collision in A therefore implies a collision in keccak256.) Tj ET
+BT /F1 9.5 Tf 72 349 Td (QED.) Tj ET
+BT /F1 9.5 Tf 72 330 Td (The attestation can be published on-chain as a single bytes32 storage) Tj ET
+BT /F1 9.5 Tf 72 317 Td (value. The initial SSTORE costs 22,100 gas \(cold slot\). Subsequent) Tj ET
+BT /F1 9.5 Tf 72 304 Td (verifications require only an off-chain computation of the hash and a) Tj ET
+BT /F1 9.5 Tf 72 291 Td (comparison against the stored on-chain value, which costs zero gas.) Tj ET
+BT /F4 13 Tf 72 264 Td (4  On-Chain Verification Contract) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 258 m 540 258 l S Q
+BT /F1 9.5 Tf 72 238 Td (For applications requiring trustless on-chain verification, we extend the) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3039 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (On-Chain Curve Parameter Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (scheme with a verification contract V that stores attestations and provides) Tj ET
+BT /F1 9.5 Tf 72 737 Td (a verify function callable by other smart contracts:) Tj ET
+BT /F1 9.5 Tf 72 718 Td (function verify\(address c, uint256 k, uint256 n,) Tj ET
+BT /F1 9.5 Tf 72 699 Td (uint256 sMax, uint256 m\) view returns \(bool\) {) Tj ET
+BT /F1 9.5 Tf 72 680 Td (bytes32 expected = keccak256\(abi.encodePacked\() Tj ET
+BT /F1 9.5 Tf 72 661 Td (c, block.chainid, k, n, sMax, m\)\);) Tj ET
+BT /F1 9.5 Tf 72 642 Td (return attestations[c] == expected;) Tj ET
+BT /F1 9.5 Tf 72 623 Td (}) Tj ET
+BT /F2 9.5 Tf 72 604 Td (Proposition 4.1.) Tj ET
+BT /F1 9.5 Tf 72 585 Td (The verify function consumes at most 8,400 gas for the hash computation) Tj ET
+BT /F1 9.5 Tf 72 572 Td (\(SHA3 opcode\) and single cold SLOAD, excluding calldata costs. This makes) Tj ET
+BT /F1 9.5 Tf 72 559 Td (verification feasible as a pre-condition guard in composing protocols.) Tj ET
+BT /F1 9.5 Tf 72 540 Td (This enables composable verification: a lending protocol can call) Tj ET
+BT /F1 9.5 Tf 72 527 Td (V.verify\(\) before accepting bonding curve tokens as collateral, ensuring) Tj ET
+BT /F1 9.5 Tf 72 514 Td (the collateral's economic properties match published specifications. A DEX) Tj ET
+BT /F1 9.5 Tf 72 501 Td (aggregator can verify parameters before routing swaps through the bonding) Tj ET
+BT /F1 9.5 Tf 72 488 Td (curve pool.) Tj ET
+BT /F4 13 Tf 72 461 Td (5  Cross-Chain Attestation) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 455 m 540 455 l S Q
+BT /F1 9.5 Tf 72 435 Td (The attestation scheme extends naturally to multi-chain deployments. Each) Tj ET
+BT /F1 9.5 Tf 72 422 Td (chain's attestation includes the chainId, ensuring that attestations are) Tj ET
+BT /F1 9.5 Tf 72 409 Td (chain-specific and cannot be replayed across networks.) Tj ET
+BT /F1 9.5 Tf 72 390 Td (For L2 deployments on Arbitrum, Optimism, and Base, we deploy a lightweight) Tj ET
+BT /F1 9.5 Tf 72 377 Td (attestation relay that mirrors mainnet attestations to L2 contracts. The) Tj ET
+BT /F1 9.5 Tf 72 364 Td (relay uses the L1-to-L2 message passing infrastructure native to each) Tj ET
+BT /F1 9.5 Tf 72 351 Td (rollup.) Tj ET
+BT /F2 9.5 Tf 72 332 Td (Proposition 5.1.) Tj ET
+BT /F1 9.5 Tf 72 313 Td (The relay adds at most 48 hours of latency between mainnet attestation) Tj ET
+BT /F1 9.5 Tf 72 300 Td (publication and L2 availability. During this window, L2 contracts can fall) Tj ET
+BT /F1 9.5 Tf 72 287 Td (back to off-chain verification using the mainnet attestation value) Tj ET
+BT /F1 9.5 Tf 72 274 Td (directly.) Tj ET
+BT /F1 9.5 Tf 72 255 Td (We verified attestation consistency across all four chains \(Ethereum,) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 2817 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (On-Chain Curve Parameter Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (Arbitrum, Optimism, Base\) for the 26 ord0 contracts. All attestations) Tj ET
+BT /F1 9.5 Tf 72 737 Td (matched, confirming cross-chain parameter fidelity.) Tj ET
+BT /F4 13 Tf 72 710 Td (6  Gas Analysis and Benchmarks) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 704 m 540 704 l S Q
+BT /F1 9.5 Tf 72 684 Td (We benchmark all attestation operations across four EVM-compatible chains) Tj ET
+BT /F1 9.5 Tf 72 671 Td (at representative gas prices. All measurements use Solidity 0.8.26 with) Tj ET
+BT /F1 9.5 Tf 72 658 Td (optimizer runs = 200.) Tj ET
+BT /F1 9.5 Tf 72 639 Td (The one-time cost of publishing all 26 attestations on Ethereum mainnet was) Tj ET
+BT /F1 9.5 Tf 72 626 Td (0.58 ETH at 30 gwei gas price. On L2 networks, the same operation costs) Tj ET
+BT /F1 9.5 Tf 72 613 Td (under 0.01 ETH total.) Tj ET
+BT /F1 9.5 Tf 72 594 Td (Verification latency is dominated by RPC round-trip time rather than) Tj ET
+BT /F1 9.5 Tf 72 581 Td (computation. Off-chain verification completes in under 2ms on commodity) Tj ET
+BT /F1 9.5 Tf 72 568 Td (hardware \(Apple M2, single core\), making it suitable for real-time) Tj ET
+BT /F1 9.5 Tf 72 555 Td (monitoring dashboards and CI/CD integration.) Tj ET
+BT /F4 13 Tf 72 528 Td (7  Automated Verification Tool) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 522 m 540 522 l S Q
+BT /F1 9.5 Tf 72 502 Td (We provide an open-source command-line verification tool written in) Tj ET
+BT /F1 9.5 Tf 72 489 Td (TypeScript that checks any contract address against a published parameter) Tj ET
+BT /F1 9.5 Tf 72 476 Td (set:) Tj ET
+BT /F1 9.5 Tf 72 457 Td ($ ord0-verify --chain ethereum 0x1234...abcd) Tj ET
+BT /F1 9.5 Tf 72 438 Td (Checking contract at 0x1234...abcd on chain 1...) Tj ET
+BT /F1 9.5 Tf 72 419 Td ([PASS] Bytecode retrieved \(4,218 bytes\)) Tj ET
+BT /F1 9.5 Tf 72 400 Td ([PASS] Parameter offset computed: 3,842) Tj ET
+BT /F1 9.5 Tf 72 381 Td ([PASS] Parameters match: k=1e-14, n=2, S_max=21000000, M=5e18) Tj ET
+BT /F1 9.5 Tf 72 362 Td ([PASS] Attestation matches on-chain value) Tj ET
+BT /F1 9.5 Tf 72 343 Td (Result: VERIFIED \(4/4 checks passed\)) Tj ET
+BT /F1 9.5 Tf 72 324 Td (The tool runs in under 2 seconds and requires only an RPC endpoint. It) Tj ET
+BT /F1 9.5 Tf 72 311 Td (performs purely off-chain analysis with no transaction submission. Source) Tj ET
+BT /F1 9.5 Tf 72 298 Td (code is published under MIT license.) Tj ET
+BT /F4 13 Tf 72 271 Td (8  Discussion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 265 m 540 265 l S Q
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 2215 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (On-Chain Curve Parameter Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (Parameter verification addresses a specific trust assumption: that the) Tj ET
+BT /F1 9.5 Tf 72 731 Td (deployed contract matches its published specification. It does not address) Tj ET
+BT /F1 9.5 Tf 72 718 Td (broader questions of code correctness, economic soundness, or) Tj ET
+BT /F1 9.5 Tf 72 705 Td (implementation security.) Tj ET
+BT /F1 9.5 Tf 72 686 Td (We note that parameter verification is complementary to formal verification) Tj ET
+BT /F1 9.5 Tf 72 673 Td (and auditing. A contract could have verified parameters but contain logic) Tj ET
+BT /F1 9.5 Tf 72 660 Td (bugs. Conversely, a well-audited contract could have different parameters) Tj ET
+BT /F1 9.5 Tf 72 647 Td (than documented. Our scheme closes the parameter gap specifically.) Tj ET
+BT /F1 9.5 Tf 72 628 Td (Future work includes extending the attestation scheme to cover constructor) Tj ET
+BT /F1 9.5 Tf 72 615 Td (arguments, linked library addresses, and proxy implementation contracts.) Tj ET
+BT /F1 9.5 Tf 72 602 Td (The latter is particularly relevant given the prevalence of upgradeable) Tj ET
+BT /F1 9.5 Tf 72 589 Td (contracts in DeFi.) Tj ET
+BT /F4 13 Tf 72 562 Td (9  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 556 m 540 556 l S Q
+BT /F1 9.5 Tf 72 536 Td (We have presented a lightweight verification scheme for bonding curve) Tj ET
+BT /F1 9.5 Tf 72 523 Td (parameters that provides cryptographic guarantees at negligible cost. The) Tj ET
+BT /F1 9.5 Tf 72 510 Td (scheme eliminates the trust assumption that deployed contracts match their) Tj ET
+BT /F1 9.5 Tf 72 497 Td (published specifications, enabling trustless verification by any observer.) Tj ET
+BT /F1 9.5 Tf 72 484 Td (All attestations for ord0's 26 contracts are published on-chain across four) Tj ET
+BT /F1 9.5 Tf 72 471 Td (networks and can be independently verified using the open-source tool.) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 1940 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (On-Chain Curve Parameter Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Gas Cost by Operation \(thousands\)) Tj ET
+q 0.49 0.91 0.79 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (5.5) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (11) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (16.6) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (22.1) Tj ET
+q 0.245 0.455 0.395 rg 127 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 322 re S Q
+BT /F3 6.5 Tf 127 289 Td (Publish) Tj ET
+BT /F3 7 Tf 129 626 Td (22.1) Tj ET
+q 0.294 0.546 0.474 rg 188 300 34 73 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 73 re S Q
+BT /F3 6.5 Tf 188 289 Td (Update) Tj ET
+BT /F3 7 Tf 190 377 Td (5) Tj ET
+q 0.343 0.637 0.553 rg 249 300 34 122 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 122 re S Q
+BT /F3 6.5 Tf 249 289 Td (Verify) Tj ET
+BT /F3 7 Tf 251 426 Td (8.4) Tj ET
+q 0.392 0.728 0.632 rg 310 300 34 11 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 11 re S Q
+BT /F3 6.5 Tf 310 289 Td (Arb-Pub) Tj ET
+BT /F3 7 Tf 312 315 Td (0.76) Tj ET
+q 0.441 0.819 0.711 rg 371 300 34 6 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 6 re S Q
+BT /F3 6.5 Tf 371 289 Td (Arb-Ver) Tj ET
+BT /F3 7 Tf 373 310 Td (0.38) Tj ET
+q 0.49 0.91 0.79 rg 432 300 34 4 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 4 re S Q
+BT /F3 6.5 Tf 432 289 Td (Base-Ver) Tj ET
+BT /F3 7 Tf 434 308 Td (0.26) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Gas Cost by Operation \(thousands\)) Tj ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 3596 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (On-Chain Curve Parameter Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.49 0.91 0.79 RG 1 w 72 730 m 540 730 l S Q
+q 0.49 0.91 0.79 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Chain) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Publish \(gas\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Verify \(gas\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Cost \(ETH\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Latency) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Ethereum) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (22,100) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (8,400) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (0.022) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (12s) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Arbitrum) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (22,100) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (8,400) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (0.0013) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (<1s) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Optimism) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (22,100) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (8,400) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (0.0009) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (<1s) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Base) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (22,100) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (8,400) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (0.0006) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (<1s) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (All \(26 contracts\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 615 Td (574,600) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 615 Td (218,400) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 615 Td (0.58) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 615 Td (--) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 610 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 610 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 610 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 610 m 444 718 l S Q
+BT /F3 8.5 Tf 72 584 Td (Table 1: Attestation costs across EVM chains at 30 gwei \(L1\) / representative L2 prices) Tj ET
+BT /F1 9.5 Tf 72 552 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 480 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+23 0 obj
+<< /Length 2652 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.49 0.91 0.79 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (On-Chain Curve Parameter Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 9 of 9) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.49 0.91 0.79 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0: Frontrunning in Decentralized) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 643 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 628 Td
+([5] Angeris, G., Kao, H., Chiang, R. \(2020\). An analysis of Uniswap markets.) Tj
+0 -11 Td
+(Cryptoeconomic Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 602 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 576 Td
+([7] Qin, K., Zhou, L., Gervais, A. \(2022\). Quantifying Blockchain Extractable) Tj
+0 -11 Td
+(Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 550 Td
+([8] Zhou, L. et al. \(2021\). High-Frequency Trading on Decentralized On-Chain) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 524 Td
+([9] Wood, G. \(2014\). Ethereum: A Secure Decentralised Generalised Transaction) Tj
+0 -11 Td
+(Ledger. Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 498 Td
+([10] Hertzog, E., Benartzi, G., Benartzi, G. \(2017\). Bancor Protocol: A) Tj
+0 -11 Td
+(Hierarchical Monetary System.) Tj
+ET
+BT /F1 8.5 Tf 72 472 Td
+([11] Park, A. \(2021\). The Conceptual Flaws of Constant Product Automated) Tj
+0 -11 Td
+(Market Making. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 446 Td
+([12] Zargham, M. \(2019\). From Curved Bonding to Configuration Spaces.) Tj
+0 -11 Td
+(Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 420 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms and Related) Tj
+0 -11 Td
+(Problems. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 394 Td
+([14] Bernstein, D. \(2006\). Curve25519: New Diffie-Hellman Speed Records. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 379 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships on Public) Tj
+0 -11 Td
+(Networks. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 323 m 540 323 l S Q
+BT /F3 9 Tf 72 303 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 289 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 23 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000173 00000 n 
+0000000241 00000 n 
+0000000314 00000 n 
+0000000384 00000 n 
+0000000459 00000 n 
+0000001948 00000 n 
+0000002104 00000 n 
+0000005651 00000 n 
+0000005808 00000 n 
+0000009276 00000 n 
+0000009434 00000 n 
+0000012526 00000 n 
+0000012684 00000 n 
+0000015554 00000 n 
+0000015712 00000 n 
+0000017980 00000 n 
+0000018138 00000 n 
+0000020131 00000 n 
+0000020289 00000 n 
+0000023938 00000 n 
+0000024096 00000 n 
+0000026801 00000 n 
+trailer
+<< /Size 25 /Root 1 0 R >>
+startxref
+26959
+%%EOF

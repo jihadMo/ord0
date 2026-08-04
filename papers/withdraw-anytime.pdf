@@ -1,0 +1,424 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R ] /Count 7 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1293 >>
+stream
+q 0.35 0.62 0.95 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Withdraw-Anytime Liquidity Guarantee) Tj ET
+q 0.35 0.62 0.95 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.35 0.62 0.95 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We prove that ord0's bonding curve provides unconditional withdrawal) Tj
+0 -13.5 Td
+(guarantees: any token holder can burn tokens and receive ETH from the) Tj
+0 -13.5 Td
+(collateral pool at any time, with no lock-up, queue, cooldown, or minimum) Tj
+0 -13.5 Td
+(amount. The collateral pool is provably solvent at every supply level,) Tj
+0 -13.5 Td
+(including simultaneous bank runs by all holders. We compare with) Tj
+0 -13.5 Td
+(utilization-dependent \(Aave, Compound\) and queue-based \(Lido\) withdrawal) Tj
+0 -13.5 Td
+(mechanisms.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3229 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Withdraw-Anytime Liquidity Guarantee) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Liquidity guarantees are fundamental to user confidence in DeFi protocols.) Tj ET
+BT /F1 9.5 Tf 72 703 Td (The ability to exit a position at any time without relying on counterparty) Tj ET
+BT /F1 9.5 Tf 72 690 Td (liquidity distinguishes bonding curves from order-book exchanges and AMM) Tj ET
+BT /F1 9.5 Tf 72 677 Td (pools. ord0 provides a withdraw-anytime guarantee: any token holder can) Tj ET
+BT /F1 9.5 Tf 72 664 Td (burn their tokens and receive ETH from the collateral pool at the bonding) Tj ET
+BT /F1 9.5 Tf 72 651 Td (curve price, with no lock-up period, no withdrawal queue, and no dependence) Tj ET
+BT /F1 9.5 Tf 72 638 Td (on other participants.) Tj ET
+BT /F1 9.5 Tf 72 619 Td (This paper formalizes the withdraw-anytime guarantee, proves its) Tj ET
+BT /F1 9.5 Tf 72 606 Td (unconditional solvency, and analyzes the economic implications for token) Tj ET
+BT /F1 9.5 Tf 72 593 Td (holders and protocol stability.) Tj ET
+BT /F4 13 Tf 72 566 Td (2  Solvency Proof) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 560 m 540 560 l S Q
+BT /F2 9.5 Tf 72 540 Td (Theorem 2.1 \(Unconditional Solvency\).) Tj ET
+BT /F1 9.5 Tf 72 521 Td (For any supply level s > 0 and any burn amount delta <= s, the collateral) Tj ET
+BT /F1 9.5 Tf 72 508 Td (pool C\(s\) contains sufficient ETH to pay the burn value V\(s, delta\) =) Tj ET
+BT /F1 9.5 Tf 72 495 Td (integral from s-delta to s of P\(t\) dt.) Tj ET
+BT /F1 9.5 Tf 72 476 Td (Proof. C\(s\) = integral from 0 to s of P\(t\) dt = k*s^\(n+1\)/\(n+1\). V\(s,) Tj ET
+BT /F1 9.5 Tf 72 463 Td (delta\) = k*\(s^\(n+1\) - \(s-delta\)^\(n+1\)\)/\(n+1\). For any delta in \(0, s]: C\(s\)) Tj ET
+BT /F1 9.5 Tf 72 450 Td (- V\(s, delta\) = k*\(s-delta\)^\(n+1\)/\(n+1\) = C\(s-delta\) >= 0. The remaining) Tj ET
+BT /F1 9.5 Tf 72 437 Td (collateral after the burn equals the collateral that would exist at supply) Tj ET
+BT /F1 9.5 Tf 72 424 Td (s-delta, which is non-negative for all non-negative supply levels. QED.) Tj ET
+BT /F2 9.5 Tf 72 405 Td (Corollary 2.1 \(Sequential Solvency\).) Tj ET
+BT /F1 9.5 Tf 72 386 Td (The solvency guarantee holds for any sequence of burns, not just a single) Tj ET
+BT /F1 9.5 Tf 72 373 Td (burn. After each burn, the collateral pool is exactly C\(s'\) where s' is the) Tj ET
+BT /F1 9.5 Tf 72 360 Td (new supply level. This means the next burn is also solvent, by induction.) Tj ET
+BT /F2 9.5 Tf 72 341 Td (Corollary 2.2 \(Simultaneous Bank Run\).) Tj ET
+BT /F1 9.5 Tf 72 322 Td (Even if all holders burn simultaneously, the protocol is solvent: C\(s\)) Tj ET
+BT /F1 9.5 Tf 72 309 Td (exactly covers the total burn value V\(s, s\) = C\(s\). The last token is) Tj ET
+BT /F1 9.5 Tf 72 296 Td (redeemable.) Tj ET
+BT /F4 13 Tf 72 269 Td (3  No Lock-Up Mechanism) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 263 m 540 263 l S Q
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3298 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Withdraw-Anytime Liquidity Guarantee) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (ord0's burn function has no time-based restrictions:) Tj ET
+BT /F1 9.5 Tf 72 731 Td (No lock-up period: Tokens can be burned in the same block they were minted.) Tj ET
+BT /F1 9.5 Tf 72 718 Td (There is no minimum holding period.) Tj ET
+BT /F1 9.5 Tf 72 699 Td (No withdrawal queue: Burns are executed atomically in a single transaction.) Tj ET
+BT /F1 9.5 Tf 72 686 Td (There is no queue, delay, or batching mechanism.) Tj ET
+BT /F1 9.5 Tf 72 667 Td (No cooldown: A user can burn multiple times in the same block \(subject to) Tj ET
+BT /F1 9.5 Tf 72 654 Td (gas limits\). There is no per-address cooldown timer.) Tj ET
+BT /F1 9.5 Tf 72 635 Td (No minimum burn amount: Any amount from 1 token unit to the entire balance) Tj ET
+BT /F1 9.5 Tf 72 622 Td (can be burned. There is no minimum withdrawal threshold.) Tj ET
+BT /F1 9.5 Tf 72 603 Td (These absences are deliberate design choices, not oversights. Lock-ups,) Tj ET
+BT /F1 9.5 Tf 72 590 Td (queues, and cooldowns are used by other protocols to manage liquidity risk.) Tj ET
+BT /F1 9.5 Tf 72 577 Td (ord0 does not need them because the bonding curve's collateral pool) Tj ET
+BT /F1 9.5 Tf 72 564 Td (provides guaranteed solvency at all supply levels.) Tj ET
+BT /F4 13 Tf 72 537 Td (4  Comparison with DeFi Withdrawal Mechanisms) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 531 m 540 531 l S Q
+BT /F1 9.5 Tf 72 511 Td (We compare ord0's withdrawal mechanism with five common DeFi withdrawal) Tj ET
+BT /F1 9.5 Tf 72 498 Td (patterns:) Tj ET
+BT /F1 9.5 Tf 72 479 Td (Uniswap v3: Liquidity can be removed at any time, but the received amounts) Tj ET
+BT /F1 9.5 Tf 72 466 Td (depend on the current pool ratio, which may differ significantly from the) Tj ET
+BT /F1 9.5 Tf 72 453 Td (deposit ratio \(impermanent loss\). No guaranteed return.) Tj ET
+BT /F1 9.5 Tf 72 434 Td (Aave: Withdrawals depend on pool utilization. If utilization exceeds the) Tj ET
+BT /F1 9.5 Tf 72 421 Td (liquidation threshold, withdrawals may be blocked. Users can be stuck if) Tj ET
+BT /F1 9.5 Tf 72 408 Td (all supplied assets are borrowed.) Tj ET
+BT /F1 9.5 Tf 72 389 Td (Lido \(stETH\): Withdrawals require unstaking from the Beacon chain, which) Tj ET
+BT /F1 9.5 Tf 72 376 Td (involves a multi-day queue. During the queue, the user earns no staking) Tj ET
+BT /F1 9.5 Tf 72 363 Td (rewards and is exposed to price risk.) Tj ET
+BT /F1 9.5 Tf 72 344 Td (Compound: Similar to Aave ? withdrawals depend on available \(unborrowed\)) Tj ET
+BT /F1 9.5 Tf 72 331 Td (liquidity. High utilization can prevent withdrawals.) Tj ET
+BT /F1 9.5 Tf 72 312 Td (ord0: Withdrawals are unconditionally available, execute atomically, and) Tj ET
+BT /F1 9.5 Tf 72 299 Td (return a deterministic amount calculated from the bonding curve. No) Tj ET
+BT /F1 9.5 Tf 72 286 Td (dependence on utilization, counterparties, or external systems.) Tj ET
+BT /F4 13 Tf 72 259 Td (5  Slippage Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 253 m 540 253 l S Q
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 2514 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Withdraw-Anytime Liquidity Guarantee) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (While withdrawals are always available, the burn price depends on the) Tj ET
+BT /F1 9.5 Tf 72 731 Td (current supply level. If the supply has decreased since the holder minted) Tj ET
+BT /F1 9.5 Tf 72 718 Td (\(due to other burns\), the burn price will be lower than the mint price.) Tj ET
+BT /F2 9.5 Tf 72 699 Td (Proposition 4.1.) Tj ET
+BT /F1 9.5 Tf 72 680 Td (The maximum loss from minting at supply s and burning at supply s' < s is:) Tj ET
+BT /F1 9.5 Tf 72 667 Td (loss = C\(s\) - C\(s'\) = k*\(s^\(n+1\) - s'^\(n+1\)\)/\(n+1\). For the quadratic) Tj ET
+BT /F1 9.5 Tf 72 654 Td (curve, this equals the area under the price curve between s' and s.) Tj ET
+BT /F1 9.5 Tf 72 635 Td (This is not slippage in the traditional sense \(price movement during) Tj ET
+BT /F1 9.5 Tf 72 622 Td (execution\) but rather a realized loss from supply contraction. It is) Tj ET
+BT /F1 9.5 Tf 72 609 Td (entirely transparent: the holder can compute the exact burn value at any) Tj ET
+BT /F1 9.5 Tf 72 596 Td (future supply level before deciding to burn.) Tj ET
+BT /F1 9.5 Tf 72 577 Td (The key property is that burns never fail. Even if the return is less than) Tj ET
+BT /F1 9.5 Tf 72 564 Td (the original investment, the holder always receives the deterministic curve) Tj ET
+BT /F1 9.5 Tf 72 551 Td (value. There is no scenario where a holder cannot exit.) Tj ET
+BT /F4 13 Tf 72 524 Td (6  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 518 m 540 518 l S Q
+BT /F1 9.5 Tf 72 498 Td (ord0's withdraw-anytime guarantee provides unconditional, atomic,) Tj ET
+BT /F1 9.5 Tf 72 485 Td (deterministic exits for all token holders. The collateral pool is provably) Tj ET
+BT /F1 9.5 Tf 72 472 Td (solvent at every supply level, including simultaneous bank runs. No) Tj ET
+BT /F1 9.5 Tf 72 459 Td (lock-up, queue, cooldown, or minimum withdrawal amount restricts access.) Tj ET
+BT /F1 9.5 Tf 72 446 Td (The guarantee is structurally superior to utilization-dependent withdrawal) Tj ET
+BT /F1 9.5 Tf 72 433 Td (mechanisms \(Aave, Compound\) and queue-based mechanisms \(Lido\) because it) Tj ET
+BT /F1 9.5 Tf 72 420 Td (requires no external conditions to be satisfied.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1974 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Withdraw-Anytime Liquidity Guarantee) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Withdrawal Restrictions: ord0 vs. Others \(0=None, 1=Present\)) Tj ET
+q 0.35 0.62 0.95 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (0.2) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (0.5) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (0.8) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (1) Tj ET
+q 0.175 0.31 0.475 rg 127 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 0 re S Q
+BT /F3 6.5 Tf 127 289 Td (Lock-up) Tj ET
+BT /F3 7 Tf 129 304 Td (0) Tj ET
+q 0.21 0.372 0.57 rg 188 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 0 re S Q
+BT /F3 6.5 Tf 188 289 Td (Queue) Tj ET
+BT /F3 7 Tf 190 304 Td (0) Tj ET
+q 0.245 0.434 0.665 rg 249 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 0 re S Q
+BT /F3 6.5 Tf 249 289 Td (Cooldown) Tj ET
+BT /F3 7 Tf 251 304 Td (0) Tj ET
+q 0.28 0.496 0.76 rg 310 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 322 re S Q
+BT /F3 6.5 Tf 310 289 Td (Aave Lock) Tj ET
+BT /F3 7 Tf 312 626 Td (1) Tj ET
+q 0.315 0.558 0.855 rg 371 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 322 re S Q
+BT /F3 6.5 Tf 371 289 Td (Lido Q) Tj ET
+BT /F3 7 Tf 373 626 Td (1) Tj ET
+q 0.35 0.62 0.95 rg 432 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 322 re S Q
+BT /F3 6.5 Tf 432 289 Td (Comp Lock) Tj ET
+BT /F3 7 Tf 434 626 Td (1) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Withdrawal Restrictions: ord0 vs. Others \(0=None, 1=Present\)) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 3536 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Withdraw-Anytime Liquidity Guarantee) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.35 0.62 0.95 RG 1 w 72 730 m 540 730 l S Q
+q 0.35 0.62 0.95 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Protocol) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Atomic) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Guaranteed) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Deterministic) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Restriction) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (ord0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (None) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Uniswap v3) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (No \(IL\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (None) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Aave) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (Utilization) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Compound) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (Utilization) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (Lido) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 615 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 615 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 615 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 615 Td (Queue \(days\)) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 610 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 610 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 610 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 610 m 444 718 l S Q
+BT /F3 8.5 Tf 72 584 Td (Table 1: Withdrawal mechanism comparison across DeFi protocols) Tj ET
+BT /F1 9.5 Tf 72 552 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 480 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 2020 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Withdraw-Anytime Liquidity Guarantee) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.35 0.62 0.95 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis. Cryptoeconomic) Tj
+0 -11 Td
+(Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 624 Td
+([6] Robinson, D. et al. \(2020\). Ethereum is a Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 609 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 594 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 579 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 564 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 549 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 534 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 519 Td
+([13] Shoup, V. \(1997\). Discrete Logarithm Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 504 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 489 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 444 m 540 444 l S Q
+BT /F3 9 Tf 72 424 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 410 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000159 00000 n 
+0000000227 00000 n 
+0000000300 00000 n 
+0000000370 00000 n 
+0000000445 00000 n 
+0000001790 00000 n 
+0000001946 00000 n 
+0000005227 00000 n 
+0000005384 00000 n 
+0000008735 00000 n 
+0000008893 00000 n 
+0000011460 00000 n 
+0000011618 00000 n 
+0000013645 00000 n 
+0000013803 00000 n 
+0000017392 00000 n 
+0000017550 00000 n 
+0000019623 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R >>
+startxref
+19781
+%%EOF

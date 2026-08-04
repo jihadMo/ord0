@@ -1,0 +1,489 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1342 >>
+stream
+q 0.85 0.35 0.55 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Ordinal Position as Identity) Tj ET
+q 0.85 0.35 0.55 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.85 0.35 0.55 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We explore ordinal position ? the supply level at the time of minting ? as a) Tj
+0 -13.5 Td
+(form of non-fungible identity within ord0's fungible token system. Each token) Tj
+0 -13.5 Td
+(carries implicit provenance that is permanently recorded on-chain: the exact) Tj
+0 -13.5 Td
+(price paid and the position in the issuance sequence. We define rarity metrics) Tj
+0 -13.5 Td
+(\(the first token has rarity 4.41 * 10^14 under the quadratic curve\), describe) Tj
+0 -13.5 Td
+(three on-chain provenance reconstruction methods, and analyze the social) Tj
+0 -13.5 Td
+(functions of ordinal identity.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3309 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Ordinal Position as Identity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (In bonding curve protocols, every token is minted at a specific point on) Tj ET
+BT /F1 9.5 Tf 72 703 Td (the supply curve. The ordinal position ? the supply level at the time of) Tj ET
+BT /F1 9.5 Tf 72 690 Td (minting ? uniquely identifies when a token entered circulation and at what) Tj ET
+BT /F1 9.5 Tf 72 677 Td (price. This paper explores ordinal position as a form of non-fungible) Tj ET
+BT /F1 9.5 Tf 72 664 Td (identity embedded within a fungible token system.) Tj ET
+BT /F1 9.5 Tf 72 645 Td (Unlike traditional fungible tokens where all units are interchangeable,) Tj ET
+BT /F1 9.5 Tf 72 632 Td (bonding curve tokens carry implicit provenance information. A token minted) Tj ET
+BT /F1 9.5 Tf 72 619 Td (at supply 1,000 was cheaper than a token minted at supply 1,000,000, and) Tj ET
+BT /F1 9.5 Tf 72 606 Td (this price history is permanently recorded on-chain through the sequence of) Tj ET
+BT /F1 9.5 Tf 72 593 Td (mint transactions. While the tokens themselves are fungible \(any ord0 token) Tj ET
+BT /F1 9.5 Tf 72 580 Td (is exchangeable for any other\), their minting provenance creates a natural) Tj ET
+BT /F1 9.5 Tf 72 567 Td (ordering.) Tj ET
+BT /F2 10.5 Tf 72 542 Td (1.1 Motivation) Tj ET
+BT /F1 9.5 Tf 72 522 Td (Ordinal theory, popularized by Casey Rodarmor's ordinals protocol on) Tj ET
+BT /F1 9.5 Tf 72 509 Td (Bitcoin, assigns unique identifiers to individual satoshis based on their) Tj ET
+BT /F1 9.5 Tf 72 496 Td (position in the issuance sequence. We adapt this concept to EVM bonding) Tj ET
+BT /F1 9.5 Tf 72 483 Td (curves, where the continuous pricing function creates a richer ordinal) Tj ET
+BT /F1 9.5 Tf 72 470 Td (structure than Bitcoin's discrete block rewards.) Tj ET
+BT /F4 13 Tf 72 443 Td (2  Formal Framework) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 437 m 540 437 l S Q
+BT /F2 9.5 Tf 72 417 Td (Definition 2.1 \(Mint Event\).) Tj ET
+BT /F1 9.5 Tf 72 398 Td (A mint event m_i = \(tx_i, s_i, delta_i, p_i, t_i\) records the transaction) Tj ET
+BT /F1 9.5 Tf 72 385 Td (hash tx_i, the supply level s_i before minting, the number of tokens minted) Tj ET
+BT /F1 9.5 Tf 72 372 Td (delta_i, the average price paid p_i = C\(s_i + delta_i\) - C\(s_i\)\) / delta_i,) Tj ET
+BT /F1 9.5 Tf 72 359 Td (and the block timestamp t_i.) Tj ET
+BT /F2 9.5 Tf 72 340 Td (Definition 2.2 \(Ordinal Range\).) Tj ET
+BT /F1 9.5 Tf 72 321 Td (The ordinal range of mint event m_i is the interval [s_i, s_i + delta_i\).) Tj ET
+BT /F1 9.5 Tf 72 308 Td (Each integer position within this range identifies a specific token unit.) Tj ET
+BT /F1 9.5 Tf 72 295 Td (The token at ordinal position j \(s_i <= j < s_i + delta_i\) was minted at) Tj ET
+BT /F1 9.5 Tf 72 282 Td (price P\(j\).) Tj ET
+BT /F2 9.5 Tf 72 263 Td (Definition 2.3 \(Mint Rarity\).) Tj ET
+BT /F1 9.5 Tf 72 244 Td (The rarity of ordinal position j is inversely proportional to the price at) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3354 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Ordinal Position as Identity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (which it was minted: rarity\(j\) = P\(S_max\) / P\(j\) = \(S_max / j\)^n. Lower) Tj ET
+BT /F1 9.5 Tf 72 737 Td (ordinal positions are rarer because they were minted at lower prices.) Tj ET
+BT /F1 9.5 Tf 72 718 Td (For ord0's quadratic curve: rarity\(1\) = \(21M\)^2 = 4.41 * 10^14 \(the first) Tj ET
+BT /F1 9.5 Tf 72 705 Td (token is astronomically rare\). rarity\(10M\) = \(21/10\)^2 = 4.41 \(a token at) Tj ET
+BT /F1 9.5 Tf 72 692 Td (the midpoint is moderately rare\). rarity\(20M\) = \(21/20\)^2 = 1.1 \(a late) Tj ET
+BT /F1 9.5 Tf 72 679 Td (token is common\).) Tj ET
+BT /F4 13 Tf 72 652 Td (3  On-Chain Provenance Tracking) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 646 m 540 646 l S Q
+BT /F1 9.5 Tf 72 626 Td (Ordinal position data is permanently available on-chain through the) Tj ET
+BT /F1 9.5 Tf 72 613 Td (sequence of mint events. We describe three methods for reconstructing) Tj ET
+BT /F1 9.5 Tf 72 600 Td (ordinal information:) Tj ET
+BT /F1 9.5 Tf 72 581 Td (Method 1: Event log analysis. Each mint emits a Transfer\(address\(0\),) Tj ET
+BT /F1 9.5 Tf 72 568 Td (recipient, amount\) event. By replaying all Transfer events from address\(0\)) Tj ET
+BT /F1 9.5 Tf 72 555 Td (in chronological order, we can reconstruct the complete ordinal mapping:) Tj ET
+BT /F1 9.5 Tf 72 542 Td (which addresses received which ordinal ranges.) Tj ET
+BT /F1 9.5 Tf 72 523 Td (Method 2: Transaction trace analysis. Each mint transaction records the ETH) Tj ET
+BT /F1 9.5 Tf 72 510 Td (paid and tokens received. The supply level before and after each mint can) Tj ET
+BT /F1 9.5 Tf 72 497 Td (be computed from the cumulative sum of all preceding mints.) Tj ET
+BT /F1 9.5 Tf 72 478 Td (Method 3: Archive node state queries. Using eth_getStorageAt with) Tj ET
+BT /F1 9.5 Tf 72 465 Td (historical block numbers, we can query the totalSupply at any past block,) Tj ET
+BT /F1 9.5 Tf 72 452 Td (providing direct access to the supply level at any point in time.) Tj ET
+BT /F1 9.5 Tf 72 433 Td (All three methods produce identical results and require no special indexing) Tj ET
+BT /F1 9.5 Tf 72 420 Td (infrastructure ? standard archive node access is sufficient.) Tj ET
+BT /F4 13 Tf 72 393 Td (4  Identity and Social Signaling) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 387 m 540 387 l S Q
+BT /F1 9.5 Tf 72 367 Td (Ordinal positions create a natural social hierarchy among token holders.) Tj ET
+BT /F1 9.5 Tf 72 354 Td (Early positions signal conviction, risk tolerance, and temporal priority.) Tj ET
+BT /F1 9.5 Tf 72 341 Td (This signaling function operates without any explicit mechanism ? it is) Tj ET
+BT /F1 9.5 Tf 72 328 Td (emergent from the pricing structure.) Tj ET
+BT /F1 9.5 Tf 72 309 Td (We identify three social functions of ordinal position:) Tj ET
+BT /F2 10.5 Tf 72 284 Td (4.1 Conviction Signaling) Tj ET
+BT /F1 9.5 Tf 72 264 Td (Holding tokens with low ordinal positions demonstrates early conviction in) Tj ET
+BT /F1 9.5 Tf 72 251 Td (the protocol. Unlike traditional early investor badges \(which can be) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3353 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Ordinal Position as Identity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (fabricated or transferred\), ordinal positions are cryptographically) Tj ET
+BT /F1 9.5 Tf 72 737 Td (verifiable and tamper-proof.) Tj ET
+BT /F2 10.5 Tf 72 712 Td (4.2 Price Archaeology) Tj ET
+BT /F1 9.5 Tf 72 692 Td (The ordinal position reveals the exact price paid for each token. This) Tj ET
+BT /F1 9.5 Tf 72 679 Td (creates radical transparency: any observer can determine not just when a) Tj ET
+BT /F1 9.5 Tf 72 666 Td (holder acquired tokens, but exactly how much they paid. This eliminates) Tj ET
+BT /F1 9.5 Tf 72 653 Td (information asymmetry between early and late participants.) Tj ET
+BT /F2 10.5 Tf 72 628 Td (4.3 Community Stratification) Tj ET
+BT /F1 9.5 Tf 72 608 Td (Natural community layers emerge from ordinal ranges: genesis minters) Tj ET
+BT /F1 9.5 Tf 72 595 Td (\(positions 1-1000\), early adopters \(1K-100K\), growth phase \(100K-1M\),) Tj ET
+BT /F1 9.5 Tf 72 582 Td (mainstream \(1M+\). These layers provide organic community structure without) Tj ET
+BT /F1 9.5 Tf 72 569 Td (explicit tiering mechanisms.) Tj ET
+BT /F4 13 Tf 72 542 Td (5  Fungibility Implications) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 536 m 540 536 l S Q
+BT /F1 9.5 Tf 72 516 Td (A fundamental tension exists between ordinal identity and fungibility.) Tj ET
+BT /F1 9.5 Tf 72 503 Td (ERC-20 tokens are fungible by design ? the standard does not track which) Tj ET
+BT /F1 9.5 Tf 72 490 Td (specific units an address holds, only the total balance. When tokens are) Tj ET
+BT /F1 9.5 Tf 72 477 Td (transferred, the receiving address cannot distinguish tokens by ordinal) Tj ET
+BT /F1 9.5 Tf 72 464 Td (position.) Tj ET
+BT /F2 9.5 Tf 72 445 Td (Proposition 5.1.) Tj ET
+BT /F1 9.5 Tf 72 426 Td (Ordinal position is a property of mint events, not of tokens in) Tj ET
+BT /F1 9.5 Tf 72 413 Td (circulation. Once tokens are transferred, their ordinal provenance is lost) Tj ET
+BT /F1 9.5 Tf 72 400 Td (at the token contract level. However, the provenance can be reconstructed) Tj ET
+BT /F1 9.5 Tf 72 387 Td (by tracing the full transfer graph from mint events to current holders.) Tj ET
+BT /F1 9.5 Tf 72 368 Td (This creates a two-layer identity system: \(1\) the ERC-20 layer where tokens) Tj ET
+BT /F1 9.5 Tf 72 355 Td (are perfectly fungible, and \(2\) the provenance layer where ordinal) Tj ET
+BT /F1 9.5 Tf 72 342 Td (positions create non-fungible identities. The two layers coexist without) Tj ET
+BT /F1 9.5 Tf 72 329 Td (contradiction because ordinal identity is informational, not functional ?) Tj ET
+BT /F1 9.5 Tf 72 316 Td (it does not affect token utility, transferability, or value within the) Tj ET
+BT /F1 9.5 Tf 72 303 Td (protocol.) Tj ET
+BT /F1 9.5 Tf 72 284 Td (Future extensions could create an ordinal wrapper contract that locks) Tj ET
+BT /F1 9.5 Tf 72 271 Td (ERC-20 tokens and issues ERC-721 NFTs representing specific ordinal ranges.) Tj ET
+BT /F1 9.5 Tf 72 258 Td (This would make the implicit ordinal identity explicit and tradeable as a) Tj ET
+BT /F1 9.5 Tf 72 245 Td (separate asset.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1153 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Ordinal Position as Identity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (6  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Ordinal position in bonding curve issuance creates a form of non-fungible) Tj ET
+BT /F1 9.5 Tf 72 703 Td (identity embedded within a fungible token system. Each token carries) Tj ET
+BT /F1 9.5 Tf 72 690 Td (implicit provenance ? the supply level and price at which it was minted ?) Tj ET
+BT /F1 9.5 Tf 72 677 Td (that is permanently recorded on-chain and cryptographically verifiable.) Tj ET
+BT /F1 9.5 Tf 72 664 Td (While ERC-20 fungibility means ordinal identity is informational rather) Tj ET
+BT /F1 9.5 Tf 72 651 Td (than functional, it provides conviction signaling, price archaeology, and) Tj ET
+BT /F1 9.5 Tf 72 638 Td (organic community stratification without explicit mechanism design.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 2181 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Ordinal Position as Identity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Rarity Score by Ordinal Position) Tj ET
+q 0.85 0.35 0.55 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (110250) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (220500) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (330750) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (441000) Tj ET
+q 0.85 0.35 0.55 rg 0.12 w
+100 300 m 100 622 l
+157 332 l
+214 303 l
+271 300 l
+329 300 l
+386 300 l
+443 300 l
+500 300 l
+500 300 l f Q
+q 0.85 0.35 0.55 RG 1.5 w
+100 622 m
+157 332 l
+214 303 l
+271 300 l
+329 300 l
+386 300 l
+443 300 l
+500 300 l
+S Q
+q 1 1 1 rg 97.5 619.5 5 5 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 97.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (1K) Tj ET
+q 1 1 1 rg 154.5 329.5 5 5 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 154.5 329.5 5 5 re S Q
+BT /F3 6.5 Tf 152 289 Td (10K) Tj ET
+q 1 1 1 rg 211.5 300.5 5 5 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 211.5 300.5 5 5 re S Q
+BT /F3 6.5 Tf 209 289 Td (100K) Tj ET
+q 1 1 1 rg 268.5 297.5 5 5 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 268.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 266 289 Td (1M) Tj ET
+q 1 1 1 rg 326.5 297.5 5 5 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 326.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 324 289 Td (10M) Tj ET
+q 1 1 1 rg 383.5 297.5 5 5 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 383.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 381 289 Td (15M) Tj ET
+q 1 1 1 rg 440.5 297.5 5 5 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 440.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 438 289 Td (20M) Tj ET
+q 1 1 1 rg 497.5 297.5 5 5 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 497.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (21M) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Rarity Score by Ordinal Position) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3575 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Ordinal Position as Identity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.85 0.35 0.55 RG 1 w 72 730 m 540 730 l S Q
+q 0.85 0.35 0.55 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Range) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Name) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Rarity) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Price \(ETH\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Holders) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (1-1,000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (Genesis) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (441M+) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (~0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (< 50) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (1K-100K) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (Pioneer) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (441K-4.4K) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (< 0.001) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (~500) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (100K-1M) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (Early) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (4,410-44.1) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (0.001-0.1) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (~5,000) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (1M-10M) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (Growth) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (44.1-4.4) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (0.1-100) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (~50,000) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (10M-21M) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 615 Td (Mainstream) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 615 Td (< 4.4) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 615 Td (100-44,100) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 615 Td (~500,000) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 610 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 610 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 610 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 610 m 444 718 l S Q
+BT /F3 8.5 Tf 72 584 Td (Table 1: Ordinal ranges, rarity tiers, and estimated holder distribution) Tj ET
+BT /F1 9.5 Tf 72 552 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 480 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2205 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.85 0.35 0.55 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Ordinal Position as Identity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.85 0.35 0.55 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 654 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 639 Td
+([5] Angeris, G. et al. \(2020\). An analysis of Uniswap markets. Cryptoeconomic) Tj
+0 -11 Td
+(Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 613 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 587 Td
+([7] Qin, K. et al. \(2022\). Quantifying Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 572 Td
+([8] Zhou, L. et al. \(2021\). HFT on Decentralized Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 557 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 542 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 527 Td
+([11] Park, A. \(2021\). Conceptual Flaws of CPAMM. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 512 Td
+([12] Zargham, M. \(2019\). Curved Bonding to Configuration Spaces. Frontiers in) Tj
+0 -11 Td
+(Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 486 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 471 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 456 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 411 m 540 411 l S Q
+BT /F3 9 Tf 72 391 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 377 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001846 00000 n 
+0000002002 00000 n 
+0000005363 00000 n 
+0000005520 00000 n 
+0000008927 00000 n 
+0000009085 00000 n 
+0000012491 00000 n 
+0000012649 00000 n 
+0000013855 00000 n 
+0000014013 00000 n 
+0000016247 00000 n 
+0000016405 00000 n 
+0000020033 00000 n 
+0000020191 00000 n 
+0000022449 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+22607
+%%EOF

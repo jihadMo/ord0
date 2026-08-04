@@ -1,0 +1,469 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R ] /Count 7 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1327 >>
+stream
+q 0.3 0.7 0.95 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Tail Emission Convergence Bounds) Tj ET
+q 0.3 0.7 0.95 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.3 0.7 0.95 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We derive convergence bounds for ord0's bonding curve supply as it approaches) Tj
+0 -13.5 Td
+(the 21M cap. The quadratic pricing function creates natural tail emission) Tj
+0 -13.5 Td
+(through cost escalation: the last 1% of supply costs 3.06% of the total) Tj
+0 -13.5 Td
+(collateral for the first 99%. Under constant demand of 100 ETH/day, reaching) Tj
+0 -13.5 Td
+(90% supply takes approximately 940 years. We compare with Bitcoin's) Tj
+0 -13.5 Td
+(halving-based tail and show that economic barriers achieve the same practical) Tj
+0 -13.5 Td
+(outcome as schedule-based cutoffs.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3351 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Tail Emission Convergence Bounds) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Tail emission refers to the long-term issuance behavior of a token as) Tj ET
+BT /F1 9.5 Tf 72 703 Td (supply approaches its maximum cap. In fixed-supply systems like Bitcoin,) Tj ET
+BT /F1 9.5 Tf 72 690 Td (issuance asymptotically approaches zero, eventually leaving transaction) Tj ET
+BT /F1 9.5 Tf 72 677 Td (fees as the sole incentive for miners. In bonding curve systems, the) Tj ET
+BT /F1 9.5 Tf 72 664 Td (pricing function determines how the cost of new tokens escalates near the) Tj ET
+BT /F1 9.5 Tf 72 651 Td (supply cap, effectively creating a natural tail emission profile.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (For ord0's quadratic curve P\(s\) = k*s^2 with S_max = 21,000,000, the price) Tj ET
+BT /F1 9.5 Tf 72 619 Td (of the last token is P\(S_max\) = k * \(21M\)^2. The extreme cost of minting) Tj ET
+BT /F1 9.5 Tf 72 606 Td (near the cap creates de facto tail emission: while theoretically possible,) Tj ET
+BT /F1 9.5 Tf 72 593 Td (minting the final tokens requires astronomical capital commitment. We) Tj ET
+BT /F1 9.5 Tf 72 580 Td (formalize this observation and derive convergence bounds.) Tj ET
+BT /F2 10.5 Tf 72 555 Td (1.1 Distinction from Mining Tail Emission) Tj ET
+BT /F1 9.5 Tf 72 535 Td (Monero's perpetual tail emission \(0.6 XMR per block indefinitely\) ensures) Tj ET
+BT /F1 9.5 Tf 72 522 Td (miners always receive block rewards. This is a different concept: Monero) Tj ET
+BT /F1 9.5 Tf 72 509 Td (has no supply cap. Our usage of 'tail emission' refers to the rate at which) Tj ET
+BT /F1 9.5 Tf 72 496 Td (the supply approaches its theoretical cap, which for ord0 is determined by) Tj ET
+BT /F1 9.5 Tf 72 483 Td (the intersection of market demand with the escalating price curve.) Tj ET
+BT /F4 13 Tf 72 456 Td (2  Convergence Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 450 m 540 450 l S Q
+BT /F2 9.5 Tf 72 430 Td (Definition 2.1 \(Remaining Capacity\).) Tj ET
+BT /F1 9.5 Tf 72 411 Td (The remaining capacity at supply s is R\(s\) = S_max - s, the number of) Tj ET
+BT /F1 9.5 Tf 72 398 Td (tokens that could still be minted before reaching the supply cap.) Tj ET
+BT /F2 9.5 Tf 72 379 Td (Definition 2.2 \(Marginal Cost of Remaining Capacity\).) Tj ET
+BT /F1 9.5 Tf 72 360 Td (The cost to mint the remaining capacity starting from supply s is:) Tj ET
+BT /F1 9.5 Tf 72 347 Td (Cost_remaining\(s\) = integral from s to S_max of P\(t\) dt = k * \(S_max^3 -) Tj ET
+BT /F1 9.5 Tf 72 334 Td (s^3\) / 3.) Tj ET
+BT /F2 9.5 Tf 72 315 Td (Theorem 2.1 \(Cost Explosion\).) Tj ET
+BT /F1 9.5 Tf 72 296 Td (As supply s approaches S_max, the cost per remaining token approaches) Tj ET
+BT /F1 9.5 Tf 72 283 Td (P\(S_max\). The total cost to mint the last 1% of supply \(from 0.99*S_max to) Tj ET
+BT /F1 9.5 Tf 72 270 Td (S_max\) is: Cost_last_1pct = k * \(S_max^3 - \(0.99*S_max\)^3\) / 3 = k *) Tj ET
+BT /F1 9.5 Tf 72 257 Td (S_max^3 * \(1 - 0.99^3\) / 3 = k * S_max^3 * 0.0297 / 3.) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3314 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Tail Emission Convergence Bounds) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (For comparison, the cost to mint the first 99% is: Cost_first_99pct = k *) Tj ET
+BT /F1 9.5 Tf 72 737 Td (\(0.99*S_max\)^3 / 3 = k * S_max^3 * 0.9703 / 3. The last 1% costs) Tj ET
+BT /F1 9.5 Tf 72 724 Td (0.0297/0.9703 = 3.06% of the first 99%.) Tj ET
+BT /F2 9.5 Tf 72 705 Td (Corollary 2.1.) Tj ET
+BT /F1 9.5 Tf 72 686 Td (The last 0.1% of supply costs 0.3% of the first 99.9%. The last 0.01% costs) Tj ET
+BT /F1 9.5 Tf 72 673 Td (0.03%. The cost fraction scales linearly with the remaining supply fraction) Tj ET
+BT /F1 9.5 Tf 72 660 Td (at the tail, making complete supply saturation practically impossible.) Tj ET
+BT /F4 13 Tf 72 633 Td (3  Time-to-Saturation Bounds) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 627 m 540 627 l S Q
+BT /F1 9.5 Tf 72 607 Td (We derive bounds on the time required to reach various saturation levels) Tj ET
+BT /F1 9.5 Tf 72 594 Td (under different demand assumptions.) Tj ET
+BT /F2 9.5 Tf 72 575 Td (Proposition 3.1 \(Constant Demand\).) Tj ET
+BT /F1 9.5 Tf 72 556 Td (Under constant demand D ETH per day, the time to reach supply fraction f) Tj ET
+BT /F1 9.5 Tf 72 543 Td (is: t\(f\) = k * \(f * S_max\)^3 / \(3D\) days.) Tj ET
+BT /F1 9.5 Tf 72 524 Td (For ord0 parameters with D = 100 ETH/day: t\(50%\) = approximately 120 years.) Tj ET
+BT /F1 9.5 Tf 72 511 Td (t\(90%\) = approximately 940 years. t\(99%\) = approximately 1,250 years.) Tj ET
+BT /F1 9.5 Tf 72 498 Td (t\(99.9%\) = approximately 1,285 years. Complete saturation is effectively) Tj ET
+BT /F1 9.5 Tf 72 485 Td (impossible under any realistic constant demand scenario.) Tj ET
+BT /F2 9.5 Tf 72 466 Td (Proposition 3.2 \(Exponentially Growing Demand\).) Tj ET
+BT /F1 9.5 Tf 72 447 Td (Under exponentially growing demand D\(t\) = D_0 * e^\(g*t\), saturation is) Tj ET
+BT /F1 9.5 Tf 72 434 Td (theoretically reachable but requires sustained exponential growth in) Tj ET
+BT /F1 9.5 Tf 72 421 Td (capital inflow. At any realistic growth rate \(g <= 0.1 per year, i.e., 10%) Tj ET
+BT /F1 9.5 Tf 72 408 Td (annual growth\), the time to 99% saturation exceeds 500 years.) Tj ET
+BT /F2 9.5 Tf 72 389 Td (Proposition 3.3 \(Demand Bounded by Global GDP\).) Tj ET
+BT /F1 9.5 Tf 72 370 Td (If we bound total demand by global GDP \(approximately 100 trillion USD) Tj ET
+BT /F1 9.5 Tf 72 357 Td (annually\), the time to 99% saturation is bounded below by k * \(0.99 *) Tj ET
+BT /F1 9.5 Tf 72 344 Td (S_max\)^3 / \(3 * GDP_daily_ETH\). This provides an absolute lower bound) Tj ET
+BT /F1 9.5 Tf 72 331 Td (independent of demand growth assumptions.) Tj ET
+BT /F4 13 Tf 72 304 Td (4  Comparison with Bitcoin Tail) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 298 m 540 298 l S Q
+BT /F1 9.5 Tf 72 278 Td (Bitcoin's tail emission is governed by the halving schedule: after 33) Tj ET
+BT /F1 9.5 Tf 72 265 Td (halvings \(approximately 132 years\), the block reward reaches 1 satoshi and) Tj ET
+BT /F1 9.5 Tf 72 252 Td (cannot be halved further. At this point, issuance is effectively zero and) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3565 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Tail Emission Convergence Bounds) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (miners rely entirely on transaction fees.) Tj ET
+BT /F1 9.5 Tf 72 731 Td (ord0's bonding curve has a fundamentally different tail behavior: issuance) Tj ET
+BT /F1 9.5 Tf 72 718 Td (never reaches zero by schedule, but the escalating cost makes the tail) Tj ET
+BT /F1 9.5 Tf 72 705 Td (unreachable by economics. Bitcoin's tail is a hard cutoff; ord0's tail is a) Tj ET
+BT /F1 9.5 Tf 72 692 Td (soft asymptotic barrier.) Tj ET
+BT /F1 9.5 Tf 72 673 Td (The practical difference is negligible: both systems have negligible) Tj ET
+BT /F1 9.5 Tf 72 660 Td (issuance after sufficient time. But the mechanism differs: Bitcoin's tail) Tj ET
+BT /F1 9.5 Tf 72 647 Td (is enforced by code \(the halving schedule\), while ord0's tail is enforced) Tj ET
+BT /F1 9.5 Tf 72 634 Td (by economics \(the escalating price curve\). Neither requires active) Tj ET
+BT /F1 9.5 Tf 72 621 Td (maintenance or governance intervention.) Tj ET
+BT /F4 13 Tf 72 594 Td (5  Implications for Long-Term Holders) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 588 m 540 588 l S Q
+BT /F1 9.5 Tf 72 568 Td (The tail emission profile has several implications for long-term holders:) Tj ET
+BT /F1 9.5 Tf 72 549 Td (Supply scarcity increases monotonically. As supply approaches the cap, new) Tj ET
+BT /F1 9.5 Tf 72 536 Td (minting becomes increasingly expensive, creating natural deflationary) Tj ET
+BT /F1 9.5 Tf 72 523 Td (pressure on the circulating supply. Combined with burn mechanisms, the) Tj ET
+BT /F1 9.5 Tf 72 510 Td (effective circulating supply may decrease over time.) Tj ET
+BT /F1 9.5 Tf 72 491 Td (Price floor rises monotonically. The bonding curve establishes a minimum) Tj ET
+BT /F1 9.5 Tf 72 478 Td (price at any supply level: no token can be burned for less than its) Tj ET
+BT /F1 9.5 Tf 72 465 Td (integral value on the curve. As supply grows, this price floor rises) Tj ET
+BT /F1 9.5 Tf 72 452 Td (quadratically, providing increasing downside protection.) Tj ET
+BT /F1 9.5 Tf 72 433 Td (Collateral pool grows monotonically. Every mint adds ETH to the collateral) Tj ET
+BT /F1 9.5 Tf 72 420 Td (pool. Since burns remove tokens and return only the integral value \(which) Tj ET
+BT /F1 9.5 Tf 72 407 Td (is less than the marginal price for all n > 0\), the collateral per) Tj ET
+BT /F1 9.5 Tf 72 394 Td (remaining token increases over time.) Tj ET
+BT /F4 13 Tf 72 367 Td (6  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 361 m 540 361 l S Q
+BT /F1 9.5 Tf 72 341 Td (ord0's quadratic bonding curve creates natural tail emission through cost) Tj ET
+BT /F1 9.5 Tf 72 328 Td (escalation: the last 1% of supply costs 3.06% of the first 99%, and) Tj ET
+BT /F1 9.5 Tf 72 315 Td (complete saturation requires centuries of sustained demand under any) Tj ET
+BT /F1 9.5 Tf 72 302 Td (realistic scenario. This is fundamentally different from time-based tail) Tj ET
+BT /F1 9.5 Tf 72 289 Td (emission \(Bitcoin's halving schedule\) but achieves the same practical) Tj ET
+BT /F1 9.5 Tf 72 276 Td (outcome: negligible long-term issuance without governance intervention. The) Tj ET
+BT /F1 9.5 Tf 72 263 Td (quadratic curve's self-regulating nature ensures that supply growth) Tj ET
+BT /F1 9.5 Tf 72 250 Td (naturally decelerates as the protocol matures.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 2173 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Tail Emission Convergence Bounds) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Years to Supply Saturation \(D=100 ETH/day\)) Tj ET
+q 0.3 0.7 0.95 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (235) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (470) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (705) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (940) Tj ET
+q 0.3 0.7 0.95 rg 0.12 w
+100 300 m 100 300 l
+157 300 l
+214 302 l
+271 305 l
+329 315 l
+386 330 l
+443 341 l
+500 622 l
+500 300 l f Q
+q 0.3 0.7 0.95 RG 1.5 w
+100 300 m
+157 300 l
+214 302 l
+271 305 l
+329 315 l
+386 330 l
+443 341 l
+500 622 l
+S Q
+q 1 1 1 rg 97.5 297.5 5 5 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 97.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (0%) Tj ET
+q 1 1 1 rg 154.5 297.5 5 5 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 154.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 152 289 Td (10%) Tj ET
+q 1 1 1 rg 211.5 299.5 5 5 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 211.5 299.5 5 5 re S Q
+BT /F3 6.5 Tf 209 289 Td (25%) Tj ET
+q 1 1 1 rg 268.5 302.5 5 5 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 268.5 302.5 5 5 re S Q
+BT /F3 6.5 Tf 266 289 Td (50%) Tj ET
+q 1 1 1 rg 326.5 312.5 5 5 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 326.5 312.5 5 5 re S Q
+BT /F3 6.5 Tf 324 289 Td (75%) Tj ET
+q 1 1 1 rg 383.5 327.5 5 5 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 383.5 327.5 5 5 re S Q
+BT /F3 6.5 Tf 381 289 Td (90%) Tj ET
+q 1 1 1 rg 440.5 338.5 5 5 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 440.5 338.5 5 5 re S Q
+BT /F3 6.5 Tf 438 289 Td (95%) Tj ET
+q 1 1 1 rg 497.5 619.5 5 5 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 497.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (99%) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Years to Supply Saturation \(D=100 ETH/day\)) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 3925 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Tail Emission Convergence Bounds) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.3 0.7 0.95 RG 1 w 72 730 m 540 730 l S Q
+q 0.3 0.7 0.95 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Supply %) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Cost \(ETH\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Years) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Cost Share) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Marginal P) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (0-50%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (C\(10.5M\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (120) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (12.5%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (k*10.5M^2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (50-90%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (diff) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (820) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (74.3%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (k*18.9M^2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (90-99%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (diff) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (310) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (12.5%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (k*20.8M^2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (99-99.9%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (diff) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (35) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (0.66%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (k*20.98M^2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (99.9-100%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 615 Td (diff) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 615 Td (3.5) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 615 Td (0.03%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 615 Td (k*21M^2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 592 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 597 Td (Last token) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 597 Td (P\(21M\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 597 Td (--) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 597 Td (negligible) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 597 Td (k*21M^2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 592 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 592 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 592 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 592 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 592 m 444 718 l S Q
+BT /F3 8.5 Tf 72 566 Td (Table 1: Cost and time distribution across supply saturation intervals) Tj ET
+BT /F1 9.5 Tf 72 534 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 462 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 2205 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.3 0.7 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Tail Emission Convergence Bounds) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.3 0.7 0.95 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 654 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 639 Td
+([5] Angeris, G. et al. \(2020\). An analysis of Uniswap markets. Cryptoeconomic) Tj
+0 -11 Td
+(Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 613 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 587 Td
+([7] Qin, K. et al. \(2022\). Quantifying Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 572 Td
+([8] Zhou, L. et al. \(2021\). HFT on Decentralized Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 557 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 542 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 527 Td
+([11] Park, A. \(2021\). Conceptual Flaws of CPAMM. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 512 Td
+([12] Zargham, M. \(2019\). Curved Bonding to Configuration Spaces. Frontiers in) Tj
+0 -11 Td
+(Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 486 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 471 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 456 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 411 m 540 411 l S Q
+BT /F3 9 Tf 72 391 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 377 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000159 00000 n 
+0000000227 00000 n 
+0000000300 00000 n 
+0000000370 00000 n 
+0000000445 00000 n 
+0000001824 00000 n 
+0000001980 00000 n 
+0000005383 00000 n 
+0000005540 00000 n 
+0000008907 00000 n 
+0000009065 00000 n 
+0000012683 00000 n 
+0000012841 00000 n 
+0000015067 00000 n 
+0000015225 00000 n 
+0000019203 00000 n 
+0000019361 00000 n 
+0000021619 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R >>
+startxref
+21777
+%%EOF

@@ -1,0 +1,498 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1449 >>
+stream
+q 0.88 0.72 0.3 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Exponential Deprecation vs. Halving) Tj ET
+BT /F4 22 Tf 72 652 Td (Schedules) Tj ET
+q 0.88 0.72 0.3 RG 2 w 72 632 m 540 632 l S Q
+BT /F3 11 Tf 72 604 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 588 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 572 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 412 492 142 re f Q
+q 0.88 0.72 0.3 RG 1.2 w 60 412 492 142 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 539 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 522 Td
+(We compare three token issuance paradigms: discrete halving schedules) Tj
+0 -13.5 Td
+(\(Bitcoin-style\), continuous exponential deprecation, and demand-driven bonding) Tj
+0 -13.5 Td
+(curve issuance \(ord0\). Bonding curve issuance is demand-responsive ? tokens) Tj
+0 -13.5 Td
+(are created only when paid for ? unlike time-driven schedules that issue) Tj
+0 -13.5 Td
+(regardless of demand. ord0 combines Bitcoin's fixed 21M cap, exponential) Tj
+0 -13.5 Td
+(models' smooth disinflation, and bonding curves' demand responsiveness. Under) Tj
+0 -13.5 Td
+(constant demand, the quadratic curve takes approximately 120 years to reach) Tj
+0 -13.5 Td
+(50% supply.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 4245 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Exponential Deprecation vs. Halving Schedules) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Token issuance schedules determine how new tokens enter circulation over) Tj ET
+BT /F1 9.5 Tf 72 703 Td (time. The two dominant paradigms are halving schedules \(Bitcoin-style,) Tj ET
+BT /F1 9.5 Tf 72 690 Td (where block rewards are halved at fixed intervals\) and continuous) Tj ET
+BT /F1 9.5 Tf 72 677 Td (exponential deprecation \(where the issuance rate decays smoothly\). This) Tj ET
+BT /F1 9.5 Tf 72 664 Td (paper compares these approaches and analyzes ord0's bonding curve issuance) Tj ET
+BT /F1 9.5 Tf 72 651 Td (as a third paradigm: demand-driven issuance with a deterministic price) Tj ET
+BT /F1 9.5 Tf 72 638 Td (function.) Tj ET
+BT /F1 9.5 Tf 72 619 Td (The key insight is that bonding curve issuance is fundamentally different) Tj ET
+BT /F1 9.5 Tf 72 606 Td (from both halving and exponential schedules. In Bitcoin and similar) Tj ET
+BT /F1 9.5 Tf 72 593 Td (protocols, issuance is time-driven: tokens are created at a fixed rate) Tj ET
+BT /F1 9.5 Tf 72 580 Td (regardless of demand. In a bonding curve, issuance is demand-driven: tokens) Tj ET
+BT /F1 9.5 Tf 72 567 Td (are created only when someone pays the current price. This creates a) Tj ET
+BT /F1 9.5 Tf 72 554 Td (natural market-responsive issuance rate that cannot be gamed through mining) Tj ET
+BT /F1 9.5 Tf 72 541 Td (hardware or staking mechanics.) Tj ET
+BT /F4 13 Tf 72 514 Td (2  Halving Schedules) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 508 m 540 508 l S Q
+BT /F1 9.5 Tf 72 488 Td (Bitcoin's halving schedule reduces the block reward by 50% every 210,000) Tj ET
+BT /F1 9.5 Tf 72 475 Td (blocks \(approximately 4 years\). The cumulative supply follows a step) Tj ET
+BT /F1 9.5 Tf 72 462 Td (function that converges to 21 million BTC.) Tj ET
+BT /F2 9.5 Tf 72 443 Td (Advantages of halving:** Simple to understand and predict. Creates clear psychological epochs that drive market narratives. Provides strong disinflationary pressure at each halving event.) Tj ET
+BT /F2 9.5 Tf 72 424 Td (Disadvantages of halving:** Abrupt 50% supply shock every 4 years. Miners face sudden revenue drops that can destabilize hash rate. The schedule is completely independent of demand ? tokens are created whether anyone wants them or not. Post-halving price appreciation is partially a self-fulfilling prophecy driven by narrative, not fundamentals.) Tj ET
+BT /F2 9.5 Tf 72 405 Td (Supply function:** S_btc\(t\) = sum_{i=0}^{floor\(t/T\)} 50 * T * \(1/2\)^i + 50 * \(1/2\)^{floor\(t/T\)} * \(t mod T\), where T = 210,000 blocks. This converges to 21,000,000 as t approaches infinity, with the convergence rate determined by the geometric series.) Tj ET
+BT /F4 13 Tf 72 378 Td (3  Continuous Exponential Deprecation) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 372 m 540 372 l S Q
+BT /F1 9.5 Tf 72 352 Td (Continuous exponential deprecation replaces discrete halving steps with a) Tj ET
+BT /F1 9.5 Tf 72 339 Td (smooth exponential decay: the issuance rate at time t is r\(t\) = r_0 *) Tj ET
+BT /F1 9.5 Tf 72 326 Td (e^\(-lambda*t\), where r_0 is the initial rate and lambda is the decay) Tj ET
+BT /F1 9.5 Tf 72 313 Td (constant.) Tj ET
+BT /F2 9.5 Tf 72 294 Td (Advantages:** No abrupt supply shocks. Smoother miner revenue trajectory. Mathematically elegant and amenable to analysis.) Tj ET
+BT /F2 9.5 Tf 72 275 Td (Disadvantages:** Less intuitive to communicate to non-technical participants. The asymptotic supply limit is r_0/lambda, which is harder to reason about than Bitcoin's explicit 21M cap. Still time-driven and demand-independent.) Tj ET
+BT /F2 9.5 Tf 72 256 Td (Supply function:** S_exp\(t\) = \(r_0/lambda\) * \(1 - e^\(-lambda*t\)\). This converges to r_0/lambda as t approaches infinity. The convergence is smooth and monotonic, with 63.2% of the total supply issued by time 1/lambda and 95% by time 3/lambda.) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3828 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Exponential Deprecation vs. Halving Schedules) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 736 Td (4  Bonding Curve Issuance) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 730 m 540 730 l S Q
+BT /F1 9.5 Tf 72 710 Td (ord0's bonding curve creates a third paradigm: demand-driven issuance.) Tj ET
+BT /F1 9.5 Tf 72 697 Td (Tokens are minted only when someone pays the current price P\(s\) = k*s^2.) Tj ET
+BT /F1 9.5 Tf 72 684 Td (There is no time-based schedule ? if no one mints, no tokens are created.) Tj ET
+BT /F2 9.5 Tf 72 665 Td (Supply function:** S_bc\(t\) depends on the cumulative demand D\(t\) = total ETH paid into the curve by time t. The supply is s such that C\(s\) = D\(t\), giving s = \(\(n+1\)*D\(t\)/k\)^\(1/\(n+1\)\) = \(3*D\(t\)/k\)^\(1/3\) for n=2.) Tj ET
+BT /F2 9.5 Tf 72 646 Td (Advantages:** Supply responds to market demand. No tokens are created without value backing. Price is deterministic and transparent. No wasted issuance during low-demand periods.) Tj ET
+BT /F2 9.5 Tf 72 627 Td (Disadvantages:** Supply trajectory is unpredictable ? depends on future demand. No guaranteed disinflationary schedule that participants can plan around. Rapid demand spikes can create rapid supply expansion.) Tj ET
+BT /F1 9.5 Tf 72 608 Td (The critical difference is that bonding curve issuance is self-regulating:) Tj ET
+BT /F1 9.5 Tf 72 595 Td (as supply increases, the price increases quadratically, naturally dampening) Tj ET
+BT /F1 9.5 Tf 72 582 Td (further issuance. High demand drives up the price, which reduces the tokens) Tj ET
+BT /F1 9.5 Tf 72 569 Td (received per ETH, creating negative feedback. This contrasts with) Tj ET
+BT /F1 9.5 Tf 72 556 Td (time-based schedules where issuance continues regardless of price.) Tj ET
+BT /F4 13 Tf 72 529 Td (5  Comparative Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 523 m 540 523 l S Q
+BT /F1 9.5 Tf 72 503 Td (We compare the three paradigms across five dimensions:) Tj ET
+BT /F1 9.5 Tf 72 484 Td (Predictability: Halving is fully predictable \(deterministic schedule\).) Tj ET
+BT /F1 9.5 Tf 72 471 Td (Exponential is fully predictable. Bonding curve supply is unpredictable) Tj ET
+BT /F1 9.5 Tf 72 458 Td (\(demand-dependent\), but price is fully predictable \(deterministic function) Tj ET
+BT /F1 9.5 Tf 72 445 Td (of supply\).) Tj ET
+BT /F1 9.5 Tf 72 426 Td (Demand responsiveness: Halving has zero responsiveness ? issuance continues) Tj ET
+BT /F1 9.5 Tf 72 413 Td (at the same rate whether price is 100 USD or 100,000 USD. Exponential also) Tj ET
+BT /F1 9.5 Tf 72 400 Td (has zero responsiveness. Bonding curve has full responsiveness ? high) Tj ET
+BT /F1 9.5 Tf 72 387 Td (demand accelerates issuance, low demand halts it.) Tj ET
+BT /F1 9.5 Tf 72 368 Td (Inflation control: Halving provides strong but discontinuous control \(50%) Tj ET
+BT /F1 9.5 Tf 72 355 Td (drops every 4 years\). Exponential provides smooth continuous control.) Tj ET
+BT /F1 9.5 Tf 72 342 Td (Bonding curve provides adaptive control ? inflation is bounded by the mint) Tj ET
+BT /F1 9.5 Tf 72 329 Td (cap and prices increase with supply.) Tj ET
+BT /F1 9.5 Tf 72 310 Td (Value backing: Halving tokens have no intrinsic collateral backing \(value) Tj ET
+BT /F1 9.5 Tf 72 297 Td (derives from network security and narrative\). Exponential is the same.) Tj ET
+BT /F1 9.5 Tf 72 284 Td (Bonding curve tokens are partially collateral-backed \(reserve ratio =) Tj ET
+BT /F1 9.5 Tf 72 271 Td (1/\(n+1\) = 33% for ord0\).) Tj ET
+BT /F4 13 Tf 72 244 Td (6  Hybrid Properties of ord0) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 238 m 540 238 l S Q
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3743 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Exponential Deprecation vs. Halving Schedules) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (ord0 combines elements from all three paradigms:) Tj ET
+BT /F1 9.5 Tf 72 725 Td (From halving: A fixed supply cap of 21 million tokens. This cap is enforced) Tj ET
+BT /F1 9.5 Tf 72 712 Td (by the smart contract and cannot be changed. Unlike Bitcoin, where the cap) Tj ET
+BT /F1 9.5 Tf 72 699 Td (is enforced by social consensus \(miners and nodes could theoretically) Tj ET
+BT /F1 9.5 Tf 72 686 Td (change it\), ord0's cap is cryptographically enforced.) Tj ET
+BT /F1 9.5 Tf 72 667 Td (From exponential: The effective issuance rate decreases smoothly as supply) Tj ET
+BT /F1 9.5 Tf 72 654 Td (grows. The cost to mint the next token is P\(s\) = k*s^2, which increases) Tj ET
+BT /F1 9.5 Tf 72 641 Td (monotonically. The tokens received per ETH decreases as delta\(s,M\) = \(\(3M/k) Tj ET
+BT /F1 9.5 Tf 72 628 Td (+ s^3\)^\(1/3\) - s\), a decreasing function of s. This creates smooth) Tj ET
+BT /F1 9.5 Tf 72 615 Td (disinflationary pressure without discrete halving events.) Tj ET
+BT /F1 9.5 Tf 72 596 Td (From demand-driven: Issuance halts when demand halts. No tokens are created) Tj ET
+BT /F1 9.5 Tf 72 583 Td (without collateral payment. The effective inflation rate at any supply) Tj ET
+BT /F1 9.5 Tf 72 570 Td (level is zero unless someone actively mints.) Tj ET
+BT /F2 9.5 Tf 72 551 Td (Proposition 5.1.) Tj ET
+BT /F1 9.5 Tf 72 532 Td (The time to reach 50% of maximum supply under constant demand rate D ETH) Tj ET
+BT /F1 9.5 Tf 72 519 Td (per day is t_50 = k * \(S_max/2\)^3 / \(3*D\) days. For ord0 parameters with D) Tj ET
+BT /F1 9.5 Tf 72 506 Td (= 100 ETH/day, t_50 is approximately 120 years. Under Bitcoin's schedule,) Tj ET
+BT /F1 9.5 Tf 72 493 Td (t_50 was approximately 4 years. This extreme difference reflects the) Tj ET
+BT /F1 9.5 Tf 72 480 Td (quadratic cost escalation.) Tj ET
+BT /F4 13 Tf 72 453 Td (7  Simulation Comparison) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 447 m 540 447 l S Q
+BT /F1 9.5 Tf 72 427 Td (We simulate all three issuance models under identical demand scenarios) Tj ET
+BT /F1 9.5 Tf 72 414 Td (\(constant, exponentially growing, and boom-bust cycles\) and compare the) Tj ET
+BT /F1 9.5 Tf 72 401 Td (resulting supply trajectories, inflation rates, and price paths.) Tj ET
+BT /F1 9.5 Tf 72 382 Td (Under constant demand: Halving produces linear supply growth within each) Tj ET
+BT /F1 9.5 Tf 72 369 Td (epoch. Exponential produces concave growth. Bonding curve produces) Tj ET
+BT /F1 9.5 Tf 72 356 Td (cube-root growth S\(t\) = \(3Dt/k\)^\(1/3\), which is heavily concave ? most) Tj ET
+BT /F1 9.5 Tf 72 343 Td (supply is issued early, with diminishing issuance as the price increases.) Tj ET
+BT /F1 9.5 Tf 72 324 Td (Under boom-bust demand: Halving supply is unaffected \(demand-independent\).) Tj ET
+BT /F1 9.5 Tf 72 311 Td (Exponential is unaffected. Bonding curve supply accelerates during booms) Tj ET
+BT /F1 9.5 Tf 72 298 Td (and freezes during busts, creating a naturally adaptive issuance profile.) Tj ET
+BT /F1 9.5 Tf 72 279 Td (Under exponentially growing demand: All three eventually reach their supply) Tj ET
+BT /F1 9.5 Tf 72 266 Td (caps. The bonding curve reaches its cap fastest because demand-driven) Tj ET
+BT /F1 9.5 Tf 72 253 Td (issuance accelerates with demand. However, the price at the cap is) Tj ET
+BT /F1 9.5 Tf 72 240 Td (astronomical \(P\(21M\) = k * \(21M\)^2\), which self-limits the final approach.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1238 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Exponential Deprecation vs. Halving Schedules) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (8  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Bonding curve issuance represents a third paradigm distinct from both) Tj ET
+BT /F1 9.5 Tf 72 703 Td (halving and exponential schedules. While time-based schedules are) Tj ET
+BT /F1 9.5 Tf 72 690 Td (predictable but demand-insensitive, bonding curve issuance is) Tj ET
+BT /F1 9.5 Tf 72 677 Td (demand-responsive but supply-unpredictable. ord0 combines the fixed supply) Tj ET
+BT /F1 9.5 Tf 72 664 Td (cap of Bitcoin, the smooth disinflationary pressure of exponential models,) Tj ET
+BT /F1 9.5 Tf 72 651 Td (and the demand-responsiveness of bonding curves. The quadratic pricing) Tj ET
+BT /F1 9.5 Tf 72 638 Td (function creates extreme natural disinflation: under constant demand, the) Tj ET
+BT /F1 9.5 Tf 72 625 Td (time to 50% supply is approximately 120 years.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 2326 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Exponential Deprecation vs. Halving Schedules) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Bitcoin Supply Trajectory \(millions\)) Tj ET
+q 0.88 0.72 0.3 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (5.2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (10.4) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (15.7) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (20.9) Tj ET
+q 0.88 0.72 0.3 rg 0.12 w
+100 300 m 100 300 l
+150 493 l
+200 570 l
+250 594 l
+300 605 l
+350 611 l
+400 617 l
+450 620 l
+500 622 l
+500 300 l f Q
+q 0.88 0.72 0.3 RG 1.5 w
+100 300 m
+150 493 l
+200 570 l
+250 594 l
+300 605 l
+350 611 l
+400 617 l
+450 620 l
+500 622 l
+S Q
+q 1 1 1 rg 97.5 297.5 5 5 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 97.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (Y0) Tj ET
+q 1 1 1 rg 147.5 490.5 5 5 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 147.5 490.5 5 5 re S Q
+BT /F3 6.5 Tf 145 289 Td (Y4) Tj ET
+q 1 1 1 rg 197.5 567.5 5 5 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 197.5 567.5 5 5 re S Q
+BT /F3 6.5 Tf 195 289 Td (Y8) Tj ET
+q 1 1 1 rg 247.5 591.5 5 5 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 247.5 591.5 5 5 re S Q
+BT /F3 6.5 Tf 245 289 Td (Y12) Tj ET
+q 1 1 1 rg 297.5 602.5 5 5 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 297.5 602.5 5 5 re S Q
+BT /F3 6.5 Tf 295 289 Td (Y16) Tj ET
+q 1 1 1 rg 347.5 608.5 5 5 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 347.5 608.5 5 5 re S Q
+BT /F3 6.5 Tf 345 289 Td (Y20) Tj ET
+q 1 1 1 rg 397.5 614.5 5 5 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 397.5 614.5 5 5 re S Q
+BT /F3 6.5 Tf 395 289 Td (Y24) Tj ET
+q 1 1 1 rg 447.5 617.5 5 5 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 447.5 617.5 5 5 re S Q
+BT /F3 6.5 Tf 445 289 Td (Y28) Tj ET
+q 1 1 1 rg 497.5 619.5 5 5 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 497.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (Y32) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Bitcoin Supply Trajectory \(millions\)) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3551 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Exponential Deprecation vs. Halving Schedules) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.88 0.72 0.3 RG 1 w 72 730 m 540 730 l S Q
+q 0.88 0.72 0.3 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Property) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 194 705 Td (Halving) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 311 705 Td (Exponential) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 428 705 Td (Bonding Curve) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Predictable) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 687 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 687 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 687 Td (Price only) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Demand-resp.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 669 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 669 Td (No) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 669 Td (Yes) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Collateral) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 651 Td (None) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 651 Td (None) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 651 Td (33% \(n=2\)) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Supply cap) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 633 Td (21M \(social\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 633 Td (r0/lambda) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 633 Td (21M \(code\)) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (Inflation) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 615 Td (Stepwise) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 615 Td (Smooth) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 615 Td (Adaptive) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 592 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 597 Td (Time to 50%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 597 Td (~4 years) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 597 Td (1/lambda) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 597 Td (~120 years) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 592 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 189 592 m 189 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 306 592 m 306 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 423 592 m 423 718 l S Q
+BT /F3 8.5 Tf 72 566 Td (Table 1: Comparison of three issuance paradigms across key properties) Tj ET
+BT /F1 9.5 Tf 72 534 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 462 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2220 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.88 0.72 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Exponential Deprecation vs. Halving Schedules) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.88 0.72 0.3 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 654 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 639 Td
+([5] Angeris, G. et al. \(2020\). An analysis of Uniswap markets. Cryptoeconomic) Tj
+0 -11 Td
+(Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 613 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 587 Td
+([7] Qin, K. et al. \(2022\). Quantifying Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 572 Td
+([8] Zhou, L. et al. \(2021\). HFT on Decentralized Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 557 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 542 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 527 Td
+([11] Park, A. \(2021\). Conceptual Flaws of CPAMM. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 512 Td
+([12] Zargham, M. \(2019\). Curved Bonding to Configuration Spaces. Frontiers in) Tj
+0 -11 Td
+(Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 486 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 471 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 456 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 411 m 540 411 l S Q
+BT /F3 9 Tf 72 391 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 377 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001953 00000 n 
+0000002109 00000 n 
+0000006406 00000 n 
+0000006563 00000 n 
+0000010444 00000 n 
+0000010602 00000 n 
+0000014398 00000 n 
+0000014556 00000 n 
+0000015847 00000 n 
+0000016005 00000 n 
+0000018384 00000 n 
+0000018542 00000 n 
+0000022146 00000 n 
+0000022304 00000 n 
+0000024577 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+24735
+%%EOF

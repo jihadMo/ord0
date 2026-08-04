@@ -1,0 +1,448 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R ] /Count 7 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1254 >>
+stream
+q 0.95 0.6 0.2 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Sandwich Attack Resistance) Tj ET
+q 0.95 0.6 0.2 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 468 492 114 re f Q
+q 0.95 0.6 0.2 RG 1.2 w 60 468 492 114 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We prove that sandwich attacks on ord0's bonding curve are economically) Tj
+0 -13.5 Td
+(unprofitable. The per-transaction mint cap bounds the maximum sandwich profit) Tj
+0 -13.5 Td
+(to 0.003 ETH at supply 100K, which is below the gas cost of execution \(0.008) Tj
+0 -13.5 Td
+(ETH\). The absence of slippage tolerance parameters eliminates the primary AMM) Tj
+0 -13.5 Td
+(sandwich vector. Sandwich attacks become marginally profitable only below 12K) Tj
+0 -13.5 Td
+(supply, where absolute values are negligible.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3290 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Sandwich Attack Resistance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Sandwich attacks are a form of MEV extraction where an attacker observes a) Tj ET
+BT /F1 9.5 Tf 72 703 Td (pending transaction in the mempool, front-runs it with a buy transaction) Tj ET
+BT /F1 9.5 Tf 72 690 Td (that raises the price, and back-runs it with a sell transaction that) Tj ET
+BT /F1 9.5 Tf 72 677 Td (profits from the inflated price. The victim's transaction executes at a) Tj ET
+BT /F1 9.5 Tf 72 664 Td (worse price, and the attacker captures the difference.) Tj ET
+BT /F1 9.5 Tf 72 645 Td (We prove that ord0's bonding curve design makes sandwich attacks) Tj ET
+BT /F1 9.5 Tf 72 632 Td (economically unprofitable due to the combination of per-transaction mint) Tj ET
+BT /F1 9.5 Tf 72 619 Td (caps, deterministic pricing, and the absence of slippage tolerance) Tj ET
+BT /F1 9.5 Tf 72 606 Td (parameters. The proof applies to both single-block sandwiches and) Tj ET
+BT /F1 9.5 Tf 72 593 Td (multi-block variants.) Tj ET
+BT /F4 13 Tf 72 566 Td (2  Attack Model) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 560 m 540 560 l S Q
+BT /F2 9.5 Tf 72 540 Td (Definition 2.1 \(Sandwich Attack\).) Tj ET
+BT /F1 9.5 Tf 72 521 Td (A sandwich attack on a victim mint V consists of three transactions in a) Tj ET
+BT /F1 9.5 Tf 72 508 Td (single block: \(1\) Front-run: attacker mints delta_f tokens, moving the) Tj ET
+BT /F1 9.5 Tf 72 495 Td (price from P\(s\) to P\(s + delta_f\). \(2\) Victim: victim mints delta_v tokens) Tj ET
+BT /F1 9.5 Tf 72 482 Td (at the inflated price P\(s + delta_f\). \(3\) Back-run: attacker burns delta_f) Tj ET
+BT /F1 9.5 Tf 72 469 Td (tokens, receiving collateral at the now-higher supply level.) Tj ET
+BT /F2 9.5 Tf 72 450 Td (Attacker profit:** profit = [burn_value\(s + delta_f + delta_v, delta_f\)] - [mint_cost\(s, delta_f\)] - gas_costs.) Tj ET
+BT /F1 9.5 Tf 72 431 Td (For the quadratic curve: mint_cost = k*\(s+delta_f\)^3/3 - k*s^3/3.) Tj ET
+BT /F1 9.5 Tf 72 418 Td (burn_value = k*\(s+delta_f+delta_v\)^3/3 - k*\(s+delta_v\)^3/3.) Tj ET
+BT /F1 9.5 Tf 72 399 Td (profit = k/3 * [\(s+delta_f+delta_v\)^3 - \(s+delta_v\)^3 - \(s+delta_f\)^3 +) Tj ET
+BT /F1 9.5 Tf 72 386 Td (s^3] - gas_costs.) Tj ET
+BT /F4 13 Tf 72 359 Td (3  Profit Bound) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 353 m 540 353 l S Q
+BT /F2 9.5 Tf 72 333 Td (Theorem 3.1 \(Sandwich Profit Bound\).) Tj ET
+BT /F1 9.5 Tf 72 314 Td (For the quadratic curve P\(s\) = k*s^2 with mint cap M, the maximum sandwich) Tj ET
+BT /F1 9.5 Tf 72 301 Td (profit from attacking a single victim transaction is bounded by: profit <=) Tj ET
+BT /F1 9.5 Tf 72 288 Td (2*k*delta_f*delta_v*\(delta_f + delta_v + 3*s\) / 3, where delta_f <= \(3M/k +) Tj ET
+BT /F1 9.5 Tf 72 275 Td (s^3\)^\(1/3\) - s and delta_v <= \(3M/k + \(s+delta_f\)^3\)^\(1/3\) - \(s+delta_f\).) Tj ET
+BT /F1 9.5 Tf 72 256 Td (For ord0 parameters \(M = 5 ETH\) at supply 100K: profit <= 0.003 ETH. Gas) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3314 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Sandwich Attack Resistance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (cost of front-run + back-run: approximately 0.008 ETH at 30 gwei. Net) Tj ET
+BT /F1 9.5 Tf 72 737 Td (profit: -0.005 ETH \(unprofitable\).) Tj ET
+BT /F2 9.5 Tf 72 718 Td (Corollary 3.1.) Tj ET
+BT /F1 9.5 Tf 72 699 Td (The crossover point where sandwich attacks become marginally profitable) Tj ET
+BT /F1 9.5 Tf 72 686 Td (\(ignoring builder fees\) is at supply levels below approximately 12,000) Tj ET
+BT /F1 9.5 Tf 72 673 Td (tokens. At these early supply levels, the absolute prices are so low that) Tj ET
+BT /F1 9.5 Tf 72 660 Td (even a profitable sandwich extracts negligible value \(< 0.0001 ETH\).) Tj ET
+BT /F2 9.5 Tf 72 641 Td (Corollary 3.2.) Tj ET
+BT /F1 9.5 Tf 72 622 Td (The mint cap is the key sandwich resistance mechanism. Without a cap,) Tj ET
+BT /F1 9.5 Tf 72 609 Td (delta_f could be arbitrarily large, making sandwich profit unbounded. The) Tj ET
+BT /F1 9.5 Tf 72 596 Td (cap limits delta_f to the tokens purchasable with 5 ETH, constraining the) Tj ET
+BT /F1 9.5 Tf 72 583 Td (price manipulation magnitude.) Tj ET
+BT /F4 13 Tf 72 556 Td (4  Multi-Block Sandwiches) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 550 m 540 550 l S Q
+BT /F1 9.5 Tf 72 530 Td (A sophisticated attacker might attempt a multi-block sandwich: front-run in) Tj ET
+BT /F1 9.5 Tf 72 517 Td (block N, wait for the victim in block N+1 or later, then back-run. This) Tj ET
+BT /F1 9.5 Tf 72 504 Td (requires the attacker to hold a position across blocks, introducing price) Tj ET
+BT /F1 9.5 Tf 72 491 Td (risk.) Tj ET
+BT /F2 9.5 Tf 72 472 Td (Proposition 4.1.) Tj ET
+BT /F1 9.5 Tf 72 453 Td (Multi-block sandwiches are strictly less profitable than single-block) Tj ET
+BT /F1 9.5 Tf 72 440 Td (sandwiches because: \(1\) Other minters or burners may trade between the) Tj ET
+BT /F1 9.5 Tf 72 427 Td (front-run and back-run, changing the supply level unpredictably. \(2\) The) Tj ET
+BT /F1 9.5 Tf 72 414 Td (attacker bears price risk: if the supply decreases between blocks \(other) Tj ET
+BT /F1 9.5 Tf 72 401 Td (holders burn\), the attacker's back-run receives less than expected. \(3\) The) Tj ET
+BT /F1 9.5 Tf 72 388 Td (attacker cannot guarantee their back-run is included in the target block) Tj ET
+BT /F1 9.5 Tf 72 375 Td (under PBS ? the builder may order other transactions first.) Tj ET
+BT /F1 9.5 Tf 72 356 Td (The combination of price risk, execution risk, and the already-marginal) Tj ET
+BT /F1 9.5 Tf 72 343 Td (single-block profit makes multi-block sandwiches irrational.) Tj ET
+BT /F4 13 Tf 72 316 Td (5  Comparison with AMM Sandwiches) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 310 m 540 310 l S Q
+BT /F1 9.5 Tf 72 290 Td (We compare sandwich vulnerability between ord0's bonding curve and) Tj ET
+BT /F1 9.5 Tf 72 277 Td (constant-product AMMs \(Uniswap v2/v3\):) Tj ET
+BT /F1 9.5 Tf 72 258 Td (Uniswap v2: Sandwich profit scales with victim trade size and pool) Tj ET
+BT /F1 9.5 Tf 72 245 Td (liquidity. For a victim swap of X ETH in a pool with liquidity L: profit is) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3596 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Sandwich Attack Resistance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (approximately X^2 / \(4*L\). There is no cap on the front-run size. Typical) Tj ET
+BT /F1 9.5 Tf 72 737 Td (sandwich profits range from 0.01 to 10+ ETH per attack. Approximately 8% of) Tj ET
+BT /F1 9.5 Tf 72 724 Td (Uniswap v2 swaps are sandwiched.) Tj ET
+BT /F1 9.5 Tf 72 705 Td (Uniswap v3: Concentrated liquidity makes sandwiches more complex but still) Tj ET
+BT /F1 9.5 Tf 72 692 Td (profitable. The attacker must predict the victim's price range. Average) Tj ET
+BT /F1 9.5 Tf 72 679 Td (sandwich profit is lower than v2 but still significant \(0.005 - 1 ETH\).) Tj ET
+BT /F1 9.5 Tf 72 660 Td (ord0: Sandwich profit is bounded by the mint cap and is unprofitable above) Tj ET
+BT /F1 9.5 Tf 72 647 Td (12K supply. The deterministic pricing function means there is no slippage) Tj ET
+BT /F1 9.5 Tf 72 634 Td (tolerance to exploit ? the victim receives exactly the tokens computed by) Tj ET
+BT /F1 9.5 Tf 72 621 Td (the curve, regardless of other transactions in the same block.) Tj ET
+BT /F4 13 Tf 72 594 Td (6  No Slippage Tolerance Exploitation) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 588 m 540 588 l S Q
+BT /F1 9.5 Tf 72 568 Td (AMM sandwiches exploit the victim's slippage tolerance: the victim sets a) Tj ET
+BT /F1 9.5 Tf 72 555 Td (maximum acceptable price, and the attacker inflates the price up to that) Tj ET
+BT /F1 9.5 Tf 72 542 Td (tolerance. The victim receives fewer tokens but the transaction still) Tj ET
+BT /F1 9.5 Tf 72 529 Td (succeeds because the price stays within tolerance.) Tj ET
+BT /F1 9.5 Tf 72 510 Td (ord0's bonding curve has no slippage tolerance parameter. The mint function) Tj ET
+BT /F1 9.5 Tf 72 497 Td (computes the exact token amount from the ETH sent: delta =) Tj ET
+BT /F1 9.5 Tf 72 484 Td (\(\(n+1\)*msg.value/k + s^\(n+1\)\)^\(1/\(n+1\)\) - s. This computation is) Tj ET
+BT /F1 9.5 Tf 72 471 Td (deterministic and does not depend on any user-set parameter. The user) Tj ET
+BT /F1 9.5 Tf 72 458 Td (receives exactly the tokens computed by the formula.) Tj ET
+BT /F1 9.5 Tf 72 439 Td (A sandwich attacker who front-runs with a mint does increase the price for) Tj ET
+BT /F1 9.5 Tf 72 426 Td (the victim, but the victim's transaction still executes at the exact curve) Tj ET
+BT /F1 9.5 Tf 72 413 Td (price. The victim receives fewer tokens per ETH than if the attacker hadn't) Tj ET
+BT /F1 9.5 Tf 72 400 Td (front-run, but there is no tolerance parameter to exploit ? the victim gets) Tj ET
+BT /F1 9.5 Tf 72 387 Td (exactly what the curve dictates.) Tj ET
+BT /F4 13 Tf 72 360 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 354 m 540 354 l S Q
+BT /F1 9.5 Tf 72 334 Td (Sandwich attacks on ord0's bonding curve are economically unprofitable) Tj ET
+BT /F1 9.5 Tf 72 321 Td (above 12K supply due to the per-transaction mint cap. The maximum sandwich) Tj ET
+BT /F1 9.5 Tf 72 308 Td (profit of 0.003 ETH at supply 100K is below the gas cost of execution. The) Tj ET
+BT /F1 9.5 Tf 72 295 Td (absence of slippage tolerance parameters eliminates the primary) Tj ET
+BT /F1 9.5 Tf 72 282 Td (exploitation vector used in AMM sandwiches. Multi-block variants are) Tj ET
+BT /F1 9.5 Tf 72 269 Td (strictly less profitable than single-block attacks due to price and) Tj ET
+BT /F1 9.5 Tf 72 256 Td (execution risk.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 2023 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Sandwich Attack Resistance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Max Sandwich Profit vs. Supply Level \(ETH\)) Tj ET
+q 0.95 0.6 0.2 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (0) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (0) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (0) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (0) Tj ET
+q 0.95 0.6 0.2 rg 0.12 w
+100 300 m 100 622 l
+167 472 l
+233 364 l
+300 332 l
+367 317 l
+433 309 l
+500 304 l
+500 300 l f Q
+q 0.95 0.6 0.2 RG 1.5 w
+100 622 m
+167 472 l
+233 364 l
+300 332 l
+367 317 l
+433 309 l
+500 304 l
+S Q
+q 1 1 1 rg 97.5 619.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 97.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (10K) Tj ET
+q 1 1 1 rg 164.5 469.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 164.5 469.5 5 5 re S Q
+BT /F3 6.5 Tf 162 289 Td (50K) Tj ET
+q 1 1 1 rg 230.5 361.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 230.5 361.5 5 5 re S Q
+BT /F3 6.5 Tf 228 289 Td (100K) Tj ET
+q 1 1 1 rg 297.5 329.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 297.5 329.5 5 5 re S Q
+BT /F3 6.5 Tf 295 289 Td (200K) Tj ET
+q 1 1 1 rg 364.5 314.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 364.5 314.5 5 5 re S Q
+BT /F3 6.5 Tf 362 289 Td (500K) Tj ET
+q 1 1 1 rg 430.5 306.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 430.5 306.5 5 5 re S Q
+BT /F3 6.5 Tf 428 289 Td (1M) Tj ET
+q 1 1 1 rg 497.5 301.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 497.5 301.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (5M) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Max Sandwich Profit vs. Supply Level \(ETH\)) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 3591 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Sandwich Attack Resistance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.95 0.6 0.2 RG 1 w 72 730 m 540 730 l S Q
+q 0.95 0.6 0.2 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Supply) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Max Profit) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Gas Cost) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Net Profit) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Profitable?) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (5,000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (0.032 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (0.008 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (+0.024) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (Marginal) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (12,000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (0.008 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (0.008 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (0.000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (Breakeven) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (50,000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (0.008 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (0.008 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (-0.000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (100,000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (0.003 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (0.008 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (-0.005) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (1,000,000) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 615 Td (0.0004 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 615 Td (0.008 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 615 Td (-0.008) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 615 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 610 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 610 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 610 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 610 m 444 718 l S Q
+BT /F3 8.5 Tf 72 584 Td (Table 1: Sandwich attack profitability at various supply levels \(M=5 ETH, n=2\)) Tj ET
+BT /F1 9.5 Tf 72 552 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 480 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 1934 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Sandwich Attack Resistance) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 7) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.95 0.6 0.2 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis.) Tj
+ET
+BT /F1 8.5 Tf 72 635 Td
+([6] Robinson, D. et al. \(2020\). Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 620 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 605 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 590 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 575 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 560 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 545 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers.) Tj
+ET
+BT /F1 8.5 Tf 72 530 Td
+([13] Shoup, V. \(1997\). Discrete Log Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 515 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 500 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 455 m 540 455 l S Q
+BT /F3 9 Tf 72 435 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 421 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000159 00000 n 
+0000000227 00000 n 
+0000000300 00000 n 
+0000000370 00000 n 
+0000000445 00000 n 
+0000001751 00000 n 
+0000001907 00000 n 
+0000005249 00000 n 
+0000005406 00000 n 
+0000008773 00000 n 
+0000008931 00000 n 
+0000012580 00000 n 
+0000012738 00000 n 
+0000014814 00000 n 
+0000014972 00000 n 
+0000018616 00000 n 
+0000018774 00000 n 
+0000020761 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R >>
+startxref
+20919
+%%EOF

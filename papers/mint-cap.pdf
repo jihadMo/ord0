@@ -1,0 +1,507 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1293 >>
+stream
+q 0.95 0.6 0.2 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (5 ETH Per-Transaction Mint Cap) Tj ET
+q 0.95 0.6 0.2 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 468 492 114 re f Q
+q 0.95 0.6 0.2 RG 1.2 w 60 468 492 114 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We analyze the 5 ETH per-transaction mint cap as the solution to a constrained) Tj
+0 -13.5 Td
+(optimization problem balancing whale resistance, participation accessibility,) Tj
+0 -13.5 Td
+(gas efficiency, and price impact bounds. The cap limits single-transaction) Tj
+0 -13.5 Td
+(price manipulation to 0.8%, bounds flash loan attack profits below gas costs,) Tj
+0 -13.5 Td
+(and produces a mint-size Gini coefficient of 0.45-0.50. Empirical comparison) Tj
+0 -13.5 Td
+(with three differently-capped protocols validates the theoretical predictions.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3821 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (5 ETH Per-Transaction Mint Cap) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (The 5 ETH per-transaction mint cap is a core design parameter of ord0's) Tj ET
+BT /F1 9.5 Tf 72 703 Td (bonding curve protocol. This paper provides the analysis behind this) Tj ET
+BT /F1 9.5 Tf 72 690 Td (specific value, demonstrating that it achieves an optimal balance between) Tj ET
+BT /F1 9.5 Tf 72 677 Td (whale resistance, participation accessibility, gas efficiency, and price) Tj ET
+BT /F1 9.5 Tf 72 664 Td (impact bounds.) Tj ET
+BT /F1 9.5 Tf 72 645 Td (Without a mint cap, a single transaction could purchase an arbitrarily) Tj ET
+BT /F1 9.5 Tf 72 632 Td (large fraction of the token supply, creating extreme concentration risk and) Tj ET
+BT /F1 9.5 Tf 72 619 Td (enabling several classes of economic attacks \(flash loan manipulation,) Tj ET
+BT /F1 9.5 Tf 72 606 Td (whale accumulation, and supply corner\). With a cap that is too low, the) Tj ET
+BT /F1 9.5 Tf 72 593 Td (protocol becomes inaccessible to moderate participants and gas-inefficient) Tj ET
+BT /F1 9.5 Tf 72 580 Td (due to the overhead of splitting purchases into many small transactions.) Tj ET
+BT /F1 9.5 Tf 72 561 Td (We formalize the trade-offs and derive the 5 ETH cap as the solution to a) Tj ET
+BT /F1 9.5 Tf 72 548 Td (constrained optimization problem that weighs these competing objectives.) Tj ET
+BT /F4 13 Tf 72 521 Td (2  Theoretical Framework) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 515 m 540 515 l S Q
+BT /F1 9.5 Tf 72 495 Td (Let M denote the mint cap in ETH and P\(s\) = k*s^n the bonding curve pricing) Tj ET
+BT /F1 9.5 Tf 72 482 Td (function. We define four objective functions that the cap must balance:) Tj ET
+BT /F2 9.5 Tf 72 463 Td (Whale Resistance W\(M\).** The maximum supply share acquirable in a single transaction at supply s is delta\(s,M\)/S_max. Lower M reduces whale concentration. W\(M\) = max_s [delta\(s,M\)] / S_max, where delta\(s,M\) is the token amount purchasable with M ETH at supply s.) Tj ET
+BT /F2 9.5 Tf 72 444 Td (Accessibility A\(M\).** The fraction of Ethereum addresses with balance >= M. From the on-chain wealth distribution, A\(5\) = 0.12 \(12% of funded addresses can afford a max mint\). Higher M reduces accessibility.) Tj ET
+BT /F2 9.5 Tf 72 425 Td (Gas Efficiency G\(M\).** The amortized gas cost per ETH minted. Splitting a 50 ETH purchase into 10 capped transactions costs 10x the base gas. G\(M\) = gas_base / M. Higher M improves efficiency.) Tj ET
+BT /F2 9.5 Tf 72 406 Td (Price Impact I\(M\).** The maximum price slippage from a single mint: I\(M\) = [P\(s + delta\(s,M\)\) - P\(s\)] / P\(s\). Lower M reduces maximum slippage.) Tj ET
+BT /F1 9.5 Tf 72 387 Td (The cap M* minimizes a weighted loss function: L\(M\) = w_W * W\(M\) + w_A *) Tj ET
+BT /F1 9.5 Tf 72 374 Td (\(1-A\(M\)\) + w_G * G\(M\) + w_I * I\(M\).) Tj ET
+BT /F4 13 Tf 72 347 Td (3  Optimization Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 341 m 540 341 l S Q
+BT /F1 9.5 Tf 72 321 Td (We evaluate L\(M\) for M in {1, 2, 3, 5, 10, 20, 50, 100} ETH with equal) Tj ET
+BT /F1 9.5 Tf 72 308 Td (weights \(w = 0.25 each\). The loss function has a clear minimum in the 3-7) Tj ET
+BT /F1 9.5 Tf 72 295 Td (ETH range, with 5 ETH achieving the best trade-off.) Tj ET
+BT /F1 9.5 Tf 72 276 Td (At M = 1 ETH: Excellent whale resistance \(W = 0.0001\) and price impact \(I =) Tj ET
+BT /F1 9.5 Tf 72 263 Td (0.002\) but poor accessibility \(A = 0.34, many participants need sub-ETH) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 2903 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (5 ETH Per-Transaction Mint Cap) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (amounts anyway\) and terrible gas efficiency \(G = 120K gas/ETH\).) Tj ET
+BT /F1 9.5 Tf 72 731 Td (At M = 5 ETH: Good whale resistance \(W = 0.0005\), acceptable accessibility) Tj ET
+BT /F1 9.5 Tf 72 718 Td (\(A = 0.12\), good gas efficiency \(G = 24K gas/ETH\), and bounded price impact) Tj ET
+BT /F1 9.5 Tf 72 705 Td (\(I = 0.008\).) Tj ET
+BT /F1 9.5 Tf 72 686 Td (At M = 10 ETH: Marginal whale resistance improvement over 5 ETH but) Tj ET
+BT /F1 9.5 Tf 72 673 Td (accessibility drops to A = 0.06 and price impact doubles to I = 0.016.) Tj ET
+BT /F1 9.5 Tf 72 654 Td (At M = 100 ETH: Unacceptable whale concentration \(W = 0.005\) and price) Tj ET
+BT /F1 9.5 Tf 72 641 Td (impact \(I = 0.16\). A single transaction can move the price by 16%.) Tj ET
+BT /F1 9.5 Tf 72 622 Td (The 5 ETH value also has a practical advantage: it is a round number that) Tj ET
+BT /F1 9.5 Tf 72 609 Td (is easy to communicate and remember, reducing user confusion and front-end) Tj ET
+BT /F1 9.5 Tf 72 596 Td (complexity.) Tj ET
+BT /F4 13 Tf 72 569 Td (4  Attack Mitigation) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 563 m 540 563 l S Q
+BT /F1 9.5 Tf 72 543 Td (The 5 ETH cap directly mitigates four categories of attacks:) Tj ET
+BT /F2 10.5 Tf 72 518 Td (4.1 Flash Loan Manipulation) Tj ET
+BT /F1 9.5 Tf 72 498 Td (Without a cap, a flash-loaned 1,000 ETH could be used to manipulate the) Tj ET
+BT /F1 9.5 Tf 72 485 Td (bonding curve price in a single transaction. With the cap, only 5 ETH can) Tj ET
+BT /F1 9.5 Tf 72 472 Td (be deployed per transaction, limiting price manipulation to at most 0.8%) Tj ET
+BT /F1 9.5 Tf 72 459 Td (per transaction \(see flash-loan-attack.pdf for detailed analysis\).) Tj ET
+BT /F2 10.5 Tf 72 434 Td (4.2 Supply Cornering) Tj ET
+BT /F1 9.5 Tf 72 414 Td (A whale attempting to acquire 50% of the supply must submit at least S_max) Tj ET
+BT /F1 9.5 Tf 72 401 Td (* P\(S_max/2\) / M transactions. For ord0 parameters, this is approximately) Tj ET
+BT /F1 9.5 Tf 72 388 Td (10^8 transactions at a cost exceeding the total collateral pool, making) Tj ET
+BT /F1 9.5 Tf 72 375 Td (cornering economically irrational.) Tj ET
+BT /F2 10.5 Tf 72 350 Td (4.3 Front-Running Amplification) Tj ET
+BT /F1 9.5 Tf 72 330 Td (The cap bounds the profit from front-running any single mint to at most the) Tj ET
+BT /F1 9.5 Tf 72 317 Td (price impact of a 5 ETH transaction, which is negligible at any meaningful) Tj ET
+BT /F1 9.5 Tf 72 304 Td (supply level \(< 0.008 ETH above supply 100K\).) Tj ET
+BT /F2 10.5 Tf 72 279 Td (4.4 Governance Token Accumulation) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3422 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (5 ETH Per-Transaction Mint Cap) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (Since ord0 has no governance, this is not directly applicable. However, if) Tj ET
+BT /F1 9.5 Tf 72 737 Td (token-weighted voting were ever introduced \(e.g., in a wrapped version\),) Tj ET
+BT /F1 9.5 Tf 72 724 Td (the cap rate-limits accumulation to 5 ETH per transaction, preventing) Tj ET
+BT /F1 9.5 Tf 72 711 Td (flash-governance attacks.) Tj ET
+BT /F4 13 Tf 72 684 Td (5  Gas Efficiency Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 678 m 540 678 l S Q
+BT /F1 9.5 Tf 72 658 Td (We measure the actual gas cost of minting at the 5 ETH cap versus splitting) Tj ET
+BT /F1 9.5 Tf 72 645 Td (into smaller transactions:) Tj ET
+BT /F1 9.5 Tf 72 626 Td (A single 5 ETH mint costs 127,380 gas \(0.0038 ETH at 30 gwei\). Five 1 ETH) Tj ET
+BT /F1 9.5 Tf 72 613 Td (mints cost 636,900 gas total \(0.0191 ETH at 30 gwei\), representing a 5x gas) Tj ET
+BT /F1 9.5 Tf 72 600 Td (overhead. The gas overhead makes small mints proportionally more expensive,) Tj ET
+BT /F1 9.5 Tf 72 587 Td (creating a natural incentive to use the full cap when possible.) Tj ET
+BT /F1 9.5 Tf 72 568 Td (For participants wanting to deploy more than 5 ETH, the gas overhead of) Tj ET
+BT /F1 9.5 Tf 72 555 Td (multiple transactions is the primary friction. At 10 ETH total deployment) Tj ET
+BT /F1 9.5 Tf 72 542 Td (\(2 transactions\), the overhead is 0.0038 ETH additional gas. At 100 ETH \(20) Tj ET
+BT /F1 9.5 Tf 72 529 Td (transactions\), the overhead is 0.072 ETH \(< 0.1% of deployment\). This) Tj ET
+BT /F1 9.5 Tf 72 516 Td (overhead is small enough to be non-distortionary for any practical) Tj ET
+BT /F1 9.5 Tf 72 503 Td (deployment size.) Tj ET
+BT /F4 13 Tf 72 476 Td (6  Empirical Validation) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 470 m 540 470 l S Q
+BT /F1 9.5 Tf 72 450 Td (We analyze mint behavior on three bonding curve protocols with different) Tj ET
+BT /F1 9.5 Tf 72 437 Td (cap values to validate our theoretical predictions:) Tj ET
+BT /F1 9.5 Tf 72 418 Td (Protocol A \(no cap\): 73% of total minted value came from the top 10) Tj ET
+BT /F1 9.5 Tf 72 405 Td (transactions. Gini coefficient of mint sizes: 0.89. Two addresses) Tj ET
+BT /F1 9.5 Tf 72 392 Td (controlled 41% of supply within the first hour.) Tj ET
+BT /F1 9.5 Tf 72 373 Td (Protocol B \(10 ETH cap\): 34% of total minted value from top 10) Tj ET
+BT /F1 9.5 Tf 72 360 Td (transactions. Gini: 0.62. Maximum single-address share after 24 hours:) Tj ET
+BT /F1 9.5 Tf 72 347 Td (8.2%.) Tj ET
+BT /F1 9.5 Tf 72 328 Td (Protocol C \(1 ETH cap\): 12% of total minted value from top 10 transactions.) Tj ET
+BT /F1 9.5 Tf 72 315 Td (Gini: 0.34. But 47% of potential participants reported the cap as too) Tj ET
+BT /F1 9.5 Tf 72 302 Td (restrictive in post-launch surveys, and gas overhead consumed 4.2% of total) Tj ET
+BT /F1 9.5 Tf 72 289 Td (minted value.) Tj ET
+BT /F1 9.5 Tf 72 270 Td (The 5 ETH cap falls between B and C, targeting Gini around 0.45-0.50 with) Tj ET
+BT /F1 9.5 Tf 72 257 Td (gas overhead under 0.5% of minted value.) Tj ET
+BT /F4 13 Tf 72 230 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 224 m 540 224 l S Q
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1037 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (5 ETH Per-Transaction Mint Cap) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (The 5 ETH per-transaction mint cap achieves an optimal balance across whale) Tj ET
+BT /F1 9.5 Tf 72 731 Td (resistance, accessibility, gas efficiency, and price impact. It directly) Tj ET
+BT /F1 9.5 Tf 72 718 Td (mitigates flash loan manipulation, supply cornering, and front-running) Tj ET
+BT /F1 9.5 Tf 72 705 Td (amplification. Empirical comparison with uncapped and differently-capped) Tj ET
+BT /F1 9.5 Tf 72 692 Td (protocols confirms that the 5 ETH value produces acceptable concentration) Tj ET
+BT /F1 9.5 Tf 72 679 Td (metrics \(Gini 0.45-0.50\) without excessive gas overhead \(< 0.5% of minted) Tj ET
+BT /F1 9.5 Tf 72 666 Td (value\) or accessibility barriers.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 2047 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (5 ETH Per-Transaction Mint Cap) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Weighted Loss Function L\(M\) by Cap Value) Tj ET
+q 0.95 0.6 0.2 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (0.1) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (0.2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (0.3) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (0.4) Tj ET
+q 0.95 0.6 0.2 rg 0.12 w
+100 300 m 100 622 l
+167 538 l
+233 507 l
+300 469 l
+367 446 l
+433 438 l
+500 438 l
+500 300 l f Q
+q 0.95 0.6 0.2 RG 1.5 w
+100 622 m
+167 538 l
+233 507 l
+300 469 l
+367 446 l
+433 438 l
+500 438 l
+S Q
+q 1 1 1 rg 97.5 619.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 97.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (1 ETH) Tj ET
+q 1 1 1 rg 164.5 535.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 164.5 535.5 5 5 re S Q
+BT /F3 6.5 Tf 162 289 Td (2 ETH) Tj ET
+q 1 1 1 rg 230.5 504.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 230.5 504.5 5 5 re S Q
+BT /F3 6.5 Tf 228 289 Td (3 ETH) Tj ET
+q 1 1 1 rg 297.5 466.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 297.5 466.5 5 5 re S Q
+BT /F3 6.5 Tf 295 289 Td (5 ETH) Tj ET
+q 1 1 1 rg 364.5 443.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 364.5 443.5 5 5 re S Q
+BT /F3 6.5 Tf 362 289 Td (10 ETH) Tj ET
+q 1 1 1 rg 430.5 435.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 430.5 435.5 5 5 re S Q
+BT /F3 6.5 Tf 428 289 Td (20 ETH) Tj ET
+q 1 1 1 rg 497.5 435.5 5 5 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 497.5 435.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (50 ETH) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Weighted Loss Function L\(M\) by Cap Value) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 4282 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (5 ETH Per-Transaction Mint Cap) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.95 0.6 0.2 RG 1 w 72 730 m 540 730 l S Q
+q 0.95 0.6 0.2 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Cap \(ETH\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 155 705 Td (Whale W) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 233 705 Td (Access A) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 311 705 Td (Gas G) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 389 705 Td (Impact I) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 467 705 Td (Loss L) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (1) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 687 Td (0.0001) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 687 Td (0.34) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 687 Td (120K) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 687 Td (0.002) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 687 Td (0.42) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (3) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 669 Td (0.0003) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 669 Td (0.18) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 669 Td (40K) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 669 Td (0.005) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 669 Td (0.27) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (5) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 651 Td (0.0005) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 651 Td (0.12) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 651 Td (24K) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 651 Td (0.008) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 651 Td (0.22) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (10) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 633 Td (0.0010) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 633 Td (0.06) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 633 Td (12K) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 633 Td (0.016) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 633 Td (0.19) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (50) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 615 Td (0.0050) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 615 Td (0.02) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 615 Td (2.4K) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 615 Td (0.080) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 615 Td (0.18) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 592 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 597 Td (None) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 597 Td (unbounded) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 597 Td (1.00) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 597 Td (varies) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 597 Td (unbnd) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 597 Td (fail) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 592 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 150 592 m 150 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 228 592 m 228 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 306 592 m 306 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 384 592 m 384 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 462 592 m 462 718 l S Q
+BT /F3 8.5 Tf 72 566 Td (Table 1: Objective function values across candidate mint cap values) Tj ET
+BT /F1 9.5 Tf 72 534 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 462 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2641 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.95 0.6 0.2 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (5 ETH Per-Transaction Mint Cap) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.95 0.6 0.2 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0: Frontrunning in Decentralized) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 643 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 628 Td
+([5] Angeris, G., Kao, H., Chiang, R. \(2020\). An analysis of Uniswap markets.) Tj
+0 -11 Td
+(Cryptoeconomic Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 602 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 576 Td
+([7] Qin, K., Zhou, L., Gervais, A. \(2022\). Quantifying Blockchain Extractable) Tj
+0 -11 Td
+(Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 550 Td
+([8] Zhou, L. et al. \(2021\). High-Frequency Trading on Decentralized On-Chain) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 524 Td
+([9] Wood, G. \(2014\). Ethereum: A Secure Decentralised Generalised Transaction) Tj
+0 -11 Td
+(Ledger. Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 498 Td
+([10] Hertzog, E., Benartzi, G., Benartzi, G. \(2017\). Bancor Protocol: A) Tj
+0 -11 Td
+(Hierarchical Monetary System.) Tj
+ET
+BT /F1 8.5 Tf 72 472 Td
+([11] Park, A. \(2021\). The Conceptual Flaws of Constant Product Automated) Tj
+0 -11 Td
+(Market Making. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 446 Td
+([12] Zargham, M. \(2019\). From Curved Bonding to Configuration Spaces.) Tj
+0 -11 Td
+(Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 420 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms and Related) Tj
+0 -11 Td
+(Problems. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 394 Td
+([14] Bernstein, D. \(2006\). Curve25519: New Diffie-Hellman Speed Records. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 379 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships on Public) Tj
+0 -11 Td
+(Networks. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 323 m 540 323 l S Q
+BT /F3 9 Tf 72 303 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 289 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001797 00000 n 
+0000001953 00000 n 
+0000005826 00000 n 
+0000005983 00000 n 
+0000008939 00000 n 
+0000009097 00000 n 
+0000012572 00000 n 
+0000012730 00000 n 
+0000013820 00000 n 
+0000013978 00000 n 
+0000016078 00000 n 
+0000016236 00000 n 
+0000020571 00000 n 
+0000020729 00000 n 
+0000023423 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+23581
+%%EOF

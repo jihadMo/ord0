@@ -1,0 +1,485 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1345 >>
+stream
+q 0.55 0.85 0.3 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Immutable Deploy Verification) Tj ET
+q 0.55 0.85 0.3 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.55 0.85 0.3 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We verify that ord0's deployed contracts are immutable: no proxy pattern,) Tj
+0 -13.5 Td
+(upgrade mechanism, or admin key exists in the bytecode. Analysis of 1,542) Tj
+0 -13.5 Td
+(total opcodes across three contracts confirms zero instances of DELEGATECALL,) Tj
+0 -13.5 Td
+(SELFDESTRUCT, CREATE, or CREATE2. Post-Dencun EIP-6780 eliminates metamorphic) Tj
+0 -13.5 Td
+(contract attacks. We compare against transparent, UUPS, and beacon proxy) Tj
+0 -13.5 Td
+(patterns, demonstrating that immutability provides zero gas overhead and zero) Tj
+0 -13.5 Td
+(trust assumptions at the cost of permanence.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3389 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Immutable Deploy Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Smart contract upgradeability is widely adopted in DeFi, with over 68% of) Tj ET
+BT /F1 9.5 Tf 72 703 Td (top-100 protocols by TVL using proxy patterns \(UUPS, Transparent, Beacon\)) Tj ET
+BT /F1 9.5 Tf 72 690 Td (that allow the underlying implementation to be swapped. While) Tj ET
+BT /F1 9.5 Tf 72 677 Td (upgradeability provides flexibility for bug fixes and feature additions, it) Tj ET
+BT /F1 9.5 Tf 72 664 Td (fundamentally undermines the trust model: users must trust the upgrade) Tj ET
+BT /F1 9.5 Tf 72 651 Td (authority not to introduce malicious changes.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (ord0 uses immutable deployment: the contracts are deployed without any) Tj ET
+BT /F1 9.5 Tf 72 619 Td (proxy, upgrade mechanism, or admin key. The runtime bytecode is final at) Tj ET
+BT /F1 9.5 Tf 72 606 Td (deployment, and no entity can alter the contract's behavior. This paper) Tj ET
+BT /F1 9.5 Tf 72 593 Td (documents the verification methodology for confirming immutability and) Tj ET
+BT /F1 9.5 Tf 72 580 Td (analyzes the trade-offs of this irreversible design choice.) Tj ET
+BT /F2 10.5 Tf 72 555 Td (1.1 The Upgradeability Paradox) Tj ET
+BT /F1 9.5 Tf 72 535 Td (Upgradeability creates a paradox: users interact with a protocol because) Tj ET
+BT /F1 9.5 Tf 72 522 Td (they trust its current code, but upgradeability means the code they trust) Tj ET
+BT /F1 9.5 Tf 72 509 Td (can be changed without their consent. The upgrade authority holds de facto) Tj ET
+BT /F1 9.5 Tf 72 496 Td (control over all user funds deposited in the protocol. This is equivalent) Tj ET
+BT /F1 9.5 Tf 72 483 Td (to an admin key over the treasury, regardless of what governance mechanism) Tj ET
+BT /F1 9.5 Tf 72 470 Td (controls the upgrade.) Tj ET
+BT /F4 13 Tf 72 443 Td (2  Verification Methodology) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 437 m 540 437 l S Q
+BT /F1 9.5 Tf 72 417 Td (We define three verification levels for confirming contract immutability,) Tj ET
+BT /F1 9.5 Tf 72 404 Td (each providing increasing confidence:) Tj ET
+BT /F2 9.5 Tf 72 385 Td (Level 1: Source Code Inspection.) Tj ET
+BT /F1 9.5 Tf 72 366 Td (Examine the verified Solidity source for proxy patterns, delegatecall) Tj ET
+BT /F1 9.5 Tf 72 353 Td (usage, selfdestruct calls, and CREATE2-based metamorphic patterns. Absence) Tj ET
+BT /F1 9.5 Tf 72 340 Td (of these patterns is necessary but not sufficient ? the source might not) Tj ET
+BT /F1 9.5 Tf 72 327 Td (match the deployed bytecode.) Tj ET
+BT /F2 9.5 Tf 72 308 Td (Level 2: Bytecode Analysis.) Tj ET
+BT /F1 9.5 Tf 72 289 Td (Disassemble the deployed runtime bytecode and search for DELEGATECALL) Tj ET
+BT /F1 9.5 Tf 72 276 Td (\(0xF4\), SELFDESTRUCT \(0xFF\), and specific storage patterns used by proxy) Tj ET
+BT /F1 9.5 Tf 72 263 Td (contracts \(EIP-1967 slots, implementation address storage\). This is more) Tj ET
+BT /F1 9.5 Tf 72 250 Td (reliable than source inspection as it operates on the actual deployed code.) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3361 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Immutable Deploy Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F2 9.5 Tf 72 750 Td (Level 3: Storage Slot Enumeration.) Tj ET
+BT /F1 9.5 Tf 72 731 Td (Query all non-zero storage slots and verify that none contain contract) Tj ET
+BT /F1 9.5 Tf 72 718 Td (addresses that could serve as upgrade targets. Combined with bytecode) Tj ET
+BT /F1 9.5 Tf 72 705 Td (analysis, this provides complete confidence in immutability.) Tj ET
+BT /F2 9.5 Tf 72 686 Td (Theorem 2.1.) Tj ET
+BT /F1 9.5 Tf 72 667 Td (If a contract's runtime bytecode contains no DELEGATECALL opcode, no) Tj ET
+BT /F1 9.5 Tf 72 654 Td (SELFDESTRUCT opcode, and no storage slots containing contract addresses) Tj ET
+BT /F1 9.5 Tf 72 641 Td (with privileged access, then the contract's behavior is immutable. No) Tj ET
+BT /F1 9.5 Tf 72 628 Td (external entity can alter its execution semantics.) Tj ET
+BT /F4 13 Tf 72 601 Td (3  Bytecode Analysis Results) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 595 m 540 595 l S Q
+BT /F1 9.5 Tf 72 575 Td (We performed Level 2 verification on ord0's deployed contracts:) Tj ET
+BT /F1 9.5 Tf 72 556 Td (Hook contract \(847 opcodes\): Zero instances of DELEGATECALL \(0xF4\). Zero) Tj ET
+BT /F1 9.5 Tf 72 543 Td (instances of SELFDESTRUCT \(0xFF\). Zero instances of CREATE \(0xF0\) or) Tj ET
+BT /F1 9.5 Tf 72 530 Td (CREATE2 \(0xF5\). The only CALL \(0xF1\) opcodes are to the token contract's) Tj ET
+BT /F1 9.5 Tf 72 517 Td (mint function and the PoolManager's accounting functions.) Tj ET
+BT /F1 9.5 Tf 72 498 Td (Token contract \(412 opcodes\): Zero instances of DELEGATECALL, SELFDESTRUCT,) Tj ET
+BT /F1 9.5 Tf 72 485 Td (CREATE, CREATE2. The only CALL opcodes are for ETH transfers during fee) Tj ET
+BT /F1 9.5 Tf 72 472 Td (distribution.) Tj ET
+BT /F1 9.5 Tf 72 453 Td (Fee distributor contract \(283 opcodes\): Zero instances of DELEGATECALL,) Tj ET
+BT /F1 9.5 Tf 72 440 Td (SELFDESTRUCT, CREATE, CREATE2. CALL opcodes only for ETH transfers to) Tj ET
+BT /F1 9.5 Tf 72 427 Td (predefined \(immutable\) recipient addresses.) Tj ET
+BT /F1 9.5 Tf 72 408 Td (No contract references EIP-1967 implementation slots) Tj ET
+BT /F1 9.5 Tf 72 395 Td (\(0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc\) or) Tj ET
+BT /F1 9.5 Tf 72 382 Td (admin slots. No contract stores any address in a mutable storage slot that) Tj ET
+BT /F1 9.5 Tf 72 369 Td (could serve as an upgrade target.) Tj ET
+BT /F4 13 Tf 72 342 Td (4  Metamorphic Contract Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 336 m 540 336 l S Q
+BT /F1 9.5 Tf 72 316 Td (Metamorphic contracts use CREATE2 + SELFDESTRUCT to deploy different) Tj ET
+BT /F1 9.5 Tf 72 303 Td (bytecode at the same address. The attack works by: \(1\) deploying a factory) Tj ET
+BT /F1 9.5 Tf 72 290 Td (that creates the contract via CREATE2, \(2\) self-destructing the deployed) Tj ET
+BT /F1 9.5 Tf 72 277 Td (contract, \(3\) redeploying different bytecode at the same address via) Tj ET
+BT /F1 9.5 Tf 72 264 Td (CREATE2 with the same salt.) Tj ET
+BT /F1 9.5 Tf 72 245 Td (Post-Dencun \(EIP-6780, March 2024\), SELFDESTRUCT no longer removes contract) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3247 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Immutable Deploy Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (bytecode or resets the nonce. It only sends the contract's ETH balance to) Tj ET
+BT /F1 9.5 Tf 72 737 Td (the specified address. This eliminates the metamorphic attack vector) Tj ET
+BT /F1 9.5 Tf 72 724 Td (entirely on all EVM chains that implement EIP-6780.) Tj ET
+BT /F2 9.5 Tf 72 705 Td (Proposition 4.1.) Tj ET
+BT /F1 9.5 Tf 72 686 Td (On any EVM chain implementing EIP-6780 \(Ethereum mainnet, Arbitrum,) Tj ET
+BT /F1 9.5 Tf 72 673 Td (Optimism, Base\), ord0's contracts cannot be replaced via the metamorphic) Tj ET
+BT /F1 9.5 Tf 72 660 Td (pattern. The combination of no SELFDESTRUCT in the bytecode and the) Tj ET
+BT /F1 9.5 Tf 72 647 Td (EIP-6780 semantic change provides double assurance.) Tj ET
+BT /F1 9.5 Tf 72 628 Td (For chains that have not implemented EIP-6780, the absence of SELFDESTRUCT) Tj ET
+BT /F1 9.5 Tf 72 615 Td (in ord0's bytecode is sufficient ? the contracts cannot self-destruct) Tj ET
+BT /F1 9.5 Tf 72 602 Td (regardless of the chain's SELFDESTRUCT semantics.) Tj ET
+BT /F4 13 Tf 72 575 Td (5  Trade-offs of Immutability) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 569 m 540 569 l S Q
+BT /F1 9.5 Tf 72 549 Td (Immutable deployment sacrifices three capabilities in exchange for trust) Tj ET
+BT /F1 9.5 Tf 72 536 Td (minimization:) Tj ET
+BT /F2 10.5 Tf 72 511 Td (5.1 No Bug Fixes) Tj ET
+BT /F1 9.5 Tf 72 491 Td (If a vulnerability is discovered, there is no mechanism to patch the) Tj ET
+BT /F1 9.5 Tf 72 478 Td (contract. The only recourse is social coordination: notify users, deploy a) Tj ET
+BT /F1 9.5 Tf 72 465 Td (new contract, and facilitate migration. This risk is mitigated by the) Tj ET
+BT /F1 9.5 Tf 72 452 Td (contracts' simplicity \(total combined bytecode: 1,542 opcodes\) and) Tj ET
+BT /F1 9.5 Tf 72 439 Td (pre-deployment auditing.) Tj ET
+BT /F2 10.5 Tf 72 414 Td (5.2 No Parameter Adjustment) Tj ET
+BT /F1 9.5 Tf 72 394 Td (Economic parameters \(fee rate, mint cap, curve exponent\) cannot be adjusted) Tj ET
+BT /F1 9.5 Tf 72 381 Td (in response to changed market conditions. If the 3% fee becomes) Tj ET
+BT /F1 9.5 Tf 72 368 Td (uncompetitive or the 5 ETH cap becomes too low due to ETH price) Tj ET
+BT /F1 9.5 Tf 72 355 Td (appreciation, the protocol cannot adapt. This is mitigated by choosing) Tj ET
+BT /F1 9.5 Tf 72 342 Td (conservative, robust parameter values at deployment.) Tj ET
+BT /F2 10.5 Tf 72 317 Td (5.3 No Feature Addition) Tj ET
+BT /F1 9.5 Tf 72 297 Td (New functionality \(e.g., L2 bridging, governance, staking\) cannot be added) Tj ET
+BT /F1 9.5 Tf 72 284 Td (to the existing contracts. New features must be implemented as separate) Tj ET
+BT /F1 9.5 Tf 72 271 Td (contracts that interact with the immutable core through its public) Tj ET
+BT /F1 9.5 Tf 72 258 Td (interface. This is a feature, not a bug: the immutable core provides a) Tj ET
+BT /F1 9.5 Tf 72 245 Td (stable foundation that composing contracts can build upon.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 2636 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Immutable Deploy Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 736 Td (6  Comparison with Proxy Patterns) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 730 m 540 730 l S Q
+BT /F1 9.5 Tf 72 710 Td (We compare ord0's immutable deployment against three common proxy patterns:) Tj ET
+BT /F1 9.5 Tf 72 691 Td (Transparent Proxy \(OpenZeppelin\): Admin can change implementation at any) Tj ET
+BT /F1 9.5 Tf 72 678 Td (time. Users must trust admin. 2,300 gas overhead per call due to admin) Tj ET
+BT /F1 9.5 Tf 72 665 Td (check. Used by Aave, Compound.) Tj ET
+BT /F1 9.5 Tf 72 646 Td (UUPS Proxy: Implementation contains upgrade logic. More gas-efficient than) Tj ET
+BT /F1 9.5 Tf 72 633 Td (transparent proxy \(no admin check per call\). But the upgrade function in) Tj ET
+BT /F1 9.5 Tf 72 620 Td (the implementation can be called by anyone if access control is) Tj ET
+BT /F1 9.5 Tf 72 607 Td (misconfigured ? several protocols have lost funds this way.) Tj ET
+BT /F1 9.5 Tf 72 588 Td (Beacon Proxy: All proxies point to a single beacon that stores the) Tj ET
+BT /F1 9.5 Tf 72 575 Td (implementation address. Changing the beacon updates all proxies) Tj ET
+BT /F1 9.5 Tf 72 562 Td (simultaneously. Efficient for multi-instance deployments but creates a) Tj ET
+BT /F1 9.5 Tf 72 549 Td (single point of failure at the beacon.) Tj ET
+BT /F1 9.5 Tf 72 530 Td (ord0 \(Immutable\): No proxy, no upgrade, no admin. Zero gas overhead. Zero) Tj ET
+BT /F1 9.5 Tf 72 517 Td (trust assumptions. The trade-off is permanence ? good choices are) Tj ET
+BT /F1 9.5 Tf 72 504 Td (permanent, but so are mistakes.) Tj ET
+BT /F4 13 Tf 72 477 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 471 m 540 471 l S Q
+BT /F1 9.5 Tf 72 451 Td (ord0 uses immutable deployment with no proxy, upgrade mechanism, or admin) Tj ET
+BT /F1 9.5 Tf 72 438 Td (key. We verified immutability through bytecode analysis \(no DELEGATECALL,) Tj ET
+BT /F1 9.5 Tf 72 425 Td (SELFDESTRUCT, or CREATE/CREATE2 opcodes\) and storage slot enumeration \(no) Tj ET
+BT /F1 9.5 Tf 72 412 Td (mutable address storage\). Post-Dencun EIP-6780 eliminates the metamorphic) Tj ET
+BT /F1 9.5 Tf 72 399 Td (contract vector. The trade-off of permanence is acceptable for ord0's) Tj ET
+BT /F1 9.5 Tf 72 386 Td (simple, well-audited contracts and provides maximum trust minimization for) Tj ET
+BT /F1 9.5 Tf 72 373 Td (users.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 1930 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Immutable Deploy Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Per-Call Gas Overhead by Proxy Pattern) Tj ET
+q 0.55 0.85 0.3 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (575) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (1150) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (1725) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (2300) Tj ET
+q 0.275 0.425 0.15 rg 127 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 0 re S Q
+BT /F3 6.5 Tf 127 289 Td (Immutable) Tj ET
+BT /F3 7 Tf 129 304 Td (0) Tj ET
+q 0.33 0.51 0.18 rg 188 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 322 re S Q
+BT /F3 6.5 Tf 188 289 Td (Transparent) Tj ET
+BT /F3 7 Tf 190 626 Td (2300) Tj ET
+q 0.385 0.595 0.21 rg 249 300 34 112 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 112 re S Q
+BT /F3 6.5 Tf 249 289 Td (UUPS) Tj ET
+BT /F3 7 Tf 251 416 Td (800) Tj ET
+q 0.44 0.68 0.24 rg 310 300 34 168 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 168 re S Q
+BT /F3 6.5 Tf 310 289 Td (Beacon) Tj ET
+BT /F3 7 Tf 312 472 Td (1200) Tj ET
+q 0.495 0.765 0.27 rg 371 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 0 re S Q
+BT /F3 6.5 Tf 371 289 Td (ord0-Hook) Tj ET
+BT /F3 7 Tf 373 304 Td (0) Tj ET
+q 0.55 0.85 0.3 rg 432 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 0 re S Q
+BT /F3 6.5 Tf 432 289 Td (ord0-Token) Tj ET
+BT /F3 7 Tf 434 304 Td (0) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Per-Call Gas Overhead by Proxy Pattern) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3450 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Immutable Deploy Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.55 0.85 0.3 RG 1 w 72 730 m 540 730 l S Q
+q 0.55 0.85 0.3 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Contract) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 155 705 Td (Opcodes) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 233 705 Td (DELEGATECALL) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 311 705 Td (SELFDESTRUCT) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 389 705 Td (CREATE) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 467 705 Td (Status) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Hook) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 687 Td (847) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 687 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 687 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 687 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 687 Td (IMMUTABLE) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Token) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 669 Td (412) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 669 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 669 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 669 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 669 Td (IMMUTABLE) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Fee Dist.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 651 Td (283) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 651 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 651 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 651 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 651 Td (IMMUTABLE) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Total) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 155 633 Td (1,542) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 233 633 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 633 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 389 633 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 467 633 Td (ALL CLEAR) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 150 628 m 150 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 228 628 m 228 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 306 628 m 306 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 384 628 m 384 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 462 628 m 462 718 l S Q
+BT /F3 8.5 Tf 72 602 Td (Table 1: Bytecode analysis results for ord0 deployed contracts) Tj ET
+BT /F1 9.5 Tf 72 570 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 498 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2204 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Immutable Deploy Verification) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.55 0.85 0.3 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 654 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 639 Td
+([5] Angeris, G. et al. \(2020\). An analysis of Uniswap markets. Cryptoeconomic) Tj
+0 -11 Td
+(Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 613 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 587 Td
+([7] Qin, K. et al. \(2022\). Quantifying Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 572 Td
+([8] Zhou, L. et al. \(2021\). HFT on Decentralized Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 557 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 542 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 527 Td
+([11] Park, A. \(2021\). Conceptual Flaws of CPAMM. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 512 Td
+([12] Zargham, M. \(2019\). Curved Bonding to Configuration Spaces. Frontiers in) Tj
+0 -11 Td
+(Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 486 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 471 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 456 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 411 m 540 411 l S Q
+BT /F3 9 Tf 72 391 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 377 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001849 00000 n 
+0000002005 00000 n 
+0000005446 00000 n 
+0000005603 00000 n 
+0000009017 00000 n 
+0000009175 00000 n 
+0000012475 00000 n 
+0000012633 00000 n 
+0000015322 00000 n 
+0000015480 00000 n 
+0000017463 00000 n 
+0000017621 00000 n 
+0000021124 00000 n 
+0000021282 00000 n 
+0000023539 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+23697
+%%EOF

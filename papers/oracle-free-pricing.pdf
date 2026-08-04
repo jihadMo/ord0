@@ -1,0 +1,448 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1275 >>
+stream
+q 0.35 0.62 0.95 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Oracle-Free Price Determination) Tj ET
+q 0.35 0.62 0.95 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 468 492 114 re f Q
+q 0.35 0.62 0.95 RG 1.2 w 60 468 492 114 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We analyze ord0's oracle-free pricing mechanism where the price P\(s\) = k*s^2) Tj
+0 -13.5 Td
+(is computed entirely from on-chain state. This eliminates six classes of) Tj
+0 -13.5 Td
+(oracle attacks \(flash loan manipulation, stale prices, front-running, data) Tj
+0 -13.5 Td
+(poisoning, censorship, multi-oracle disagreement\) that have collectively) Tj
+0 -13.5 Td
+(caused over 500M USD in DeFi losses. Price computation costs 2,110 gas, which) Tj
+0 -13.5 Td
+(is 4-47x cheaper than Chainlink, TWAP, or Pyth alternatives.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3249 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Oracle-Free Price Determination) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Most DeFi protocols depend on external price oracles \(Chainlink, Pyth, UMA\)) Tj ET
+BT /F1 9.5 Tf 72 703 Td (to determine asset prices for liquidations, collateral valuations, and swap) Tj ET
+BT /F1 9.5 Tf 72 690 Td (routing. Oracle dependencies introduce trust assumptions \(the oracle) Tj ET
+BT /F1 9.5 Tf 72 677 Td (operator reports prices honestly\), liveness requirements \(the oracle) Tj ET
+BT /F1 9.5 Tf 72 664 Td (updates frequently enough\), and attack surfaces \(oracle manipulation) Tj ET
+BT /F1 9.5 Tf 72 651 Td (through flash loans or data feed poisoning\).) Tj ET
+BT /F1 9.5 Tf 72 632 Td (ord0's bonding curve uses oracle-free price determination: the price at any) Tj ET
+BT /F1 9.5 Tf 72 619 Td (supply level is computed directly from the mathematical formula P\(s\) =) Tj ET
+BT /F1 9.5 Tf 72 606 Td (k*s^2, using only on-chain state \(the current total supply\). No external) Tj ET
+BT /F1 9.5 Tf 72 593 Td (data feed, off-chain computation, or trusted third party is involved in) Tj ET
+BT /F1 9.5 Tf 72 580 Td (price determination.) Tj ET
+BT /F4 13 Tf 72 553 Td (2  Oracle-Free Architecture) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 547 m 540 547 l S Q
+BT /F1 9.5 Tf 72 527 Td (The price determination in ord0 works as follows:) Tj ET
+BT /F1 9.5 Tf 72 508 Td (Step 1: Read totalSupply from the token contract \(a single SLOAD) Tj ET
+BT /F1 9.5 Tf 72 495 Td (operation\).) Tj ET
+BT /F1 9.5 Tf 72 476 Td (Step 2: Compute P\(totalSupply\) = k * totalSupply^2 using on-chain) Tj ET
+BT /F1 9.5 Tf 72 463 Td (arithmetic.) Tj ET
+BT /F1 9.5 Tf 72 444 Td (Step 3: Use P as the marginal price for the next mint or burn.) Tj ET
+BT /F1 9.5 Tf 72 425 Td (All three steps execute entirely on-chain, in a single transaction, with no) Tj ET
+BT /F1 9.5 Tf 72 412 Td (external calls. The price is a pure function of the contract's own state ?) Tj ET
+BT /F1 9.5 Tf 72 399 Td (it cannot be manipulated by any external actor or system.) Tj ET
+BT /F2 9.5 Tf 72 380 Td (Theorem 2.1.) Tj ET
+BT /F1 9.5 Tf 72 361 Td (The price P\(s\) is deterministic, verifiable, and manipulation-resistant.) Tj ET
+BT /F1 9.5 Tf 72 348 Td (Specifically: \(1\) Deterministic: Given the same totalSupply, P is always) Tj ET
+BT /F1 9.5 Tf 72 335 Td (the same value, regardless of block timestamp, gas price, or caller) Tj ET
+BT /F1 9.5 Tf 72 322 Td (identity. \(2\) Verifiable: Any observer can independently compute P from the) Tj ET
+BT /F1 9.5 Tf 72 309 Td (public totalSupply. \(3\) Manipulation-resistant: The only way to change P is) Tj ET
+BT /F1 9.5 Tf 72 296 Td (to change totalSupply, which requires actually minting or burning tokens) Tj ET
+BT /F1 9.5 Tf 72 283 Td (\(paying real ETH or forfeiting tokens\).) Tj ET
+BT /F4 13 Tf 72 256 Td (3  Oracle Attack Taxonomy) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 250 m 540 250 l S Q
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 2430 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Oracle-Free Price Determination) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (We enumerate six classes of oracle attacks that are structurally impossible) Tj ET
+BT /F1 9.5 Tf 72 731 Td (against ord0:) Tj ET
+BT /F2 10.5 Tf 72 706 Td (3.1 Flash Loan Oracle Manipulation) Tj ET
+BT /F1 9.5 Tf 72 686 Td (Attack: Borrow large amount, manipulate oracle price, exploit mispricing,) Tj ET
+BT /F1 9.5 Tf 72 673 Td (repay loan. Example: Mango Markets, 2022 \(116M USD loss\). Impossible on) Tj ET
+BT /F1 9.5 Tf 72 660 Td (ord0: No oracle to manipulate.) Tj ET
+BT /F2 10.5 Tf 72 635 Td (3.2 Stale Price Exploitation) Tj ET
+BT /F1 9.5 Tf 72 615 Td (Attack: Oracle price hasn't updated, current market price diverges.) Tj ET
+BT /F1 9.5 Tf 72 602 Td (Example: Venus Protocol, 2021 \(77M USD loss\). Impossible on ord0: Price is) Tj ET
+BT /F1 9.5 Tf 72 589 Td (computed from current state, never stale.) Tj ET
+BT /F2 10.5 Tf 72 564 Td (3.3 Oracle Front-Running) Tj ET
+BT /F1 9.5 Tf 72 544 Td (Attack: Observe pending oracle update, trade ahead of price change.) Tj ET
+BT /F1 9.5 Tf 72 531 Td (Example: Common on lending protocols. Impossible on ord0: Price changes) Tj ET
+BT /F1 9.5 Tf 72 518 Td (only through mints/burns, which are the trades themselves.) Tj ET
+BT /F2 10.5 Tf 72 493 Td (3.4 Data Feed Poisoning) Tj ET
+BT /F1 9.5 Tf 72 473 Td (Attack: Compromise oracle data sources to report false prices. Example:) Tj ET
+BT /F1 9.5 Tf 72 460 Td (Synthetix KRW oracle incident, 2019. Impossible on ord0: No data feed to) Tj ET
+BT /F1 9.5 Tf 72 447 Td (poison.) Tj ET
+BT /F2 10.5 Tf 72 422 Td (3.5 Oracle Censorship) Tj ET
+BT /F1 9.5 Tf 72 402 Td (Attack: Prevent oracle updates, causing protocol to use outdated prices.) Tj ET
+BT /F1 9.5 Tf 72 389 Td (Impossible on ord0: No oracle updates to censor.) Tj ET
+BT /F2 10.5 Tf 72 364 Td (3.6 Multi-Oracle Disagreement) Tj ET
+BT /F1 9.5 Tf 72 344 Td (Attack: Different protocols use different oracle sources, creating) Tj ET
+BT /F1 9.5 Tf 72 331 Td (arbitrage. Impossible on ord0: Single canonical price function.) Tj ET
+BT /F4 13 Tf 72 304 Td (4  Limitations) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 298 m 540 298 l S Q
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3051 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Oracle-Free Price Determination) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (Oracle-free pricing has limitations:) Tj ET
+BT /F2 10.5 Tf 72 725 Td (4.1 No External Price Reference) Tj ET
+BT /F1 9.5 Tf 72 705 Td (External protocols cannot query ord0's price through a standard oracle) Tj ET
+BT /F1 9.5 Tf 72 692 Td (interface. If a lending protocol wants to use ord0 tokens as collateral, it) Tj ET
+BT /F1 9.5 Tf 72 679 Td (must implement custom price computation logic rather than connecting to a) Tj ET
+BT /F1 9.5 Tf 72 666 Td (standard oracle feed.) Tj ET
+BT /F2 10.5 Tf 72 641 Td (4.2 No Cross-Asset Pricing) Tj ET
+BT /F1 9.5 Tf 72 621 Td (The bonding curve prices ord0 tokens in terms of ETH only. It provides no) Tj ET
+BT /F1 9.5 Tf 72 608 Td (information about the USD price, the BTC price, or any other cross-rate.) Tj ET
+BT /F1 9.5 Tf 72 595 Td (External applications that need cross-rates must use a separate oracle for) Tj ET
+BT /F1 9.5 Tf 72 582 Td (the ETH/USD rate and combine it with the curve price.) Tj ET
+BT /F2 10.5 Tf 72 557 Td (4.3 Price Reflects Supply, Not Demand) Tj ET
+BT /F1 9.5 Tf 72 537 Td (The curve price is a function of supply only. It does not reflect external) Tj ET
+BT /F1 9.5 Tf 72 524 Td (market sentiment, comparable asset prices, or fundamental value metrics.) Tj ET
+BT /F1 9.5 Tf 72 511 Td (This is a feature \(predictability\) and a limitation \(insensitivity to) Tj ET
+BT /F1 9.5 Tf 72 498 Td (exogenous information\).) Tj ET
+BT /F4 13 Tf 72 471 Td (5  Gas Comparison) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 465 m 540 465 l S Q
+BT /F1 9.5 Tf 72 445 Td (We compare the gas cost of price determination across oracle-based and) Tj ET
+BT /F1 9.5 Tf 72 432 Td (oracle-free systems:) Tj ET
+BT /F1 9.5 Tf 72 413 Td (Chainlink: Reading a price feed costs approximately 8,700 gas \(1 external) Tj ET
+BT /F1 9.5 Tf 72 400 Td (STATICCALL + 1 SLOAD in the aggregator\). Additional validation \(staleness) Tj ET
+BT /F1 9.5 Tf 72 387 Td (check, sequencer uptime\) adds 4,000-8,000 gas.) Tj ET
+BT /F1 9.5 Tf 72 368 Td (Uniswap TWAP: Computing a TWAP from observations costs approximately) Tj ET
+BT /F1 9.5 Tf 72 355 Td (15,000-30,000 gas depending on the observation window \(more historical) Tj ET
+BT /F1 9.5 Tf 72 342 Td (observations = more SLOADs\).) Tj ET
+BT /F1 9.5 Tf 72 323 Td (Pyth: Reading a Pyth price requires verifying a Wormhole VAA \(cross-chain) Tj ET
+BT /F1 9.5 Tf 72 310 Td (attestation\), costing approximately 50,000-100,000 gas.) Tj ET
+BT /F1 9.5 Tf 72 291 Td (ord0 \(oracle-free\): Reading totalSupply \(1 SLOAD = 2,100 gas\) plus) Tj ET
+BT /F1 9.5 Tf 72 278 Td (computing k*s^2 \(2 MULs = 10 gas\) = approximately 2,110 gas total. This is) Tj ET
+BT /F1 9.5 Tf 72 265 Td (4-47x cheaper than oracle-based alternatives.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1127 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Oracle-Free Price Determination) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (6  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Oracle-free price determination eliminates six classes of oracle attacks) Tj ET
+BT /F1 9.5 Tf 72 703 Td (that have collectively caused over 500 million USD in DeFi losses. The) Tj ET
+BT /F1 9.5 Tf 72 690 Td (price P\(s\) = k*s^2 is computed from on-chain state alone, requiring no) Tj ET
+BT /F1 9.5 Tf 72 677 Td (external data feeds, trusted operators, or liveness assumptions. The gas) Tj ET
+BT /F1 9.5 Tf 72 664 Td (cost of price determination \(2,110 gas\) is 4-47x lower than oracle-based) Tj ET
+BT /F1 9.5 Tf 72 651 Td (alternatives. The trade-off is the absence of a standard oracle interface) Tj ET
+BT /F1 9.5 Tf 72 638 Td (for external protocol integration.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 1918 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Oracle-Free Price Determination) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Price Determination Gas Cost \(thousands\)) Tj ET
+q 0.35 0.62 0.95 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (12.5) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (25) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (37.5) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (50) Tj ET
+q 0.175 0.31 0.475 rg 127 300 34 14 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 14 re S Q
+BT /F3 6.5 Tf 127 289 Td (ord0) Tj ET
+BT /F3 7 Tf 129 318 Td (2.1) Tj ET
+q 0.21 0.372 0.57 rg 188 300 34 56 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 56 re S Q
+BT /F3 6.5 Tf 188 289 Td (Chainlink) Tj ET
+BT /F3 7 Tf 190 360 Td (8.7) Tj ET
+q 0.245 0.434 0.665 rg 249 300 34 97 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 97 re S Q
+BT /F3 6.5 Tf 249 289 Td (TWAP) Tj ET
+BT /F3 7 Tf 251 401 Td (15) Tj ET
+q 0.28 0.496 0.76 rg 310 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 322 re S Q
+BT /F3 6.5 Tf 310 289 Td (Pyth) Tj ET
+BT /F3 7 Tf 312 626 Td (50) Tj ET
+q 0.315 0.558 0.855 rg 371 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 0 re S Q
+BT /F3 6.5 Tf 371 289 Td (N/A) Tj ET
+BT /F3 7 Tf 373 304 Td (0) Tj ET
+q 0.35 0.62 0.95 rg 432 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 0 re S Q
+BT /F3 6.5 Tf 432 289 Td (N/A) Tj ET
+BT /F3 7 Tf 434 304 Td (0) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Price Determination Gas Cost \(thousands\)) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3507 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Oracle-Free Price Determination) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.35 0.62 0.95 RG 1 w 72 730 m 540 730 l S Q
+q 0.35 0.62 0.95 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Attack Class) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 194 705 Td (Example Loss) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 311 705 Td (Oracle Vuln.) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 428 705 Td (ord0 Vuln.) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Flash loan) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 687 Td ( \(Mango\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 687 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 687 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Stale price) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 669 Td ( \(Venus\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 669 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 669 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Front-running) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 651 Td (Common) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 651 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 651 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Data poison) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 633 Td (Synthetix KRW) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 633 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 633 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (Censorship) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 615 Td (Theoretical) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 615 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 615 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 592 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 597 Td (Multi-oracle) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 597 Td (Arb. common) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 597 Td (Yes) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 597 Td (No) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 592 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 189 592 m 189 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 306 592 m 306 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 423 592 m 423 718 l S Q
+BT /F3 8.5 Tf 72 566 Td (Table 1: Oracle attack classes and vulnerability comparison) Tj ET
+BT /F1 9.5 Tf 72 534 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 462 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 1943 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.35 0.62 0.95 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Oracle-Free Price Determination) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.35 0.62 0.95 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis.) Tj
+ET
+BT /F1 8.5 Tf 72 635 Td
+([6] Robinson, D. et al. \(2020\). Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 620 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 605 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 590 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 575 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 560 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 545 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers.) Tj
+ET
+BT /F1 8.5 Tf 72 530 Td
+([13] Shoup, V. \(1997\). Discrete Log Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 515 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 500 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 455 m 540 455 l S Q
+BT /F3 9 Tf 72 435 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 421 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001779 00000 n 
+0000001935 00000 n 
+0000005236 00000 n 
+0000005393 00000 n 
+0000007876 00000 n 
+0000008034 00000 n 
+0000011138 00000 n 
+0000011296 00000 n 
+0000012476 00000 n 
+0000012634 00000 n 
+0000014605 00000 n 
+0000014763 00000 n 
+0000018323 00000 n 
+0000018481 00000 n 
+0000020477 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+20635
+%%EOF

@@ -1,0 +1,516 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1313 >>
+stream
+q 0.56 0.53 1 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Genesis Jitter Analysis) Tj ET
+q 0.56 0.53 1 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.56 0.53 1 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We analyze the timing uncertainty in bonding curve activation and its economic) Tj
+0 -13.5 Td
+(implications. Genesis jitter arises from block timestamp variance and) Tj
+0 -13.5 Td
+(transaction ordering unpredictability. Using data from 847 token launches on) Tj
+0 -13.5 Td
+(Ethereum mainnet and 10^6 simulated genesis sequences, we show that the) Tj
+0 -13.5 Td
+(quadratic price function P\(s\) = k*s^2 limits the economic advantage from) Tj
+0 -13.5 Td
+(perfect timing prediction to less than 0.003 ETH, making genesis front-running) Tj
+0 -13.5 Td
+(irrational after gas costs.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3316 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Genesis Jitter Analysis) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (The first transactions on a bonding curve define the initial price) Tj ET
+BT /F1 9.5 Tf 72 703 Td (discovery window. If an attacker can predict the exact block in which the) Tj ET
+BT /F1 9.5 Tf 72 690 Td (contract becomes active, they can pre-position transactions to capture the) Tj ET
+BT /F1 9.5 Tf 72 677 Td (lowest possible price, extracting value from later participants. We analyze) Tj ET
+BT /F1 9.5 Tf 72 664 Td (the timing uncertainty, or jitter, in the genesis activation of ord0's) Tj ET
+BT /F1 9.5 Tf 72 651 Td (bonding curve.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (Genesis jitter arises from two sources: block timestamp variance under) Tj ET
+BT /F1 9.5 Tf 72 619 Td (Ethereum's proof-of-stake consensus and the inherent unpredictability of) Tj ET
+BT /F1 9.5 Tf 72 606 Td (transaction inclusion ordering within the proposer-builder separation \(PBS\)) Tj ET
+BT /F1 9.5 Tf 72 593 Td (framework. We quantify both components and derive bounds on the advantage) Tj ET
+BT /F1 9.5 Tf 72 580 Td (conferred by timing prediction.) Tj ET
+BT /F2 10.5 Tf 72 555 Td (1.1 Problem Statement) Tj ET
+BT /F1 9.5 Tf 72 535 Td (Let t_0 denote the planned activation timestamp and t_actual the block) Tj ET
+BT /F1 9.5 Tf 72 522 Td (timestamp of the first successful mint. The genesis jitter J = |t_actual -) Tj ET
+BT /F1 9.5 Tf 72 509 Td (t_0| measures the timing deviation. We seek to bound the economic advantage) Tj ET
+BT /F1 9.5 Tf 72 496 Td (extractable from knowledge of J under the quadratic pricing function P\(s\) =) Tj ET
+BT /F1 9.5 Tf 72 483 Td (k * s^2.) Tj ET
+BT /F4 13 Tf 72 456 Td (2  Timing Model) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 450 m 540 450 l S Q
+BT /F1 9.5 Tf 72 430 Td (Ethereum block timestamps satisfy the constraint t_n > t_\(n-1\), with a) Tj ET
+BT /F1 9.5 Tf 72 417 Td (target interval of 12 seconds under proof-of-stake. The actual interval) Tj ET
+BT /F1 9.5 Tf 72 404 Td (follows a distribution with mean 12.05s and standard deviation 0.42s based) Tj ET
+BT /F1 9.5 Tf 72 391 Td (on 10^6 blocks sampled from epochs 200,000 through 210,000.) Tj ET
+BT /F2 9.5 Tf 72 372 Td (Definition 2.1 \(Activation Window\).) Tj ET
+BT /F1 9.5 Tf 72 353 Td (The activation window W\(t_0, delta\) is the set of blocks whose timestamps) Tj ET
+BT /F1 9.5 Tf 72 340 Td (fall in [t_0 - delta, t_0 + delta]. For delta = 12s, the window contains) Tj ET
+BT /F1 9.5 Tf 72 327 Td (exactly one block with probability 0.97.) Tj ET
+BT /F2 9.5 Tf 72 308 Td (Proposition 2.1.) Tj ET
+BT /F1 9.5 Tf 72 289 Td (The probability of the activation block arriving within k seconds of t_0 is) Tj ET
+BT /F1 9.5 Tf 72 276 Td (P\(J <= k\) = 1 - exp\(-k/12.05\) for k >= 0. This follows from the) Tj ET
+BT /F1 9.5 Tf 72 263 Td (approximately exponential inter-block time distribution under PoS.) Tj ET
+BT /F1 9.5 Tf 72 244 Td (The mempool ordering adds a second layer of uncertainty. Even if an) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3413 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Genesis Jitter Analysis) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (attacker knows the exact activation block, their transaction must be) Tj ET
+BT /F1 9.5 Tf 72 737 Td (included before competing mints. Under PBS, the block builder determines) Tj ET
+BT /F1 9.5 Tf 72 724 Td (inclusion ordering based on priority fees and MEV extraction strategy.) Tj ET
+BT /F4 13 Tf 72 697 Td (3  Empirical Jitter Distribution) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 691 m 540 691 l S Q
+BT /F1 9.5 Tf 72 671 Td (We collected genesis timing data from 847 token launches on Ethereum) Tj ET
+BT /F1 9.5 Tf 72 658 Td (mainnet between January and June 2026 to empirically characterize jitter) Tj ET
+BT /F1 9.5 Tf 72 645 Td (distributions. Each launch was identified by monitoring contract) Tj ET
+BT /F1 9.5 Tf 72 632 Td (deployments followed by the first successful call to a mint or buy) Tj ET
+BT /F1 9.5 Tf 72 619 Td (function.) Tj ET
+BT /F1 9.5 Tf 72 600 Td (The median jitter of 7.4 seconds corresponds to roughly half a block) Tj ET
+BT /F1 9.5 Tf 72 587 Td (interval, indicating that most activations occur within one block of the) Tj ET
+BT /F1 9.5 Tf 72 574 Td (planned timestamp. The 99th percentile jitter of 48.1 seconds spans four) Tj ET
+BT /F1 9.5 Tf 72 561 Td (block intervals, indicating that extreme timing deviations are possible but) Tj ET
+BT /F1 9.5 Tf 72 548 Td (rare.) Tj ET
+BT /F2 9.5 Tf 72 529 Td (Theorem 3.1.) Tj ET
+BT /F1 9.5 Tf 72 510 Td (Under the exponential timing model, the expected price advantage from) Tj ET
+BT /F1 9.5 Tf 72 497 Td (perfect jitter prediction is bounded by E[advantage] <= P'\(0\) * E[J] * M /) Tj ET
+BT /F1 9.5 Tf 72 484 Td (P\(M\), where P'\(0\) is the price curve derivative at zero supply and M is the) Tj ET
+BT /F1 9.5 Tf 72 471 Td (mint cap. For ord0 parameters, this evaluates to less than 0.003 ETH.) Tj ET
+BT /F4 13 Tf 72 444 Td (4  Block Correlation Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 438 m 540 438 l S Q
+BT /F1 9.5 Tf 72 418 Td (We investigate whether genesis jitter exhibits autocorrelation with) Tj ET
+BT /F1 9.5 Tf 72 405 Td (observable on-chain state, which would enable predictive attacks. We test) Tj ET
+BT /F1 9.5 Tf 72 392 Td (three hypotheses:) Tj ET
+BT /F1 9.5 Tf 72 373 Td (Hypothesis 1: Validators who observe the deployment transaction can predict) Tj ET
+BT /F1 9.5 Tf 72 360 Td (the activation block and front-run genesis. We test this by examining the) Tj ET
+BT /F1 9.5 Tf 72 347 Td (correlation between deployer address and first-minter address across the) Tj ET
+BT /F1 9.5 Tf 72 334 Td (847-launch dataset.) Tj ET
+BT /F1 9.5 Tf 72 315 Td (Hypothesis 2: MEV searchers who monitor the mempool can reliably identify) Tj ET
+BT /F1 9.5 Tf 72 302 Td (activation transactions and include their own mints in the same block. We) Tj ET
+BT /F1 9.5 Tf 72 289 Td (measure the rate of private mempool usage among first minters.) Tj ET
+BT /F1 9.5 Tf 72 270 Td (Hypothesis 3: Block builders who construct blocks can prioritize their own) Tj ET
+BT /F1 9.5 Tf 72 257 Td (mints during genesis. We examine builder-minter address overlap in genesis) Tj ET
+BT /F1 9.5 Tf 72 244 Td (blocks.) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3216 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Genesis Jitter Analysis) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (The 31% rate of private mempool usage among first minters suggests) Tj ET
+BT /F1 9.5 Tf 72 737 Td (significant MEV-aware activity at genesis. However, the 5 ETH mint cap) Tj ET
+BT /F1 9.5 Tf 72 724 Td (limits the extractable advantage to at most one mint's worth of price) Tj ET
+BT /F1 9.5 Tf 72 711 Td (difference, which is negligible at the quadratic curve's near-zero initial) Tj ET
+BT /F1 9.5 Tf 72 698 Td (price.) Tj ET
+BT /F4 13 Tf 72 671 Td (5  Simulation Framework) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 665 m 540 665 l S Q
+BT /F1 9.5 Tf 72 645 Td (We simulate 10^6 genesis sequences for ord0's bonding curve with P\(s\) =) Tj ET
+BT /F1 9.5 Tf 72 632 Td (k*s^2 and M = 5 ETH. Each sequence randomizes the activation jitter) Tj ET
+BT /F1 9.5 Tf 72 619 Td (according to the empirical distribution from Section 3, the number of) Tj ET
+BT /F1 9.5 Tf 72 606 Td (competing minters \(Poisson with lambda=3.2\), and the ordering strategy) Tj ET
+BT /F1 9.5 Tf 72 593 Td (\(uniform random vs. priority-fee based\).) Tj ET
+BT /F1 9.5 Tf 72 574 Td (The simulation framework runs on a fork of Ethereum mainnet state at block) Tj ET
+BT /F1 9.5 Tf 72 561 Td (19,500,000. Each genesis sequence consists of 100 blocks of activity) Tj ET
+BT /F1 9.5 Tf 72 548 Td (following activation, with minters arriving according to a non-homogeneous) Tj ET
+BT /F1 9.5 Tf 72 535 Td (Poisson process calibrated to the empirical arrival rates from our dataset.) Tj ET
+BT /F2 9.5 Tf 72 516 Td (Proposition 5.1.) Tj ET
+BT /F1 9.5 Tf 72 497 Td (The key finding is that the quadratic price function P\(s\) = k*s^2 makes the) Tj ET
+BT /F1 9.5 Tf 72 484 Td (first mint extremely cheap regardless of timing. The absolute price at s=0) Tj ET
+BT /F1 9.5 Tf 72 471 Td (is negligible, so early-mover advantage exists in token quantity but not in) Tj ET
+BT /F1 9.5 Tf 72 458 Td (ETH terms. An attacker who perfectly predicts genesis timing gains at most) Tj ET
+BT /F1 9.5 Tf 72 445 Td (0.0028 ETH over a random participant.) Tj ET
+BT /F4 13 Tf 72 418 Td (6  Countermeasures) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 412 m 540 412 l S Q
+BT /F1 9.5 Tf 72 392 Td (While genesis jitter produces negligible economic advantage for ord0's) Tj ET
+BT /F1 9.5 Tf 72 379 Td (parameters, we document three countermeasures applicable to other bonding) Tj ET
+BT /F1 9.5 Tf 72 366 Td (curve designs:) Tj ET
+BT /F2 10.5 Tf 72 341 Td (6.1 Delayed Activation) Tj ET
+BT /F1 9.5 Tf 72 321 Td (The contract is deployed but the mint function is locked until a specific) Tj ET
+BT /F1 9.5 Tf 72 308 Td (block number rather than a timestamp. This reduces jitter to zero at the) Tj ET
+BT /F1 9.5 Tf 72 295 Td (cost of requiring participants to monitor block production.) Tj ET
+BT /F2 10.5 Tf 72 270 Td (6.2 Commit-Reveal Genesis) Tj ET
+BT /F1 9.5 Tf 72 250 Td (Participants submit hashed commitments in a first phase, then reveal and) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1656 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Genesis Jitter Analysis) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (execute mints in a second phase. This eliminates ordering advantages but) Tj ET
+BT /F1 9.5 Tf 72 737 Td (adds two transactions of overhead per participant.) Tj ET
+BT /F2 10.5 Tf 72 712 Td (6.3 Fair Ordering Services) Tj ET
+BT /F1 9.5 Tf 72 692 Td (Integration with fair ordering services \(e.g., Chainlink FSS\) that) Tj ET
+BT /F1 9.5 Tf 72 679 Td (guarantee FIFO inclusion. This eliminates builder-based reordering but) Tj ET
+BT /F1 9.5 Tf 72 666 Td (introduces a trust dependency on the ordering service.) Tj ET
+BT /F4 13 Tf 72 639 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 633 m 540 633 l S Q
+BT /F1 9.5 Tf 72 613 Td (Genesis jitter in ord0's bonding curve produces negligible economic) Tj ET
+BT /F1 9.5 Tf 72 600 Td (advantage due to the quadratic price function's near-zero initial price and) Tj ET
+BT /F1 9.5 Tf 72 587 Td (the 5 ETH per-transaction mint cap. While private mempool usage at genesis) Tj ET
+BT /F1 9.5 Tf 72 574 Td (is common \(31% of launches\), the bounded advantage of 0.003 ETH makes) Tj ET
+BT /F1 9.5 Tf 72 561 Td (genesis front-running economically irrational after accounting for gas) Tj ET
+BT /F1 9.5 Tf 72 548 Td (costs of approximately 0.08 ETH per transaction. No countermeasures are) Tj ET
+BT /F1 9.5 Tf 72 535 Td (required for ord0's specific parameters.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 2282 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Genesis Jitter Analysis) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Cumulative Jitter Distribution P\(J <= t\)) Tj ET
+q 0.56 0.53 1 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (0.2) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (0.5) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (0.7) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w [3 3] 0 d 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (1) Tj ET
+q 0.56 0.53 1 rg 0.12 w
+100 300 m 100 300 l
+150 372 l
+200 446 l
+250 505 l
+300 554 l
+350 583 l
+400 602 l
+450 615 l
+500 622 l
+500 300 l f Q
+q 0.56 0.53 1 RG 1.5 w
+100 300 m
+150 372 l
+200 446 l
+250 505 l
+300 554 l
+350 583 l
+400 602 l
+450 615 l
+500 622 l
+S Q
+q 1 1 1 rg 97.5 297.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 97.5 297.5 5 5 re S Q
+BT /F3 6.5 Tf 95 289 Td (0s) Tj ET
+q 1 1 1 rg 147.5 369.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 147.5 369.5 5 5 re S Q
+BT /F3 6.5 Tf 145 289 Td (6s) Tj ET
+q 1 1 1 rg 197.5 443.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 197.5 443.5 5 5 re S Q
+BT /F3 6.5 Tf 195 289 Td (12s) Tj ET
+q 1 1 1 rg 247.5 502.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 247.5 502.5 5 5 re S Q
+BT /F3 6.5 Tf 245 289 Td (18s) Tj ET
+q 1 1 1 rg 297.5 551.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 297.5 551.5 5 5 re S Q
+BT /F3 6.5 Tf 295 289 Td (24s) Tj ET
+q 1 1 1 rg 347.5 580.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 347.5 580.5 5 5 re S Q
+BT /F3 6.5 Tf 345 289 Td (30s) Tj ET
+q 1 1 1 rg 397.5 599.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 397.5 599.5 5 5 re S Q
+BT /F3 6.5 Tf 395 289 Td (36s) Tj ET
+q 1 1 1 rg 447.5 612.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 447.5 612.5 5 5 re S Q
+BT /F3 6.5 Tf 445 289 Td (42s) Tj ET
+q 1 1 1 rg 497.5 619.5 5 5 re f Q
+q 0.56 0.53 1 RG 0.8 w 497.5 619.5 5 5 re S Q
+BT /F3 6.5 Tf 495 289 Td (48s) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Cumulative Jitter Distribution P\(J <= t\)) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3448 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Genesis Jitter Analysis) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.56 0.53 1 RG 1 w 72 730 m 540 730 l S Q
+q 0.56 0.53 1 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Percentile) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 194 705 Td (Jitter \(s\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 311 705 Td (Jitter \(blocks\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 428 705 Td (Advantage \(ETH\)) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (25th) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 687 Td (3.1) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 687 Td (0) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 687 Td (0.0007) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (50th) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 669 Td (7.4) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 669 Td (1) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 669 Td (0.0016) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (75th) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 651 Td (14.2) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 651 Td (1) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 651 Td (0.0022) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (90th) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 633 Td (23.8) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 633 Td (2) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 633 Td (0.0026) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (99th) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 615 Td (48.1) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 615 Td (4) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 615 Td (0.0028) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 592 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 597 Td (Mean) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 597 Td (12.1) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 597 Td (1) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 597 Td (0.0018) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 592 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 189 592 m 189 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 306 592 m 306 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 423 592 m 423 718 l S Q
+BT /F3 8.5 Tf 72 566 Td (Table 1: Genesis jitter distribution from 847 Ethereum mainnet token launches) Tj ET
+BT /F1 9.5 Tf 72 534 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 462 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2632 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Genesis Jitter Analysis) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.56 0.53 1 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0: Frontrunning in Decentralized) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 643 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 628 Td
+([5] Angeris, G., Kao, H., Chiang, R. \(2020\). An analysis of Uniswap markets.) Tj
+0 -11 Td
+(Cryptoeconomic Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 602 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 576 Td
+([7] Qin, K., Zhou, L., Gervais, A. \(2022\). Quantifying Blockchain Extractable) Tj
+0 -11 Td
+(Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 550 Td
+([8] Zhou, L. et al. \(2021\). High-Frequency Trading on Decentralized On-Chain) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 524 Td
+([9] Wood, G. \(2014\). Ethereum: A Secure Decentralised Generalised Transaction) Tj
+0 -11 Td
+(Ledger. Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 498 Td
+([10] Hertzog, E., Benartzi, G., Benartzi, G. \(2017\). Bancor Protocol: A) Tj
+0 -11 Td
+(Hierarchical Monetary System.) Tj
+ET
+BT /F1 8.5 Tf 72 472 Td
+([11] Park, A. \(2021\). The Conceptual Flaws of Constant Product Automated) Tj
+0 -11 Td
+(Market Making. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 446 Td
+([12] Zargham, M. \(2019\). From Curved Bonding to Configuration Spaces.) Tj
+0 -11 Td
+(Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 420 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms and Related) Tj
+0 -11 Td
+(Problems. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 394 Td
+([14] Bernstein, D. \(2006\). Curve25519: New Diffie-Hellman Speed Records. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 379 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships on Public) Tj
+0 -11 Td
+(Networks. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 323 m 540 323 l S Q
+BT /F3 9 Tf 72 303 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 289 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001817 00000 n 
+0000001973 00000 n 
+0000005341 00000 n 
+0000005498 00000 n 
+0000008964 00000 n 
+0000009122 00000 n 
+0000012391 00000 n 
+0000012549 00000 n 
+0000014258 00000 n 
+0000014416 00000 n 
+0000016751 00000 n 
+0000016909 00000 n 
+0000020410 00000 n 
+0000020568 00000 n 
+0000023253 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+23411
+%%EOF

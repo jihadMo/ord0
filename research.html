@@ -1,0 +1,401 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research — ord0</title>
+  <meta name="description" content="Unsolved questions in ordinal cryptography — tracked, reduced, published.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <a href="index.html" class="wordmark">ord<span>0</span></a>
+    </header>
+
+    <main class="page-main">
+      <p class="eyebrow">Research</p>
+      <h1 class="page-title">Unsolved questions, reduced in the open.</h1>
+      <p class="page-lede">Every problem ships with a formal statement, a running log of what holds and what breaks, and explicit confidence labels. Dead ends stay on the record.</p>
+
+      <section class="cat-section">
+        <h2 class="cat-name">Bonding curve mechanics</h2>
+        <p class="cat-blurb">Provable issuance, reserve invariants, and the algebra behind self-governing token curves.</p>
+        <ul class="row-list">
+          <li>
+            <a class="row-item" href="research/bonding-curve-issuance.html">
+              <div class="row-text">
+                <div class="row-title">Deterministic bonding curve issuance</div>
+                <div class="row-sub">Exponential pricing model q(e) = K·(1−e^(−e/S)) with asymptotic 21M cap. Reserve-backed mint and burn with no admin key.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-28</span>
+                <span class="chip chip-progress">in progress</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/curve-parameter-verification.html">
+              <div class="row-text">
+                <div class="row-title">On-chain curve parameter verification</div>
+                <div class="row-sub">Formal verification that deployed curve parameters match the whitepaper specification. Proving K, S, and fee constants are immutable post-deploy.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-25</span>
+                <span class="chip chip-partial">research</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/genesis-jitter.html">
+              <div class="row-text">
+                <div class="row-title">Genesis jitter analysis</div>
+                <div class="row-sub">First 100 blocks apply random 0.9–1.1x price multiplier. Statistical analysis of bot resistance vs. fair price discovery tradeoff.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-20</span>
+                <span class="chip chip-resolved">resolved</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/flash-loan-attack.html">
+              <div class="row-text">
+                <div class="row-title">Flash loan attack surface</div>
+                <div class="row-sub">Same-block burn revert eliminates single-block arbitrage. Analysis of multi-block strategies and remaining attack vectors.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-18</span>
+                <span class="chip chip-resolved">resolved</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/reserve-ratio-floor.html">
+              <div class="row-text">
+                <div class="row-title">Reserve ratio floor proof</div>
+                <div class="row-sub">Proving the on-chain reserve can never fall below the burn-integral lower bound. Monotonicity guarantee under concurrent mint and burn.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-14</span>
+                <span class="chip chip-partial">partial</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/curve-steepness.html">
+              <div class="row-text">
+                <div class="row-title">Curve steepness and early-adopter asymmetry</div>
+                <div class="row-sub">Quantifying the pricing advantage of the first 1% of supply. Gini projections under exponential vs. linear issuance schedules.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-09</span>
+                <span class="chip chip-resolved">resolved</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="cat-section">
+        <h2 class="cat-name">Protocol architecture</h2>
+        <p class="cat-blurb">Hook-native minting, immutable privilege elimination, and contracts that outlive their deployers.</p>
+        <ul class="row-list">
+          <li>
+            <a class="row-item" href="research/zero-operator.html">
+              <div class="row-text">
+                <div class="row-title">Zero-operator protocol formalization</div>
+                <div class="row-sub">Proving no address holds admin, pause, or upgrade privileges after deployment. The contract is the only operator.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-22</span>
+                <span class="chip chip-draft">draft</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/uniswap-hook-minter.html">
+              <div class="row-text">
+                <div class="row-title">Uniswap v4 hook as sole minter</div>
+                <div class="row-sub">Using beforeSwap/afterSwap hooks to implement mint-on-deposit and burn-on-return. No external mint function exists.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-15</span>
+                <span class="chip chip-progress">in progress</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/mint-cap.html">
+              <div class="row-text">
+                <div class="row-title">5 ETH per-transaction mint cap</div>
+                <div class="row-sub">Impact analysis of the cap on whale accumulation, Gini coefficient simulations, and MEV resistance properties.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-12</span>
+                <span class="chip chip-resolved">resolved</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/hook-reentrancy.html">
+              <div class="row-text">
+                <div class="row-title">Hook reentrancy isolation</div>
+                <div class="row-sub">Proving the beforeSwap/afterSwap hook pair cannot be re-entered mid-execution. Static analysis of all call paths through the pool manager.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-08</span>
+                <span class="chip chip-resolved">resolved</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/immutable-deploy.html">
+              <div class="row-text">
+                <div class="row-title">Immutable deploy verification</div>
+                <div class="row-sub">Post-deploy bytecode diff against audited source. Confirming no proxy, no SELFDESTRUCT, no delegatecall to mutable targets.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-05</span>
+                <span class="chip chip-active">active</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="cat-section">
+        <h2 class="cat-name">Issuance theory</h2>
+        <p class="cat-blurb">Continuous decay versus stepwise halvings — supply convergence, distributional equity, and incentive alignment.</p>
+        <ul class="row-list">
+          <li>
+            <a class="row-item" href="research/exponential-vs-halving.html">
+              <div class="row-text">
+                <div class="row-title">Exponential deprecation vs. halving schedules</div>
+                <div class="row-sub">Both Bitcoin and ord0 asymptote at 21M. Comparing the economic properties of discrete halvings against continuous exponential decay.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-10</span>
+                <span class="chip chip-resolved">resolved</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/ordinal-position.html">
+              <div class="row-text">
+                <div class="row-title">Ordinal position as identity</div>
+                <div class="row-sub">Each mint occupies a unique position on the curve. Exploring ordinal numbering as an intrinsic property of token issuance.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-08</span>
+                <span class="chip chip-draft">draft</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/tail-emission.html">
+              <div class="row-text">
+                <div class="row-title">Tail emission convergence bounds</div>
+                <div class="row-sub">Proving the last 0.1% of supply takes >100 years to mint under the exponential model. Practical finality of the 21M cap.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-03</span>
+                <span class="chip chip-complete">complete</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/supply-elasticity.html">
+              <div class="row-text">
+                <div class="row-title">Supply elasticity under burn pressure</div>
+                <div class="row-sub">Modeling effective circulating supply when burn rate exceeds mint rate. Conditions for deflationary equilibrium.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-06-28</span>
+                <span class="chip chip-partial">partial</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/mint-order-fairness.html">
+              <div class="row-text">
+                <div class="row-title">Mint-order fairness under network congestion</div>
+                <div class="row-sub">Priority-fee dynamics and their effect on ordinal assignment. Whether higher gas guarantees earlier position on the curve.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-06-22</span>
+                <span class="chip chip-failed">abandoned</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="cat-section">
+        <h2 class="cat-name">Revenue distribution</h2>
+        <p class="cat-blurb">Fee splitting, hourly payouts, and the mechanism design behind returning protocol revenue to holders.</p>
+        <ul class="row-list">
+          <li>
+            <a class="row-item" href="research/hourly-distribution.html">
+              <div class="row-text">
+                <div class="row-title">Hourly distribution gas optimization</div>
+                <div class="row-sub">Batched payout mechanism that amortizes gas across all depositors. Achieving sub-$0.10 effective distribution cost per holder per cycle.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-26</span>
+                <span class="chip chip-progress">in progress</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/fee-split-equilibrium.html">
+              <div class="row-text">
+                <div class="row-title">50/30/20 fee split equilibrium</div>
+                <div class="row-sub">Game-theoretic analysis of the creator/holder/burn split. Proving no unilateral deviation improves any participant\'s long-run payoff.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-19</span>
+                <span class="chip chip-resolved">resolved</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/withdraw-anytime.html">
+              <div class="row-text">
+                <div class="row-title">Withdraw-anytime liquidity guarantee</div>
+                <div class="row-sub">Proving deposited tokens can always be withdrawn in the same block. No lock-up, no unbonding period, no queue.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-11</span>
+                <span class="chip chip-complete">complete</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/sol-yield-precision.html">
+              <div class="row-text">
+                <div class="row-title">SOL yield accrual precision</div>
+                <div class="row-sub">Fixed-point arithmetic for sub-lamport yield accounting. Rounding error bounds over 10^8 distribution cycles.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-06</span>
+                <span class="chip chip-partial">partial</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/burn-buyback.html">
+              <div class="row-text">
+                <div class="row-title">Burn-as-buyback equivalence</div>
+                <div class="row-sub">Formal proof that the 20% burn is economically equivalent to a pro-rata buyback for remaining holders. Comparing price impact.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-06-30</span>
+                <span class="chip chip-resolved">resolved</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="cat-section">
+        <h2 class="cat-name">Security & invariants</h2>
+        <p class="cat-blurb">Formal verification targets, attack surface mapping, and the properties that must hold for the protocol to be trustless.</p>
+        <ul class="row-list">
+          <li>
+            <a class="row-item" href="research/supply-invariant.html">
+              <div class="row-text">
+                <div class="row-title">Supply invariant: mint ≤ 21M − burned</div>
+                <div class="row-sub">Machine-checked proof that total minted tokens can never exceed 21M minus cumulative burns. Covers all entry points including hook callbacks.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-24</span>
+                <span class="chip chip-complete">complete</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/sandwich-resistance.html">
+              <div class="row-text">
+                <div class="row-title">Sandwich attack resistance</div>
+                <div class="row-sub">The bonding curve's deterministic pricing eliminates sandwich profitability. Formal bound on maximal extractable value per transaction.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-17</span>
+                <span class="chip chip-resolved">resolved</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/oracle-free-pricing.html">
+              <div class="row-text">
+                <div class="row-title">Oracle-free price determination</div>
+                <div class="row-sub">The curve is the oracle. No external price feed, no TWAP dependency, no manipulation surface from stale or front-run oracle updates.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-13</span>
+                <span class="chip chip-resolved">resolved</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/governance-immunity.html">
+              <div class="row-text">
+                <div class="row-title">Governance attack immunity</div>
+                <div class="row-sub">No governance token, no vote, no timelock admin. Proving the absence of a governance surface eliminates an entire class of exploits.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-07-04</span>
+                <span class="chip chip-complete">complete</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="row-item" href="research/bridge-risk-isolation.html">
+              <div class="row-text">
+                <div class="row-title">Cross-chain bridge risk isolation</div>
+                <div class="row-sub">ord0 exists on a single chain by design. Analysis of why bridged representations would break the bonding curve invariant.</div>
+              </div>
+              <div class="row-aside">
+                <span>2026-06-25</span>
+                <span class="chip chip-failed">abandoned</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="page-foot">
+      <a href="mailto:dev@ord0.dev">dev@ord0.dev</a>
+    </footer>
+  </div>
+
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+    <span class="menu-line"></span>
+    <span class="menu-line"></span>
+  </button>
+  <div id="site-menu" class="menu-layer" aria-hidden="true">
+    <div class="menu-scrim" aria-hidden="true"></div>
+    <div class="menu-panel">
+      <svg class="blob-svg" aria-hidden="true"><path class="blob-path" d=""></path></svg>
+      <nav class="menu-nav" aria-label="Site">
+        <ul class="menu-list">
+          <li class="menu-entry" style="--i:0"><a class="menu-item" href="research.html"><span>Research</span></a></li>
+          <li class="menu-entry" style="--i:1"><a class="menu-item" href="papers.html"><span>Papers</span></a></li>
+          <li class="menu-entry" style="--i:2"><a class="menu-item" href="agent.html"><span>Agent</span></a></li>
+          <li class="menu-entry" style="--i:3"><a class="menu-item" href="earn.html"><span>Earn</span></a></li>
+          <li class="menu-entry" style="--i:4"><a class="menu-item" href="https://x.com" target="_blank" rel="noreferrer"><span>X</span></a></li>
+          <li class="menu-entry" style="--i:5"><a class="menu-item" href="https://github.com" target="_blank" rel="noreferrer"><span>GitHub</span></a></li>
+        </ul>
+        <p class="menu-foot"><a href="mailto:dev@ord0.dev">dev@ord0.dev</a></p>
+      </nav>
+    </div>
+  </div>
+  <script src="menu.js"></script>
+</body>
+</html>

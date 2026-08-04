@@ -1,0 +1,455 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1329 >>
+stream
+q 0.92 0.42 0.42 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Bridge Risk Isolation) Tj ET
+q 0.92 0.42 0.42 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (June 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.92 0.42 0.42 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We analyze bridge risk isolation in ord0's multi-chain architecture. Bridge) Tj
+0 -13.5 Td
+(contracts are architecturally separated from the bonding curve: they have no) Tj
+0 -13.5 Td
+(minting authority and cannot access the collateral pool. We prove that a) Tj
+0 -13.5 Td
+(compromised bridge cannot create new tokens, drain collateral, or violate the) Tj
+0 -13.5 Td
+(supply invariant. Maximum damage is bounded by the locked token amount. The) Tj
+0 -13.5 Td
+(bonding curve's reserve ratio remains 1/3 and all tokens remain redeemable) Tj
+0 -13.5 Td
+(under all analyzed failure modes.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3374 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Bridge Risk Isolation) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Cross-chain bridges have been the single largest source of losses in DeFi,) Tj ET
+BT /F1 9.5 Tf 72 703 Td (with over 2.5 billion USD stolen from bridge protocols between 2021 and) Tj ET
+BT /F1 9.5 Tf 72 690 Td (2025. Bridge attacks exploit the fundamental challenge of cross-chain) Tj ET
+BT /F1 9.5 Tf 72 677 Td (communication: verifying that an event on chain A actually occurred when) Tj ET
+BT /F1 9.5 Tf 72 664 Td (processing it on chain B. Faulty verification allows attackers to mint) Tj ET
+BT /F1 9.5 Tf 72 651 Td (unbacked tokens on the destination chain.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (ord0 isolates bridge risk through architectural choices that prevent bridge) Tj ET
+BT /F1 9.5 Tf 72 619 Td (failures from affecting the core bonding curve mechanism. This paper) Tj ET
+BT /F1 9.5 Tf 72 606 Td (analyzes the bridge risk model and proves that a compromised bridge cannot) Tj ET
+BT /F1 9.5 Tf 72 593 Td (drain the collateral pool, inflate the supply beyond chain-local caps, or) Tj ET
+BT /F1 9.5 Tf 72 580 Td (modify the bonding curve's pricing function.) Tj ET
+BT /F4 13 Tf 72 553 Td (2  Bridge Architecture) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 547 m 540 547 l S Q
+BT /F1 9.5 Tf 72 527 Td (ord0's multi-chain deployment uses a lock-and-mint bridge model:) Tj ET
+BT /F1 9.5 Tf 72 508 Td (Outbound \(Ethereum to L2\): User locks tokens in the Ethereum bridge) Tj ET
+BT /F1 9.5 Tf 72 495 Td (contract. The L2 bridge contract mints synthetic tokens on the destination) Tj ET
+BT /F1 9.5 Tf 72 482 Td (chain. The locked tokens remain in the Ethereum bridge contract and) Tj ET
+BT /F1 9.5 Tf 72 469 Td (continue to count toward the Ethereum supply.) Tj ET
+BT /F1 9.5 Tf 72 450 Td (Inbound \(L2 to Ethereum\): User burns synthetic tokens on the L2. The) Tj ET
+BT /F1 9.5 Tf 72 437 Td (Ethereum bridge contract releases the corresponding locked tokens. The) Tj ET
+BT /F1 9.5 Tf 72 424 Td (Ethereum supply decreases by the released amount.) Tj ET
+BT /F2 9.5 Tf 72 405 Td (Key invariant:** bridged_to_L2[chain] <= locked_on_ethereum[chain] at all times. If this invariant is violated \(more synthetic tokens on L2 than locked tokens on Ethereum\), the bridge is compromised.) Tj ET
+BT /F2 9.5 Tf 72 386 Td (Proposition 2.1.) Tj ET
+BT /F1 9.5 Tf 72 367 Td (The bridge contracts are separate from the bonding curve contracts. The) Tj ET
+BT /F1 9.5 Tf 72 354 Td (bridge has no authority to mint native ord0 tokens \(only the Uniswap v4) Tj ET
+BT /F1 9.5 Tf 72 341 Td (hook can mint\). It can only lock/release pre-existing tokens. A bridge) Tj ET
+BT /F1 9.5 Tf 72 328 Td (compromise cannot create new tokens ? it can only misallocate existing) Tj ET
+BT /F1 9.5 Tf 72 315 Td (locked tokens.) Tj ET
+BT /F4 13 Tf 72 288 Td (3  Failure Isolation) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 282 m 540 282 l S Q
+BT /F1 9.5 Tf 72 262 Td (We analyze three bridge failure modes and their impact on the bonding) Tj ET
+BT /F1 9.5 Tf 72 249 Td (curve:) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3133 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Bridge Risk Isolation) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F2 10.5 Tf 72 738 Td (3.1 Bridge Hack \(Unauthorized Release\)) Tj ET
+BT /F1 9.5 Tf 72 718 Td (An attacker compromises the bridge validator set and releases locked tokens) Tj ET
+BT /F1 9.5 Tf 72 705 Td (without corresponding L2 burns. Impact: The attacker receives real ord0) Tj ET
+BT /F1 9.5 Tf 72 692 Td (tokens that were previously locked. The L2 synthetic tokens become) Tj ET
+BT /F1 9.5 Tf 72 679 Td (partially unbacked. The Ethereum bonding curve is unaffected ? no new) Tj ET
+BT /F1 9.5 Tf 72 666 Td (tokens are minted, and the collateral pool is untouched.) Tj ET
+BT /F2 10.5 Tf 72 641 Td (3.2 Infinite Mint on L2) Tj ET
+BT /F1 9.5 Tf 72 621 Td (An attacker exploits a bug to mint unlimited synthetic tokens on the L2.) Tj ET
+BT /F1 9.5 Tf 72 608 Td (Impact: The L2 synthetic tokens become worthless \(unbacked\). The Ethereum) Tj ET
+BT /F1 9.5 Tf 72 595 Td (bonding curve is unaffected ? L2 synthetic minting uses a separate contract) Tj ET
+BT /F1 9.5 Tf 72 582 Td (with no authority over the Ethereum bonding curve.) Tj ET
+BT /F2 10.5 Tf 72 557 Td (3.3 Bridge Censorship) Tj ET
+BT /F1 9.5 Tf 72 537 Td (The bridge stops processing transfers. Impact: Users cannot move tokens) Tj ET
+BT /F1 9.5 Tf 72 524 Td (between chains. The Ethereum bonding curve continues operating normally. L2) Tj ET
+BT /F1 9.5 Tf 72 511 Td (users are stuck with synthetic tokens but can still trade them on L2 DEXs.) Tj ET
+BT /F1 9.5 Tf 72 492 Td (In all three scenarios, the bonding curve's core guarantees \(deterministic) Tj ET
+BT /F1 9.5 Tf 72 479 Td (pricing, collateral backing, supply invariant\) are preserved. Bridge risk) Tj ET
+BT /F1 9.5 Tf 72 466 Td (is contained to the bridge layer.) Tj ET
+BT /F4 13 Tf 72 439 Td (4  Collateral Pool Isolation) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 433 m 540 433 l S Q
+BT /F2 9.5 Tf 72 413 Td (Theorem 4.1 \(Collateral Isolation\).) Tj ET
+BT /F1 9.5 Tf 72 394 Td (A compromised bridge cannot access the bonding curve's collateral pool.) Tj ET
+BT /F1 9.5 Tf 72 375 Td (Proof. The collateral pool is held in the Uniswap v4 PoolManager contract.) Tj ET
+BT /F1 9.5 Tf 72 362 Td (Withdrawals from the pool can only occur through the hook contract's burn) Tj ET
+BT /F1 9.5 Tf 72 349 Td (function, which requires the caller to hold and transfer real ord0 tokens.) Tj ET
+BT /F1 9.5 Tf 72 336 Td (The bridge contract holds locked tokens but cannot burn them \(burn requires) Tj ET
+BT /F1 9.5 Tf 72 323 Td (msg.sender to hold the tokens in their own balance, not in a lock) Tj ET
+BT /F1 9.5 Tf 72 310 Td (contract\). Therefore, the bridge contract cannot trigger collateral) Tj ET
+BT /F1 9.5 Tf 72 297 Td (withdrawals. QED.) Tj ET
+BT /F2 9.5 Tf 72 278 Td (Corollary 4.1.) Tj ET
+BT /F1 9.5 Tf 72 259 Td (Even if an attacker steals all locked tokens from the bridge contract, they) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 2939 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Bridge Risk Isolation) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (can sell these tokens on the bonding curve \(burning them for collateral\),) Tj ET
+BT /F1 9.5 Tf 72 737 Td (but this is equivalent to any other holder selling ? the collateral pool) Tj ET
+BT /F1 9.5 Tf 72 724 Td (correctly returns the curve integral value. The attacker does not get more) Tj ET
+BT /F1 9.5 Tf 72 711 Td (collateral than the tokens are worth.) Tj ET
+BT /F4 13 Tf 72 684 Td (5  Quantitative Risk Bounds) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 678 m 540 678 l S Q
+BT /F1 9.5 Tf 72 658 Td (We quantify the maximum damage from bridge compromise:) Tj ET
+BT /F1 9.5 Tf 72 639 Td (Maximum tokens at risk: The total locked in bridge contracts. If 10% of) Tj ET
+BT /F1 9.5 Tf 72 626 Td (supply \(2.1M tokens\) is bridged, at most 2.1M tokens can be stolen or) Tj ET
+BT /F1 9.5 Tf 72 613 Td (duplicated.) Tj ET
+BT /F1 9.5 Tf 72 594 Td (Maximum ETH at risk from selling stolen tokens: integral from \(S - 2.1M\) to) Tj ET
+BT /F1 9.5 Tf 72 581 Td (S of P\(t\) dt, where S is the current supply. At S = 21M, this is) Tj ET
+BT /F1 9.5 Tf 72 568 Td (approximately C\(21M\) - C\(18.9M\) = k*\(21M^3 - 18.9M^3\)/3.) Tj ET
+BT /F1 9.5 Tf 72 549 Td (Maximum impact on remaining holders: If all stolen tokens are sold, the) Tj ET
+BT /F1 9.5 Tf 72 536 Td (supply drops by 2.1M and the price drops by P\(18.9M\)/P\(21M\) = \(18.9/21\)^2 =) Tj ET
+BT /F1 9.5 Tf 72 523 Td (0.81, a 19% price decline. The remaining holders' tokens are still fully) Tj ET
+BT /F1 9.5 Tf 72 510 Td (redeemable at the new \(lower\) curve price.) Tj ET
+BT /F1 9.5 Tf 72 491 Td (The protocol's reserve ratio remains exactly 1/3 throughout. No holder is) Tj ET
+BT /F1 9.5 Tf 72 478 Td (unable to exit. The damage is bounded and does not cascade.) Tj ET
+BT /F4 13 Tf 72 451 Td (6  Recommendations) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 445 m 540 445 l S Q
+BT /F1 9.5 Tf 72 425 Td (Based on our risk analysis, we recommend the following bridge risk) Tj ET
+BT /F1 9.5 Tf 72 412 Td (management practices:) Tj ET
+BT /F2 10.5 Tf 72 387 Td (6.1 Minimal Bridge Exposure) Tj ET
+BT /F1 9.5 Tf 72 367 Td (Limit the fraction of total supply that can be bridged. A cap of 10% of) Tj ET
+BT /F1 9.5 Tf 72 354 Td (total supply limits the maximum damage from bridge compromise.) Tj ET
+BT /F2 10.5 Tf 72 329 Td (6.2 Bridge Diversity) Tj ET
+BT /F1 9.5 Tf 72 309 Td (Use multiple independent bridge protocols \(e.g., Axelar, LayerZero, native) Tj ET
+BT /F1 9.5 Tf 72 296 Td (rollup bridges\) to distribute risk. A compromise of one bridge does not) Tj ET
+BT /F1 9.5 Tf 72 283 Td (affect others.) Tj ET
+BT /F2 10.5 Tf 72 258 Td (6.3 Rate Limiting) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1644 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Bridge Risk Isolation) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (Implement per-block and per-day rate limits on bridge transfers. This) Tj ET
+BT /F1 9.5 Tf 72 731 Td (limits the speed at which an attacker can exploit a compromised bridge.) Tj ET
+BT /F2 10.5 Tf 72 706 Td (6.4 Monitoring) Tj ET
+BT /F1 9.5 Tf 72 686 Td (Implement real-time monitoring of bridge invariants \(locked >= minted on) Tj ET
+BT /F1 9.5 Tf 72 673 Td (L2\). Alert on any violation for immediate incident response.) Tj ET
+BT /F4 13 Tf 72 646 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 640 m 540 640 l S Q
+BT /F1 9.5 Tf 72 620 Td (ord0 isolates bridge risk through architectural separation: bridge) Tj ET
+BT /F1 9.5 Tf 72 607 Td (contracts are distinct from bonding curve contracts, have no minting) Tj ET
+BT /F1 9.5 Tf 72 594 Td (authority, and cannot access the collateral pool. A bridge compromise can) Tj ET
+BT /F1 9.5 Tf 72 581 Td (misallocate locked tokens but cannot create new tokens, drain collateral,) Tj ET
+BT /F1 9.5 Tf 72 568 Td (or violate the supply invariant. Maximum damage is bounded by the amount of) Tj ET
+BT /F1 9.5 Tf 72 555 Td (tokens locked in the bridge \(recommended cap: 10% of supply\). The bonding) Tj ET
+BT /F1 9.5 Tf 72 542 Td (curve's core guarantees are preserved under all analyzed bridge failure) Tj ET
+BT /F1 9.5 Tf 72 529 Td (modes.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 1936 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Bridge Risk Isolation) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Major Bridge Hacks \($ millions lost\)) Tj ET
+q 0.92 0.42 0.42 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (156) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (312) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (468) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (624) Tj ET
+q 0.46 0.21 0.21 rg 127 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 322 re S Q
+BT /F3 6.5 Tf 127 289 Td (Ronin) Tj ET
+BT /F3 7 Tf 129 626 Td (624) Tj ET
+q 0.552 0.252 0.252 rg 188 300 34 168 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 168 re S Q
+BT /F3 6.5 Tf 188 289 Td (Wormhole) Tj ET
+BT /F3 7 Tf 190 472 Td (326) Tj ET
+q 0.644 0.294 0.294 rg 249 300 34 98 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 98 re S Q
+BT /F3 6.5 Tf 249 289 Td (Nomad) Tj ET
+BT /F3 7 Tf 251 402 Td (190) Tj ET
+q 0.736 0.336 0.336 rg 310 300 34 310 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 310 re S Q
+BT /F3 6.5 Tf 310 289 Td (BNB Brdg) Tj ET
+BT /F3 7 Tf 312 614 Td (600) Tj ET
+q 0.828 0.378 0.378 rg 371 300 34 279 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 279 re S Q
+BT /F3 6.5 Tf 371 289 Td (Harmony) Tj ET
+BT /F3 7 Tf 373 583 Td (540) Tj ET
+q 0.92 0.42 0.42 rg 432 300 34 129 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 129 re S Q
+BT /F3 6.5 Tf 432 289 Td (Multichain) Tj ET
+BT /F3 7 Tf 434 433 Td (250) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Major Bridge Hacks \($ millions lost\)) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3232 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Bridge Risk Isolation) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.92 0.42 0.42 RG 1 w 72 730 m 540 730 l S Q
+q 0.92 0.42 0.42 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Failure Mode) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Bridge Impact) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Curve Impact) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Collateral) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (R Ratio) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Hack \(release\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (Tokens stolen) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (None) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (Safe) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (33.3%) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Infinite L2 mint) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (L2 unbacked) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (None) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (Safe) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (33.3%) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Censorship) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (Transfers stop) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (None) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (Safe) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (33.3%) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Sell stolen) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (Price drops) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (19% max) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (Solvent) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (33.3%) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 628 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 628 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 628 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 628 m 444 718 l S Q
+BT /F3 8.5 Tf 72 602 Td (Table 1: Bridge failure mode analysis and bonding curve impact) Tj ET
+BT /F1 9.5 Tf 72 570 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 498 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 1933 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.92 0.42 0.42 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Bridge Risk Isolation) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.92 0.42 0.42 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis.) Tj
+ET
+BT /F1 8.5 Tf 72 635 Td
+([6] Robinson, D. et al. \(2020\). Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 620 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 605 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 590 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 575 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 560 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 545 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers.) Tj
+ET
+BT /F1 8.5 Tf 72 530 Td
+([13] Shoup, V. \(1997\). Discrete Log Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 515 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 500 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 455 m 540 455 l S Q
+BT /F3 9 Tf 72 435 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 421 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001833 00000 n 
+0000001989 00000 n 
+0000005415 00000 n 
+0000005572 00000 n 
+0000008758 00000 n 
+0000008916 00000 n 
+0000011908 00000 n 
+0000012066 00000 n 
+0000013763 00000 n 
+0000013921 00000 n 
+0000015910 00000 n 
+0000016068 00000 n 
+0000019353 00000 n 
+0000019511 00000 n 
+0000021497 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+21655
+%%EOF

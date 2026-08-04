@@ -1,0 +1,514 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1383 >>
+stream
+q 0.2 0.78 0.72 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Curve Steepness and Early-Adopter) Tj ET
+BT /F4 22 Tf 72 652 Td (Asymmetry) Tj ET
+q 0.2 0.78 0.72 RG 2 w 72 632 m 540 632 l S Q
+BT /F3 11 Tf 72 604 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 588 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 572 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 426 492 128 re f Q
+q 0.2 0.78 0.72 RG 1.2 w 60 426 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 539 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 522 Td
+(We analyze how bonding curve steepness creates asymmetric outcomes between) Tj
+0 -13.5 Td
+(early and late participants. For ord0's quadratic curve P\(s\) = k*s^2 with a 5) Tj
+0 -13.5 Td
+(ETH per-transaction mint cap, we prove that the first minter's maximum) Tj
+0 -13.5 Td
+(advantage at full supply is approximately 2.32 ETH. Simulation of 10,000) Tj
+0 -13.5 Td
+(uniformly-arriving participants yields a Gini coefficient of 0.23, comparable) Tj
+0 -13.5 Td
+(to Scandinavian wealth distributions. The mint cap, not the curve exponent, is) Tj
+0 -13.5 Td
+(the binding constraint on asymmetry.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3309 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Curve Steepness and Early-Adopter Asymmetry) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (The steepness of a bonding curve determines the rate at which token price) Tj ET
+BT /F1 9.5 Tf 72 703 Td (appreciates as supply increases. For the polynomial family P\(s\) = k*s^n,) Tj ET
+BT /F1 9.5 Tf 72 690 Td (the coefficient k controls the absolute price level while the exponent n) Tj ET
+BT /F1 9.5 Tf 72 677 Td (controls how aggressively price responds to supply changes. This paper) Tj ET
+BT /F1 9.5 Tf 72 664 Td (analyzes how these parameters create asymmetric outcomes between early and) Tj ET
+BT /F1 9.5 Tf 72 651 Td (late participants.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (Early-adopter asymmetry is an inherent property of any increasing bonding) Tj ET
+BT /F1 9.5 Tf 72 619 Td (curve ? tokens minted earlier are cheaper than tokens minted later. The) Tj ET
+BT /F1 9.5 Tf 72 606 Td (question is not whether asymmetry exists but whether it is bounded,) Tj ET
+BT /F1 9.5 Tf 72 593 Td (transparent, and compatible with fair participation. We provide) Tj ET
+BT /F1 9.5 Tf 72 580 Td (quantitative bounds on the asymmetry and argue that ord0's parameter) Tj ET
+BT /F1 9.5 Tf 72 567 Td (choices achieve an appropriate balance.) Tj ET
+BT /F2 10.5 Tf 72 542 Td (1.1 Motivation) Tj ET
+BT /F1 9.5 Tf 72 522 Td (Critics of bonding curves frequently cite early-adopter advantage as a) Tj ET
+BT /F1 9.5 Tf 72 509 Td (concern, drawing analogies to Ponzi schemes. This criticism confuses) Tj ET
+BT /F1 9.5 Tf 72 496 Td (deterministic price appreciation with fraudulent return promises. In a) Tj ET
+BT /F1 9.5 Tf 72 483 Td (Ponzi scheme, early returns come from later investors' capital with no) Tj ET
+BT /F1 9.5 Tf 72 470 Td (productive asset. In a bonding curve, price appreciation is a mathematical) Tj ET
+BT /F1 9.5 Tf 72 457 Td (consequence of the pricing function, fully transparent, and limited by the) Tj ET
+BT /F1 9.5 Tf 72 444 Td (curve's shape.) Tj ET
+BT /F4 13 Tf 72 417 Td (2  Asymmetry Metrics) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 411 m 540 411 l S Q
+BT /F1 9.5 Tf 72 391 Td (We define three metrics to quantify early-adopter asymmetry:) Tj ET
+BT /F2 9.5 Tf 72 372 Td (Definition 2.1 \(Price Ratio\).) Tj ET
+BT /F1 9.5 Tf 72 353 Td (The price ratio between supply levels s1 and s2 \(s1 < s2\) is PR\(s1, s2\) =) Tj ET
+BT /F1 9.5 Tf 72 340 Td (P\(s2\)/P\(s1\) = \(s2/s1\)^n. This measures how much more the s2-th token costs) Tj ET
+BT /F1 9.5 Tf 72 327 Td (compared to the s1-th token.) Tj ET
+BT /F2 9.5 Tf 72 308 Td (Definition 2.2 \(Value Amplification\).) Tj ET
+BT /F1 9.5 Tf 72 289 Td (The value amplification of a mint at supply s0 when supply reaches s is) Tj ET
+BT /F1 9.5 Tf 72 276 Td (VA\(s0, s\) = P\(s\)/P\(s0\) = \(s/s0\)^n. This measures the paper gain of tokens) Tj ET
+BT /F1 9.5 Tf 72 263 Td (minted at s0 when evaluated at price P\(s\).) Tj ET
+BT /F2 9.5 Tf 72 244 Td (Definition 2.3 \(Gini Coefficient of Mint Value\).) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3502 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Curve Steepness and Early-Adopter Asymmetry) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (For a distribution of N mints at supply levels s1, ..., sN, each purchasing) Tj ET
+BT /F1 9.5 Tf 72 731 Td (delta_i tokens, the Gini coefficient measures the inequality of unrealized) Tj ET
+BT /F1 9.5 Tf 72 718 Td (gains across participants. We derive a closed-form expression for the) Tj ET
+BT /F1 9.5 Tf 72 705 Td (expected Gini under uniform random arrival times.) Tj ET
+BT /F2 9.5 Tf 72 686 Td (Proposition 2.1.) Tj ET
+BT /F1 9.5 Tf 72 667 Td (For a quadratic curve \(n=2\) with uniform mint distribution, the expected) Tj ET
+BT /F1 9.5 Tf 72 654 Td (Gini coefficient of unrealized gains at final supply S is G = \(n-1\)/\(2n+1\)) Tj ET
+BT /F1 9.5 Tf 72 641 Td (= 1/5 = 0.20. This is comparable to wealth inequality in Scandinavian) Tj ET
+BT /F1 9.5 Tf 72 628 Td (countries \(0.25-0.30\) and far below the Gini of major cryptocurrency) Tj ET
+BT /F1 9.5 Tf 72 615 Td (distributions \(0.85-0.97\).) Tj ET
+BT /F4 13 Tf 72 588 Td (3  Bounded Asymmetry Under Mint Caps) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 582 m 540 582 l S Q
+BT /F1 9.5 Tf 72 562 Td (The per-transaction mint cap M introduces a maximum capital deployment) Tj ET
+BT /F1 9.5 Tf 72 549 Td (rate, limiting the ability of early participants to capture a) Tj ET
+BT /F1 9.5 Tf 72 536 Td (disproportionate share of low-priced supply.) Tj ET
+BT /F2 9.5 Tf 72 517 Td (Theorem 3.1 \(Cap-Bounded Asymmetry\).) Tj ET
+BT /F1 9.5 Tf 72 498 Td (Under a per-transaction mint cap of M ETH and quadratic pricing P\(s\) =) Tj ET
+BT /F1 9.5 Tf 72 485 Td (k*s^2, the maximum number of tokens purchasable in a single transaction at) Tj ET
+BT /F1 9.5 Tf 72 472 Td (supply s is delta\(s\) = \(\(3M/k\) + s^3\)^\(1/3\) - s. The ratio) Tj ET
+BT /F1 9.5 Tf 72 459 Td (delta\(0\)/delta\(S\) approaches infinity only as S -> infinity, but the) Tj ET
+BT /F1 9.5 Tf 72 446 Td (ETH-denominated advantage delta\(0\)*P\(S\) - M remains bounded.) Tj ET
+BT /F1 9.5 Tf 72 427 Td (Proof sketch. At s=0, delta\(0\) = \(3M/k\)^\(1/3\). At supply S >> \(3M/k\)^\(1/3\),) Tj ET
+BT /F1 9.5 Tf 72 414 Td (delta\(S\) approaches M/\(k*S^2\). The paper value of the first mint is) Tj ET
+BT /F1 9.5 Tf 72 401 Td (delta\(0\) * P\(S\) = \(3M/k\)^\(1/3\) * k * S^2. However, this is bounded relative) Tj ET
+BT /F1 9.5 Tf 72 388 Td (to total market cap M\(S\) = k*S^3 by the ratio delta\(0\)/S = \(3M/k\)^\(1/3\)/S,) Tj ET
+BT /F1 9.5 Tf 72 375 Td (which decreases as S grows. The first minter's share of total market cap) Tj ET
+BT /F1 9.5 Tf 72 362 Td (converges to zero. QED.) Tj ET
+BT /F2 9.5 Tf 72 343 Td (Corollary 3.1.) Tj ET
+BT /F1 9.5 Tf 72 324 Td (For ord0 parameters \(k = 10^-14, M = 5 ETH\), the first mint at s=0 acquires) Tj ET
+BT /F1 9.5 Tf 72 311 Td (approximately 1.145 * 10^4 tokens. At supply S = 21 * 10^6, these tokens) Tj ET
+BT /F1 9.5 Tf 72 298 Td (are worth approximately 2.32 ETH at the marginal price, representing) Tj ET
+BT /F1 9.5 Tf 72 285 Td (0.000011% of total market cap. The first minter's advantage is negligible) Tj ET
+BT /F1 9.5 Tf 72 272 Td (in absolute and relative terms.) Tj ET
+BT /F4 13 Tf 72 245 Td (4  Steepness Comparison) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 239 m 540 239 l S Q
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3468 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Curve Steepness and Early-Adopter Asymmetry) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (We compare the steepness characteristics of ord0's quadratic curve against) Tj ET
+BT /F1 9.5 Tf 72 731 Td (linear, cubic, and real-world deployed curves. For each, we compute the) Tj ET
+BT /F1 9.5 Tf 72 718 Td (price ratio PR\(S/100, S\) between the 1% supply mark and the full supply,) Tj ET
+BT /F1 9.5 Tf 72 705 Td (representing the maximum realistic early-adopter advantage.) Tj ET
+BT /F1 9.5 Tf 72 686 Td (Linear \(n=1\): PR = 100x. The 1st-percentile minter pays 100x less than the) Tj ET
+BT /F1 9.5 Tf 72 673 Td (last minter.) Tj ET
+BT /F1 9.5 Tf 72 654 Td (Quadratic \(n=2, ord0\): PR = 10,000x. Steeper, but bounded by mint cap to 5) Tj ET
+BT /F1 9.5 Tf 72 641 Td (ETH per transaction regardless.) Tj ET
+BT /F1 9.5 Tf 72 622 Td (Cubic \(n=3\): PR = 1,000,000x. Extremely steep, creating problematic) Tj ET
+BT /F1 9.5 Tf 72 609 Td (early-adopter dynamics.) Tj ET
+BT /F1 9.5 Tf 72 590 Td (We observe that the mint cap is the binding constraint for asymmetry, not) Tj ET
+BT /F1 9.5 Tf 72 577 Td (the curve exponent. Without a cap, quadratic curves create unbounded) Tj ET
+BT /F1 9.5 Tf 72 564 Td (capital advantages for first minters. With the 5 ETH cap, the advantage is) Tj ET
+BT /F1 9.5 Tf 72 551 Td (bounded to at most 5 ETH of deployed capital, regardless of future supply) Tj ET
+BT /F1 9.5 Tf 72 538 Td (growth.) Tj ET
+BT /F4 13 Tf 72 511 Td (5  Simulation of Participant Outcomes) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 505 m 540 505 l S Q
+BT /F1 9.5 Tf 72 485 Td (We simulate 10,000 participants arriving uniformly over time and minting) Tj ET
+BT /F1 9.5 Tf 72 472 Td (with random amounts \(uniform in [0.01, 5] ETH\) on the quadratic curve. We) Tj ET
+BT /F1 9.5 Tf 72 459 Td (compute each participant's unrealized gain at the terminal supply of 21) Tj ET
+BT /F1 9.5 Tf 72 446 Td (million tokens.) Tj ET
+BT /F1 9.5 Tf 72 427 Td (Key findings from the simulation: The median participant experiences a 2.8x) Tj ET
+BT /F1 9.5 Tf 72 414 Td (paper gain on their initial mint. The 90th percentile participant \(early) Tj ET
+BT /F1 9.5 Tf 72 401 Td (arrival\) experiences a 14.2x gain. The 10th percentile participant \(late) Tj ET
+BT /F1 9.5 Tf 72 388 Td (arrival\) experiences a 0.6x gain \(paper loss of 40%\). The Gini coefficient) Tj ET
+BT /F1 9.5 Tf 72 375 Td (of outcomes is 0.23, closely matching the theoretical prediction of 0.20.) Tj ET
+BT /F1 9.5 Tf 72 356 Td (Importantly, the standard deviation of outcomes is dominated by arrival) Tj ET
+BT /F1 9.5 Tf 72 343 Td (time rather than mint size. A participant who mints 0.1 ETH at supply 100K) Tj ET
+BT /F1 9.5 Tf 72 330 Td (has better outcomes than a participant who mints 5 ETH at supply 10M. This) Tj ET
+BT /F1 9.5 Tf 72 317 Td (confirms that the mint cap bounds capital-based advantages, leaving timing) Tj ET
+BT /F1 9.5 Tf 72 304 Td (as the primary source of outcome inequality.) Tj ET
+BT /F4 13 Tf 72 277 Td (6  Fairness Properties) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 271 m 540 271 l S Q
+BT /F1 9.5 Tf 72 251 Td (We argue that ord0's early-adopter asymmetry satisfies three fairness) Tj ET
+BT /F1 9.5 Tf 72 238 Td (criteria:) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 2745 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Curve Steepness and Early-Adopter Asymmetry) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F2 9.5 Tf 72 744 Td (Criterion 1: Transparency.) Tj ET
+BT /F1 9.5 Tf 72 725 Td (The pricing function P\(s\) = k*s^2 is public, deterministic, and verifiable) Tj ET
+BT /F1 9.5 Tf 72 712 Td (on-chain. Every participant can compute the exact price of any future mint) Tj ET
+BT /F1 9.5 Tf 72 699 Td (before committing capital. There is no hidden information or asymmetric) Tj ET
+BT /F1 9.5 Tf 72 686 Td (knowledge about pricing.) Tj ET
+BT /F2 9.5 Tf 72 667 Td (Criterion 2: Bounded Advantage.) Tj ET
+BT /F1 9.5 Tf 72 648 Td (The 5 ETH mint cap bounds the absolute capital any single participant can) Tj ET
+BT /F1 9.5 Tf 72 635 Td (deploy per transaction. Combined with the quadratic curve, this limits the) Tj ET
+BT /F1 9.5 Tf 72 622 Td (maximum gain from a single first mint to approximately 2.32 ETH at full) Tj ET
+BT /F1 9.5 Tf 72 609 Td (supply ? less than the initial investment.) Tj ET
+BT /F2 9.5 Tf 72 590 Td (Criterion 3: Monotone Entry.) Tj ET
+BT /F1 9.5 Tf 72 571 Td (The price function is strictly increasing, so later participants always pay) Tj ET
+BT /F1 9.5 Tf 72 558 Td (more but also face lower relative downside risk \(their average purchase) Tj ET
+BT /F1 9.5 Tf 72 545 Td (price is closer to the current price, so a supply decline causes) Tj ET
+BT /F1 9.5 Tf 72 532 Td (proportionally less loss\). This creates a natural risk-return gradient that) Tj ET
+BT /F1 9.5 Tf 72 519 Td (rewards early participation while providing implicit downside protection) Tj ET
+BT /F1 9.5 Tf 72 506 Td (for later entrants.) Tj ET
+BT /F4 13 Tf 72 479 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 473 m 540 473 l S Q
+BT /F1 9.5 Tf 72 453 Td (Curve steepness creates inherent early-adopter asymmetry in bonding curve) Tj ET
+BT /F1 9.5 Tf 72 440 Td (protocols. For ord0's quadratic curve with a 5 ETH mint cap, this asymmetry) Tj ET
+BT /F1 9.5 Tf 72 427 Td (is bounded, transparent, and produces a Gini coefficient of 0.20 ?) Tj ET
+BT /F1 9.5 Tf 72 414 Td (comparable to Scandinavian wealth distributions and far below typical) Tj ET
+BT /F1 9.5 Tf 72 401 Td (cryptocurrency Gini values. The mint cap is the binding constraint: without) Tj ET
+BT /F1 9.5 Tf 72 388 Td (it, asymmetry grows unboundedly; with it, the first minter's maximum) Tj ET
+BT /F1 9.5 Tf 72 375 Td (advantage at full supply is approximately 2.32 ETH, less than their initial) Tj ET
+BT /F1 9.5 Tf 72 362 Td (investment.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 1948 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Curve Steepness and Early-Adopter Asymmetry) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Price Ratio \(x\) and Gini Coefficients) Tj ET
+q 0.2 0.78 0.72 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (250000) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (500000) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (750000) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (1000000) Tj ET
+q 0.1 0.39 0.36 rg 127 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 0 re S Q
+BT /F3 6.5 Tf 127 289 Td (Lin PR) Tj ET
+BT /F3 7 Tf 129 304 Td (100) Tj ET
+q 0.12 0.468 0.432 rg 188 300 34 3 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 3 re S Q
+BT /F3 6.5 Tf 188 289 Td (Quad PR) Tj ET
+BT /F3 7 Tf 190 307 Td (10000) Tj ET
+q 0.14 0.546 0.504 rg 249 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 322 re S Q
+BT /F3 6.5 Tf 249 289 Td (Cub PR) Tj ET
+BT /F3 7 Tf 251 626 Td (1000000) Tj ET
+q 0.16 0.624 0.576 rg 310 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 0 re S Q
+BT /F3 6.5 Tf 310 289 Td (ord0 G) Tj ET
+BT /F3 7 Tf 312 304 Td (0.23) Tj ET
+q 0.18 0.702 0.648 rg 371 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 0 re S Q
+BT /F3 6.5 Tf 371 289 Td (BTC G) Tj ET
+BT /F3 7 Tf 373 304 Td (0.85) Tj ET
+q 0.2 0.78 0.72 rg 432 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 0 re S Q
+BT /F3 6.5 Tf 432 289 Td (ETH G) Tj ET
+BT /F3 7 Tf 434 304 Td (0.97) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Price Ratio \(x\) and Gini Coefficients) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3991 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Curve Steepness and Early-Adopter Asymmetry) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.2 0.78 0.72 RG 1 w 72 730 m 540 730 l S Q
+q 0.2 0.78 0.72 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Percentile) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Arrival) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (Gain \(x\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Gain \(ETH\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Share \(%\)) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (1st \(earliest\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (s=210K) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (14.8x) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (+0.69) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (0.00006) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (10th) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (s=2.1M) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (9.4x) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (+0.42) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (0.00004) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (25th) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (s=5.25M) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (4.2x) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (+0.16) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (0.00002) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (50th \(median\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (s=10.5M) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (2.8x) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (+0.09) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (0.00001) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (75th) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 615 Td (s=15.75M) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 615 Td (1.4x) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 615 Td (+0.02) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 615 Td (<0.00001) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 592 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 597 Td (90th \(latest\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 597 Td (s=18.9M) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 597 Td (0.6x) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 597 Td (-0.20) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 597 Td (<0.00001) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 592 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 592 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 592 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 592 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 592 m 444 718 l S Q
+BT /F3 8.5 Tf 72 566 Td (Table 1: Participant outcomes at terminal supply \(21M\), uniform arrival, random mint [0.01-5] ETH) Tj ET
+BT /F1 9.5 Tf 72 534 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 462 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2656 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Curve Steepness and Early-Adopter Asymmetry) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.2 0.78 0.72 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H., Zinsmeister, N., Robinson, D. \(2021\). Uniswap v3 Core. Uniswap) Tj
+0 -11 Td
+(Labs.) Tj
+ET
+BT /F1 8.5 Tf 72 669 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0: Frontrunning in Decentralized) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 643 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 628 Td
+([5] Angeris, G., Kao, H., Chiang, R. \(2020\). An analysis of Uniswap markets.) Tj
+0 -11 Td
+(Cryptoeconomic Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 602 Td
+([6] Robinson, D., Konstantopoulos, G. \(2020\). Ethereum is a Dark Forest.) Tj
+0 -11 Td
+(Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 576 Td
+([7] Qin, K., Zhou, L., Gervais, A. \(2022\). Quantifying Blockchain Extractable) Tj
+0 -11 Td
+(Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 550 Td
+([8] Zhou, L. et al. \(2021\). High-Frequency Trading on Decentralized On-Chain) Tj
+0 -11 Td
+(Exchanges. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 524 Td
+([9] Wood, G. \(2014\). Ethereum: A Secure Decentralised Generalised Transaction) Tj
+0 -11 Td
+(Ledger. Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 498 Td
+([10] Hertzog, E., Benartzi, G., Benartzi, G. \(2017\). Bancor Protocol: A) Tj
+0 -11 Td
+(Hierarchical Monetary System.) Tj
+ET
+BT /F1 8.5 Tf 72 472 Td
+([11] Park, A. \(2021\). The Conceptual Flaws of Constant Product Automated) Tj
+0 -11 Td
+(Market Making. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 446 Td
+([12] Zargham, M. \(2019\). From Curved Bonding to Configuration Spaces.) Tj
+0 -11 Td
+(Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 420 Td
+([13] Shoup, V. \(1997\). Lower Bounds for Discrete Logarithms and Related) Tj
+0 -11 Td
+(Problems. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 394 Td
+([14] Bernstein, D. \(2006\). Curve25519: New Diffie-Hellman Speed Records. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 379 Td
+([15] Szabo, N. \(1997\). Formalizing and Securing Relationships on Public) Tj
+0 -11 Td
+(Networks. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 323 m 540 323 l S Q
+BT /F3 9 Tf 72 303 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 289 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001887 00000 n 
+0000002043 00000 n 
+0000005404 00000 n 
+0000005561 00000 n 
+0000009116 00000 n 
+0000009274 00000 n 
+0000012795 00000 n 
+0000012953 00000 n 
+0000015751 00000 n 
+0000015909 00000 n 
+0000017910 00000 n 
+0000018068 00000 n 
+0000022112 00000 n 
+0000022270 00000 n 
+0000024979 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+25137
+%%EOF

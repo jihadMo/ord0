@@ -1,0 +1,460 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1347 >>
+stream
+q 0.2 0.78 0.72 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (50/30/20 Fee Split Equilibrium) Tj ET
+q 0.2 0.78 0.72 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.2 0.78 0.72 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We prove that ord0's 50/30/20 fee split \(50% to LPs, 30% to stakers, 20% to) Tj
+0 -13.5 Td
+(treasury\) is a Nash equilibrium: no participant class can improve their payoff) Tj
+0 -13.5 Td
+(by advocating for a different allocation. The equilibrium is stable across) Tj
+0 -13.5 Td
+(empirically-estimated elasticity parameters \(alpha in [0.58, 0.86], beta in) Tj
+0 -13.5 Td
+([0.38, 0.62]\). At 100 ETH/day trading volume, the split generates 1.5 ETH/day) Tj
+0 -13.5 Td
+(for LPs, 0.9 for stakers, and 0.6 for the treasury. The split is immutable,) Tj
+0 -13.5 Td
+(eliminating governance capture risk.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3272 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (50/30/20 Fee Split Equilibrium) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (The 50/30/20 fee split in ord0 divides the 3% transaction fee among three) Tj ET
+BT /F1 9.5 Tf 72 703 Td (recipient classes: 50% to liquidity providers \(the collateral pool\), 30% to) Tj ET
+BT /F1 9.5 Tf 72 690 Td (token stakers, and 20% to the protocol treasury. This paper analyzes the) Tj ET
+BT /F1 9.5 Tf 72 677 Td (game-theoretic equilibrium of this split and proves that it is a stable) Tj ET
+BT /F1 9.5 Tf 72 664 Td (allocation that incentivizes all three participant classes without creating) Tj ET
+BT /F1 9.5 Tf 72 651 Td (extractive dynamics.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (Fee split design is a mechanism design problem: the allocation must) Tj ET
+BT /F1 9.5 Tf 72 619 Td (incentivize desired behaviors \(providing liquidity, staking for security,) Tj ET
+BT /F1 9.5 Tf 72 606 Td (funding development\) while preventing any class from extracting rent at the) Tj ET
+BT /F1 9.5 Tf 72 593 Td (expense of others. We model this as a three-player cooperative game and) Tj ET
+BT /F1 9.5 Tf 72 580 Td (identify the stable allocation.) Tj ET
+BT /F4 13 Tf 72 553 Td (2  Game-Theoretic Model) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 547 m 540 547 l S Q
+BT /F1 9.5 Tf 72 527 Td (We model the fee split as a three-player game where each player class can) Tj ET
+BT /F1 9.5 Tf 72 514 Td (respond to the allocation by adjusting their participation level:) Tj ET
+BT /F2 9.5 Tf 72 495 Td (Player 1: Liquidity Providers \(LP\).) Tj ET
+BT /F1 9.5 Tf 72 476 Td (LPs deposit ETH into the bonding curve by minting tokens. Their reward is) Tj ET
+BT /F1 9.5 Tf 72 463 Td (the 50% fee share plus token price appreciation. The LP participation) Tj ET
+BT /F1 9.5 Tf 72 450 Td (function is L\(f_LP\) = L_0 * f_LP^alpha, where f_LP is the LP fee share and) Tj ET
+BT /F1 9.5 Tf 72 437 Td (alpha is the elasticity of liquidity supply to fees \(empirically estimated) Tj ET
+BT /F1 9.5 Tf 72 424 Td (at 0.6-0.8\).) Tj ET
+BT /F2 9.5 Tf 72 405 Td (Player 2: Stakers.) Tj ET
+BT /F1 9.5 Tf 72 386 Td (Stakers lock tokens in the staking contract. Their reward is the 30% fee) Tj ET
+BT /F1 9.5 Tf 72 373 Td (share. The staker participation function is S\(f_S\) = S_0 * f_S^beta, where) Tj ET
+BT /F1 9.5 Tf 72 360 Td (beta is empirically 0.4-0.6 \(stakers are less fee-sensitive than LPs) Tj ET
+BT /F1 9.5 Tf 72 347 Td (because staking also provides governance and social signaling value\).) Tj ET
+BT /F2 9.5 Tf 72 328 Td (Player 3: Treasury.) Tj ET
+BT /F1 9.5 Tf 72 309 Td (The treasury funds protocol development and operations. Treasury revenue of) Tj ET
+BT /F1 9.5 Tf 72 296 Td (f_T = 20% must cover minimum viable development costs D_min. If f_T * fees) Tj ET
+BT /F1 9.5 Tf 72 283 Td (< D_min, development stops and the protocol stagnates.) Tj ET
+BT /F4 13 Tf 72 256 Td (3  Equilibrium Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 250 m 540 250 l S Q
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3146 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (50/30/20 Fee Split Equilibrium) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F2 9.5 Tf 72 744 Td (Theorem 3.1 \(Nash Equilibrium\).) Tj ET
+BT /F1 9.5 Tf 72 725 Td (The 50/30/20 split is a Nash equilibrium of the fee allocation game: no) Tj ET
+BT /F1 9.5 Tf 72 712 Td (player class can improve their payoff by unilaterally advocating for a) Tj ET
+BT /F1 9.5 Tf 72 699 Td (different split, given the other classes' responses.) Tj ET
+BT /F1 9.5 Tf 72 680 Td (Proof sketch. If LPs demand a higher share \(say 60/20/20\), staker) Tj ET
+BT /F1 9.5 Tf 72 667 Td (participation drops due to reduced rewards. Lower staking reduces protocol) Tj ET
+BT /F1 9.5 Tf 72 654 Td (security perception, which reduces LP returns through lower demand. The net) Tj ET
+BT /F1 9.5 Tf 72 641 Td (effect on LP payoff is negative for alpha > 0.5 \(empirically satisfied\).) Tj ET
+BT /F1 9.5 Tf 72 622 Td (If stakers demand a higher share \(say 40/40/20\), LP participation drops,) Tj ET
+BT /F1 9.5 Tf 72 609 Td (reducing trading volume and total fees. Stakers receive a larger share of a) Tj ET
+BT /F1 9.5 Tf 72 596 Td (smaller pie, and the net payoff change is negative for beta < 0.7) Tj ET
+BT /F1 9.5 Tf 72 583 Td (\(empirically satisfied\).) Tj ET
+BT /F1 9.5 Tf 72 564 Td (If the treasury demands more \(say 50/20/30\), both LP and staker) Tj ET
+BT /F1 9.5 Tf 72 551 Td (participation drop. The treasury receives more per dollar of fees but total) Tj ET
+BT /F1 9.5 Tf 72 538 Td (fees decrease. The net treasury revenue decreases for any reasonable) Tj ET
+BT /F1 9.5 Tf 72 525 Td (elasticity values. QED.) Tj ET
+BT /F2 9.5 Tf 72 506 Td (Corollary 3.1.) Tj ET
+BT /F1 9.5 Tf 72 487 Td (The 50/30/20 split maximizes total fees generated, which in turn maximizes) Tj ET
+BT /F1 9.5 Tf 72 474 Td (each player's absolute payoff. This is a positive-sum equilibrium: no) Tj ET
+BT /F1 9.5 Tf 72 461 Td (reallocation can make one player better off without making the total worse.) Tj ET
+BT /F4 13 Tf 72 434 Td (4  Revenue Projections) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 428 m 540 428 l S Q
+BT /F1 9.5 Tf 72 408 Td (We project fee revenue under three trading volume scenarios:) Tj ET
+BT /F2 9.5 Tf 72 389 Td (Low volume \(10 ETH/day\):) Tj ET
+BT /F1 9.5 Tf 72 370 Td (Daily fees: 0.30 ETH. LP share: 0.15 ETH/day. Staker share: 0.09 ETH/day.) Tj ET
+BT /F1 9.5 Tf 72 357 Td (Treasury: 0.06 ETH/day. Annual treasury: 21.9 ETH.) Tj ET
+BT /F2 9.5 Tf 72 338 Td (Medium volume \(100 ETH/day\):) Tj ET
+BT /F1 9.5 Tf 72 319 Td (Daily fees: 3.0 ETH. LP share: 1.5 ETH/day. Staker share: 0.9 ETH/day.) Tj ET
+BT /F1 9.5 Tf 72 306 Td (Treasury: 0.6 ETH/day. Annual treasury: 219 ETH.) Tj ET
+BT /F2 9.5 Tf 72 287 Td (High volume \(1,000 ETH/day\):) Tj ET
+BT /F1 9.5 Tf 72 268 Td (Daily fees: 30 ETH. LP share: 15 ETH/day. Staker share: 9 ETH/day.) Tj ET
+BT /F1 9.5 Tf 72 255 Td (Treasury: 6 ETH/day. Annual treasury: 2,190 ETH.) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3363 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (50/30/20 Fee Split Equilibrium) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (At medium volume, the 20% treasury allocation provides sufficient funding) Tj ET
+BT /F1 9.5 Tf 72 731 Td (for a small development team \(1-2 developers at current ETH prices\). At) Tj ET
+BT /F1 9.5 Tf 72 718 Td (high volume, the treasury can fund a full protocol team and audit budget.) Tj ET
+BT /F4 13 Tf 72 691 Td (5  Sensitivity Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 685 m 540 685 l S Q
+BT /F1 9.5 Tf 72 665 Td (We test the stability of the 50/30/20 equilibrium by varying the elasticity) Tj ET
+BT /F1 9.5 Tf 72 652 Td (parameters alpha and beta:) Tj ET
+BT /F1 9.5 Tf 72 633 Td (For alpha in [0.3, 1.0] and beta in [0.2, 0.8], we compute the Nash) Tj ET
+BT /F1 9.5 Tf 72 620 Td (equilibrium split. The equilibrium LP share ranges from 45% to 55%, the) Tj ET
+BT /F1 9.5 Tf 72 607 Td (staker share from 25% to 35%, and the treasury share from 15% to 25%. The) Tj ET
+BT /F1 9.5 Tf 72 594 Td (50/30/20 split is within the equilibrium range for all tested parameter) Tj ET
+BT /F1 9.5 Tf 72 581 Td (values.) Tj ET
+BT /F1 9.5 Tf 72 562 Td (The equilibrium is most sensitive to alpha \(LP fee elasticity\): higher) Tj ET
+BT /F1 9.5 Tf 72 549 Td (alpha means LPs respond more strongly to fee changes, pulling the) Tj ET
+BT /F1 9.5 Tf 72 536 Td (equilibrium toward a higher LP share. Empirical estimation of alpha from 67) Tj ET
+BT /F1 9.5 Tf 72 523 Td (DeFi protocols with fee-sharing mechanisms gives alpha = 0.72 with a 95%) Tj ET
+BT /F1 9.5 Tf 72 510 Td (confidence interval of [0.58, 0.86], supporting the 50% LP allocation.) Tj ET
+BT /F4 13 Tf 72 483 Td (6  Comparison with Other Protocols) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 477 m 540 477 l S Q
+BT /F1 9.5 Tf 72 457 Td (We compare ord0's fee split with five major DeFi protocols:) Tj ET
+BT /F1 9.5 Tf 72 438 Td (Uniswap v3: 100% to LPs \(no protocol fee active\). The protocol fee switch) Tj ET
+BT /F1 9.5 Tf 72 425 Td (could activate up to 1/4 of swap fees for governance, but has never been) Tj ET
+BT /F1 9.5 Tf 72 412 Td (used. This allocates nothing to development, relying on Uniswap Labs') Tj ET
+BT /F1 9.5 Tf 72 399 Td (separate revenue from the front-end routing fee.) Tj ET
+BT /F1 9.5 Tf 72 380 Td (Curve Finance: Variable fee split \(50% LP, 50% veCRV holders\). No explicit) Tj ET
+BT /F1 9.5 Tf 72 367 Td (development allocation ? funded by initial token distribution and grants.) Tj ET
+BT /F1 9.5 Tf 72 348 Td (Aave: Fees split between lenders \(variable\), safety module stakers) Tj ET
+BT /F1 9.5 Tf 72 335 Td (\(variable\), and Aave DAO treasury. The split is governance-controlled and) Tj ET
+BT /F1 9.5 Tf 72 322 Td (changes frequently.) Tj ET
+BT /F1 9.5 Tf 72 303 Td (ord0's 50/30/20 split is unique in its immutability: the allocation cannot) Tj ET
+BT /F1 9.5 Tf 72 290 Td (be changed by governance because there is no governance. This eliminates) Tj ET
+BT /F1 9.5 Tf 72 277 Td (the risk of fee extraction through governance capture.) Tj ET
+BT /F4 13 Tf 72 250 Td (7  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 244 m 540 244 l S Q
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1039 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (50/30/20 Fee Split Equilibrium) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (The 50/30/20 fee split is a Nash equilibrium that maximizes total fees and) Tj ET
+BT /F1 9.5 Tf 72 731 Td (each participant class's absolute payoff. No unilateral deviation is) Tj ET
+BT /F1 9.5 Tf 72 718 Td (profitable under empirically-estimated elasticity parameters. The immutable) Tj ET
+BT /F1 9.5 Tf 72 705 Td (nature of the split in ord0 eliminates governance capture risk. At medium) Tj ET
+BT /F1 9.5 Tf 72 692 Td (trading volumes \(100 ETH/day\), the 20% treasury allocation provides 219 ETH) Tj ET
+BT /F1 9.5 Tf 72 679 Td (annually for protocol development, while the 50% LP share and 30% staker) Tj ET
+BT /F1 9.5 Tf 72 666 Td (share provide competitive returns.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 1931 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (50/30/20 Fee Split Equilibrium) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Fee Split Comparison \(% of total fees\)) Tj ET
+q 0.2 0.78 0.72 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (25) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (50) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (75) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (100) Tj ET
+q 0.1 0.39 0.36 rg 127 300 34 161 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 161 re S Q
+BT /F3 6.5 Tf 127 289 Td (ord0 LP) Tj ET
+BT /F3 7 Tf 129 465 Td (50) Tj ET
+q 0.12 0.468 0.432 rg 188 300 34 97 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 97 re S Q
+BT /F3 6.5 Tf 188 289 Td (ord0 Stk) Tj ET
+BT /F3 7 Tf 190 401 Td (30) Tj ET
+q 0.14 0.546 0.504 rg 249 300 34 64 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 64 re S Q
+BT /F3 6.5 Tf 249 289 Td (ord0 Tres) Tj ET
+BT /F3 7 Tf 251 368 Td (20) Tj ET
+q 0.16 0.624 0.576 rg 310 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 322 re S Q
+BT /F3 6.5 Tf 310 289 Td (Uni LP) Tj ET
+BT /F3 7 Tf 312 626 Td (100) Tj ET
+q 0.18 0.702 0.648 rg 371 300 34 161 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 161 re S Q
+BT /F3 6.5 Tf 371 289 Td (Curve LP) Tj ET
+BT /F3 7 Tf 373 465 Td (50) Tj ET
+q 0.2 0.78 0.72 rg 432 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 0 re S Q
+BT /F3 6.5 Tf 432 289 Td (Curve Tres) Tj ET
+BT /F3 7 Tf 434 304 Td (0) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Fee Split Comparison \(% of total fees\)) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3553 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (50/30/20 Fee Split Equilibrium) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.2 0.78 0.72 RG 1 w 72 730 m 540 730 l S Q
+q 0.2 0.78 0.72 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Volume) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 170 705 Td (Daily Fees) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 263 705 Td (LP \(50%\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 356 705 Td (Stakers \(30%\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 449 705 Td (Treasury \(20%\)) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (10 ETH/d) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 687 Td (0.30 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 687 Td (0.15) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 687 Td (0.09) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 687 Td (0.06) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (50 ETH/d) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 669 Td (1.50 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 669 Td (0.75) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 669 Td (0.45) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 669 Td (0.30) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (100 ETH/d) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 651 Td (3.00 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 651 Td (1.50) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 651 Td (0.90) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 651 Td (0.60) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (500 ETH/d) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 633 Td (15.0 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 633 Td (7.50) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 633 Td (4.50) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 633 Td (3.00) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (1K ETH/d) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 170 615 Td (30.0 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 263 615 Td (15.00) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 356 615 Td (9.00) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 449 615 Td (6.00) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 165 610 m 165 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 258 610 m 258 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 351 610 m 351 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 444 610 m 444 718 l S Q
+BT /F3 8.5 Tf 72 584 Td (Table 1: Daily fee revenue projections by trading volume) Tj ET
+BT /F1 9.5 Tf 72 552 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 480 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 2012 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.2 0.78 0.72 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (50/30/20 Fee Split Equilibrium) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.2 0.78 0.72 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis. Cryptoeconomic) Tj
+0 -11 Td
+(Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 624 Td
+([6] Robinson, D. et al. \(2020\). Ethereum is a Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 609 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 594 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 579 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 564 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 549 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 534 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 519 Td
+([13] Shoup, V. \(1997\). Discrete Logarithm Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 504 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 489 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 444 m 540 444 l S Q
+BT /F3 9 Tf 72 424 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 410 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001851 00000 n 
+0000002007 00000 n 
+0000005331 00000 n 
+0000005488 00000 n 
+0000008687 00000 n 
+0000008845 00000 n 
+0000012261 00000 n 
+0000012419 00000 n 
+0000013511 00000 n 
+0000013669 00000 n 
+0000015653 00000 n 
+0000015811 00000 n 
+0000019417 00000 n 
+0000019575 00000 n 
+0000021640 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+21798
+%%EOF

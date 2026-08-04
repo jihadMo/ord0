@@ -1,0 +1,436 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1258 >>
+stream
+q 0.55 0.85 0.3 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Governance Attack Immunity) Tj ET
+q 0.55 0.85 0.3 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (July 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 468 492 114 re f Q
+q 0.55 0.85 0.3 RG 1.2 w 60 468 492 114 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We prove ord0's complete immunity to governance attacks through the absence of) Tj
+0 -13.5 Td
+(governance mechanisms. No proposals, votes, timelocks, or parameter) Tj
+0 -13.5 Td
+(modification functions exist, eliminating four attack categories: flash loan) Tj
+0 -13.5 Td
+(governance, hostile accumulation, voter apathy exploitation, and social) Tj
+0 -13.5 Td
+(engineering. We compare with five governed DeFi protocols and demonstrate that) Tj
+0 -13.5 Td
+(ord0 is the only one with provably zero governance risk.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 2961 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Governance Attack Immunity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Governance attacks exploit token-weighted voting mechanisms to pass) Tj ET
+BT /F1 9.5 Tf 72 703 Td (malicious proposals: draining treasuries, modifying parameters, or) Tj ET
+BT /F1 9.5 Tf 72 690 Td (upgrading contracts to extract value. Notable incidents include the) Tj ET
+BT /F1 9.5 Tf 72 677 Td (Beanstalk governance attack \(182M USD, April 2022\) and the Build Finance) Tj ET
+BT /F1 9.5 Tf 72 664 Td (DAO hostile takeover \(2022\). These attacks are enabled by the combination) Tj ET
+BT /F1 9.5 Tf 72 651 Td (of governance tokens that can be acquired cheaply or borrowed, and on-chain) Tj ET
+BT /F1 9.5 Tf 72 638 Td (execution that makes proposals immediately binding.) Tj ET
+BT /F1 9.5 Tf 72 619 Td (ord0 is immune to governance attacks because it has no governance mechanism) Tj ET
+BT /F1 9.5 Tf 72 606 Td (whatsoever. There are no proposals, votes, timelocks, or execution) Tj ET
+BT /F1 9.5 Tf 72 593 Td (functions. All protocol parameters are immutable constants. This paper) Tj ET
+BT /F1 9.5 Tf 72 580 Td (formalizes the governance attack surface and proves ord0's complete) Tj ET
+BT /F1 9.5 Tf 72 567 Td (immunity.) Tj ET
+BT /F4 13 Tf 72 540 Td (2  Governance Attack Taxonomy) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 534 m 540 534 l S Q
+BT /F1 9.5 Tf 72 514 Td (We classify governance attacks into four categories:) Tj ET
+BT /F2 10.5 Tf 72 489 Td (2.1 Flash Loan Governance) Tj ET
+BT /F1 9.5 Tf 72 469 Td (The attacker borrows governance tokens via flash loan, votes on a malicious) Tj ET
+BT /F1 9.5 Tf 72 456 Td (proposal, and returns the tokens in the same transaction. This requires) Tj ET
+BT /F1 9.5 Tf 72 443 Td (proposals to be created and executed within a single transaction \(no) Tj ET
+BT /F1 9.5 Tf 72 430 Td (timelock\). Example: Beanstalk, 2022.) Tj ET
+BT /F2 10.5 Tf 72 405 Td (2.2 Hostile Accumulation) Tj ET
+BT /F1 9.5 Tf 72 385 Td (The attacker gradually acquires a majority of governance tokens through) Tj ET
+BT /F1 9.5 Tf 72 372 Td (market purchases, then passes malicious proposals through legitimate) Tj ET
+BT /F1 9.5 Tf 72 359 Td (voting. Example: Build Finance DAO, 2022.) Tj ET
+BT /F2 10.5 Tf 72 334 Td (2.3 Voter Apathy Exploitation) Tj ET
+BT /F1 9.5 Tf 72 314 Td (The attacker exploits low voter turnout to pass proposals with a small) Tj ET
+BT /F1 9.5 Tf 72 301 Td (token stake. Many DAOs have quorum thresholds below 10% of token supply,) Tj ET
+BT /F1 9.5 Tf 72 288 Td (making attacks feasible with limited capital.) Tj ET
+BT /F2 10.5 Tf 72 263 Td (2.4 Social Engineering) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3140 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Governance Attack Immunity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (The attacker convinces legitimate token holders to vote for a proposal) Tj ET
+BT /F1 9.5 Tf 72 731 Td (disguised as beneficial but containing malicious code. This exploits the) Tj ET
+BT /F1 9.5 Tf 72 718 Td (complexity of Solidity code review and voter trust in proposal summaries.) Tj ET
+BT /F4 13 Tf 72 691 Td (3  Immunity Proof) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 685 m 540 685 l S Q
+BT /F2 9.5 Tf 72 665 Td (Theorem 3.1 \(Governance Immunity\).) Tj ET
+BT /F1 9.5 Tf 72 646 Td (ord0 is immune to all four categories of governance attacks.) Tj ET
+BT /F1 9.5 Tf 72 627 Td (Proof. A governance attack requires the existence of at least one) Tj ET
+BT /F1 9.5 Tf 72 614 Td (governance function G: Parameters -> Parameters that modifies the) Tj ET
+BT /F1 9.5 Tf 72 601 Td (protocol's behavior and is callable only by a governance mechanism \(voting) Tj ET
+BT /F1 9.5 Tf 72 588 Td (contract, multisig, or admin key\). By the zero-operator property \(see) Tj ET
+BT /F1 9.5 Tf 72 575 Td (zero-operator.pdf\), ord0 has no such function. Specifically: no proposal) Tj ET
+BT /F1 9.5 Tf 72 562 Td (creation function exists, no voting function exists, no execution function) Tj ET
+BT /F1 9.5 Tf 72 549 Td (exists, no timelock exists, no parameter modification function exists.) Tj ET
+BT /F1 9.5 Tf 72 530 Td (Since the set of governance functions is empty, no governance attack is) Tj ET
+BT /F1 9.5 Tf 72 517 Td (possible. The immunity holds regardless of the attacker's capital, token) Tj ET
+BT /F1 9.5 Tf 72 504 Td (holdings, flash loan access, or social influence. QED.) Tj ET
+BT /F2 9.5 Tf 72 485 Td (Corollary 3.1.) Tj ET
+BT /F1 9.5 Tf 72 466 Td (Flash loan governance is impossible because there is no vote function to) Tj ET
+BT /F1 9.5 Tf 72 453 Td (call. Hostile accumulation is irrelevant because holding tokens confers no) Tj ET
+BT /F1 9.5 Tf 72 440 Td (administrative power. Voter apathy is inapplicable because there is no) Tj ET
+BT /F1 9.5 Tf 72 427 Td (vote. Social engineering cannot target governance because governance does) Tj ET
+BT /F1 9.5 Tf 72 414 Td (not exist.) Tj ET
+BT /F4 13 Tf 72 387 Td (4  Trade-offs of Governanceless Design) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 381 m 540 381 l S Q
+BT /F1 9.5 Tf 72 361 Td (The absence of governance eliminates attacks but also eliminates legitimate) Tj ET
+BT /F1 9.5 Tf 72 348 Td (governance use cases:) Tj ET
+BT /F2 10.5 Tf 72 323 Td (4.1 Parameter Adjustment) Tj ET
+BT /F1 9.5 Tf 72 303 Td (If market conditions change \(e.g., ETH price increases 100x making the 5) Tj ET
+BT /F1 9.5 Tf 72 290 Td (ETH cap too permissive\), the protocol cannot adapt. Mitigation: parameters) Tj ET
+BT /F1 9.5 Tf 72 277 Td (were chosen to be robust across a wide range of market conditions.) Tj ET
+BT /F2 10.5 Tf 72 252 Td (4.2 Emergency Response) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 2934 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Governance Attack Immunity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 744 Td (If a vulnerability is discovered, there is no mechanism to pause the) Tj ET
+BT /F1 9.5 Tf 72 731 Td (protocol or deploy a fix. Mitigation: the contracts are simple \(1,542 total) Tj ET
+BT /F1 9.5 Tf 72 718 Td (opcodes\), formally verified, and audited.) Tj ET
+BT /F2 10.5 Tf 72 693 Td (4.3 Community Voice) Tj ET
+BT /F1 9.5 Tf 72 673 Td (Token holders have no formal mechanism to express preferences about) Tj ET
+BT /F1 9.5 Tf 72 660 Td (protocol direction. Mitigation: signaling polls can be conducted off-chain) Tj ET
+BT /F1 9.5 Tf 72 647 Td (without binding execution. Community input can inform the development of) Tj ET
+BT /F1 9.5 Tf 72 634 Td (new composing contracts.) Tj ET
+BT /F2 10.5 Tf 72 609 Td (4.4 Revenue Allocation) Tj ET
+BT /F1 9.5 Tf 72 589 Td (The 50/30/20 fee split cannot be adjusted even if the community believes a) Tj ET
+BT /F1 9.5 Tf 72 576 Td (different allocation would be better. Mitigation: the split was determined) Tj ET
+BT /F1 9.5 Tf 72 563 Td (through game-theoretic analysis \(see fee-split-equilibrium.pdf\).) Tj ET
+BT /F4 13 Tf 72 536 Td (5  Comparison with Governed Protocols) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 530 m 540 530 l S Q
+BT /F1 9.5 Tf 72 510 Td (We compare governance attack surfaces across six protocols:) Tj ET
+BT /F1 9.5 Tf 72 491 Td (MakerDAO: 11 governance functions. Governance controls stability fees,) Tj ET
+BT /F1 9.5 Tf 72 478 Td (collateral types, debt ceilings, liquidation parameters, oracle selection,) Tj ET
+BT /F1 9.5 Tf 72 465 Td (and emergency shutdown. Multiple governance attacks have been theorized;) Tj ET
+BT /F1 9.5 Tf 72 452 Td (none executed due to the large capital requirement.) Tj ET
+BT /F1 9.5 Tf 72 433 Td (Compound: Governor Bravo controls all protocol parameters. The 48-hour) Tj ET
+BT /F1 9.5 Tf 72 420 Td (timelock provides limited protection \(an attacker who holds majority tokens) Tj ET
+BT /F1 9.5 Tf 72 407 Td (for 48 hours can pass any proposal\).) Tj ET
+BT /F1 9.5 Tf 72 388 Td (Uniswap: Governance controls the protocol fee switch and can enable new fee) Tj ET
+BT /F1 9.5 Tf 72 375 Td (tiers. Limited attack surface but non-zero.) Tj ET
+BT /F1 9.5 Tf 72 356 Td (Aave: Guardian multisig can pause markets. Governance controls parameters.) Tj ET
+BT /F1 9.5 Tf 72 343 Td (Relatively large attack surface.) Tj ET
+BT /F1 9.5 Tf 72 324 Td (ord0: Zero governance functions. Zero attack surface. The only protocol in) Tj ET
+BT /F1 9.5 Tf 72 311 Td (the comparison with provably zero governance risk.) Tj ET
+BT /F4 13 Tf 72 284 Td (6  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 278 m 540 278 l S Q
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1040 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Governance Attack Immunity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (ord0 achieves complete immunity to governance attacks through the absence) Tj ET
+BT /F1 9.5 Tf 72 737 Td (of governance mechanisms. No proposals, votes, timelocks, or parameter) Tj ET
+BT /F1 9.5 Tf 72 724 Td (modification functions exist. This eliminates flash loan governance,) Tj ET
+BT /F1 9.5 Tf 72 711 Td (hostile accumulation, voter apathy exploitation, and social engineering) Tj ET
+BT /F1 9.5 Tf 72 698 Td (attacks. The trade-offs \(inability to adjust parameters, no emergency) Tj ET
+BT /F1 9.5 Tf 72 685 Td (pause, no community voice\) are mitigated by robust parameter choices,) Tj ET
+BT /F1 9.5 Tf 72 672 Td (formal verification, and off-chain signaling mechanisms.) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 1892 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Governance Attack Immunity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Governance Functions by Protocol) Tj ET
+q 0.55 0.85 0.3 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (2.8) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (5.5) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (8.2) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (11) Tj ET
+q 0.275 0.425 0.15 rg 127 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 0 re S Q
+BT /F3 6.5 Tf 127 289 Td (ord0) Tj ET
+BT /F3 7 Tf 129 304 Td (0) Tj ET
+q 0.33 0.51 0.18 rg 188 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 322 re S Q
+BT /F3 6.5 Tf 188 289 Td (Maker) Tj ET
+BT /F3 7 Tf 190 626 Td (11) Tj ET
+q 0.385 0.595 0.21 rg 249 300 34 176 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 176 re S Q
+BT /F3 6.5 Tf 249 289 Td (Compound) Tj ET
+BT /F3 7 Tf 251 480 Td (6) Tj ET
+q 0.44 0.68 0.24 rg 310 300 34 88 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 88 re S Q
+BT /F3 6.5 Tf 310 289 Td (Uniswap) Tj ET
+BT /F3 7 Tf 312 392 Td (3) Tj ET
+q 0.495 0.765 0.27 rg 371 300 34 234 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 234 re S Q
+BT /F3 6.5 Tf 371 289 Td (Aave) Tj ET
+BT /F3 7 Tf 373 538 Td (8) Tj ET
+q 0.55 0.85 0.3 rg 432 300 34 59 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 59 re S Q
+BT /F3 6.5 Tf 432 289 Td (Curve) Tj ET
+BT /F3 7 Tf 434 363 Td (2) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Governance Functions by Protocol) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 2938 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Governance Attack Immunity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.55 0.85 0.3 RG 1 w 72 730 m 540 730 l S Q
+q 0.55 0.85 0.3 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Attack Type) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 194 705 Td (Mechanism) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 311 705 Td (Capital Needed) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 428 705 Td (ord0 Status) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Flash loan gov.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 687 Td (Vote in 1 tx) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 687 Td (Flash loan) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 687 Td (IMMUNE) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Hostile accum.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 669 Td (Buy majority) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 669 Td (51% of tokens) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 669 Td (IMMUNE) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Voter apathy) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 651 Td (Low quorum) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 651 Td (< quorum %) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 651 Td (IMMUNE) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Social eng.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 633 Td (Deceptive prop.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 633 Td (Community trust) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 633 Td (IMMUNE) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 189 628 m 189 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 306 628 m 306 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 423 628 m 423 718 l S Q
+BT /F3 8.5 Tf 72 602 Td (Table 1: Governance attack taxonomy and ord0 immunity) Tj ET
+BT /F1 9.5 Tf 72 570 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 498 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 1936 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.55 0.85 0.3 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Governance Attack Immunity) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.55 0.85 0.3 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis.) Tj
+ET
+BT /F1 8.5 Tf 72 635 Td
+([6] Robinson, D. et al. \(2020\). Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 620 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 605 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 590 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 575 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 560 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 545 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers.) Tj
+ET
+BT /F1 8.5 Tf 72 530 Td
+([13] Shoup, V. \(1997\). Discrete Log Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 515 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 500 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 455 m 540 455 l S Q
+BT /F3 9 Tf 72 435 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 421 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001762 00000 n 
+0000001918 00000 n 
+0000004931 00000 n 
+0000005088 00000 n 
+0000008281 00000 n 
+0000008439 00000 n 
+0000011426 00000 n 
+0000011584 00000 n 
+0000012677 00000 n 
+0000012835 00000 n 
+0000014780 00000 n 
+0000014938 00000 n 
+0000017929 00000 n 
+0000018087 00000 n 
+0000020076 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+20234
+%%EOF

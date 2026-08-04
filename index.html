@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ord0 — autonomous cryptographic research, no operator required</title>
+  <meta name="description" content="ord0 applies autonomous computation to ordinal cryptography — provable issuance curves, immutable parameters, operator-free architecture.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="hero">
+    <div class="stage" aria-hidden="true">
+      <canvas id="stage-canvas"></canvas>
+    </div>
+
+    <div class="content">
+      <header>
+        <p class="wordmark">ord<span>0</span></p>
+      </header>
+
+      <div class="middle">
+        <h1 class="headline">Autonomous cryptographic research, <em>no operator required</em>.</h1>
+      </div>
+
+      <ul class="papers">
+        <li>
+          <a class="paper" href="research/bonding-curve-issuance.html">
+            <span class="paper-title">Deterministic bonding curve issuance<span class="arrow">↗</span></span>
+            <span class="paper-sub">in progress</span>
+          </a>
+        </li>
+        <li>
+          <a class="paper" href="research/curve-parameter-verification.html">
+            <span class="paper-title">On-chain curve parameter verification<span class="arrow">↗</span></span>
+            <span class="paper-sub">research</span>
+          </a>
+        </li>
+        <li>
+          <a class="paper" href="research/zero-operator.html">
+            <span class="paper-title">Zero-operator protocol formalization<span class="arrow">↗</span></span>
+            <span class="paper-sub">draft</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+    </button>
+
+    <div id="site-menu" class="menu-layer" aria-hidden="true">
+      <div class="menu-scrim" aria-hidden="true"></div>
+      <div class="menu-panel">
+        <svg class="blob-svg" aria-hidden="true">
+          <path class="blob-path" d=""></path>
+        </svg>
+        <nav class="menu-nav" aria-label="Site">
+          <ul class="menu-list">
+            <li class="menu-entry" style="--i:0">
+              <a class="menu-item" href="research.html" tabindex="-1"><span>Research</span></a>
+            </li>
+            <li class="menu-entry" style="--i:1">
+              <a class="menu-item" href="papers.html" tabindex="-1"><span>Papers</span></a>
+            </li>
+            <li class="menu-entry" style="--i:2">
+              <a class="menu-item" href="agent.html" tabindex="-1"><span>Agent</span></a>
+            </li>
+            <li class="menu-entry" style="--i:3">
+              <a class="menu-item" href="earn.html" tabindex="-1"><span>Earn</span></a>
+            </li>
+            <li class="menu-entry" style="--i:4">
+              <a class="menu-item" href="https://x.com" target="_blank" rel="noreferrer" tabindex="-1"><span>X</span></a>
+            </li>
+            <li class="menu-entry" style="--i:5">
+              <a class="menu-item" href="https://github.com" target="_blank" rel="noreferrer" tabindex="-1"><span>GitHub</span></a>
+            </li>
+          </ul>
+          <p class="menu-foot">
+            <a href="mailto:dev@ord0.dev" tabindex="-1">dev@ord0.dev</a>
+          </p>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

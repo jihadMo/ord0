@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ord0 — whitepaper</title>
+  <meta name="description" content="ord0 whitepaper. ordinal issuance on robinhood chain.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --fg: #fafafa;
+      --muted: #71717a;
+      --accent: #34d399;
+      --border: rgba(52, 211, 153, 0.15);
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--fg);
+      background: var(--bg);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    .page {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: linear-gradient(to bottom, var(--bg), transparent);
+      font-size: 0.85rem;
+    }
+    header a { color: var(--fg); }
+    header a:hover { color: var(--accent); text-decoration: none; }
+    header nav { display: flex; gap: 2rem; }
+    header nav a { color: var(--muted); }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+      color: var(--fg);
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+    }
+    h2::before {
+      content: "§ ";
+      opacity: 0.5;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .formula {
+      display: block;
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.3);
+      font-size: 0.8rem;
+      color: var(--fg);
+      line-height: 1.9;
+      overflow-x: auto;
+    }
+
+    .contracts {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 2.2;
+    }
+    .contracts span {
+      color: var(--fg);
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/">ord0</a>
+    <nav>
+      <a href="/whitepaper" style="color: var(--accent);">whitepaper</a>
+      <a href="https://app.uniswap.org" target="_blank" rel="noopener">uniswap</a>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <h1>ord0</h1>
+
+    <p>every ordered set begins at zero. the first ordinal is the empty set. from nothing, structure emerges — not by decree, but by definition. ord0 is that definition, deployed as code on robinhood chain.</p>
+
+    <p>ord0 is an erc-20. lowercase name, lowercase symbol, eighteen decimals. it is an asset. there is no roadmap, no v2, no migration. the contract that exists is the contract.</p>
+
+    <h2>ordinality</h2>
+
+    <p>an ordinal number is a position in a well-ordered set. the first ordinal, 0, is the empty set ∅. the second, 1, is {∅}. every successor contains all predecessors. order is not imposed — it is constructed, each element building on what came before.</p>
+
+    <p>ord0 applies this principle to issuance. each mint is an ordinal: it occupies a unique position on the curve, inherits the cost of all prior mints, and cannot be reordered. the supply is a well-ordered set. the contract enforces the ordering. no party can rearrange it.</p>
+
+    <h2>issuance</h2>
+
+    <p>the contract is the issuer. there is no team treasury, no premine, no foundation allocation, no insider round. the curve is the schedule; the smart contract enforces it.</p>
+
+    <p>mint deposits ether into the curve's reserve pool. burn redeems against that pool. the pool grows monotonically when net mints exceed net burns. holders' exits are backed by it. no party can withdraw from it.</p>
+
+    <h2>the reserve is the proof</h2>
+
+    <p>every mint moves ether from the buyer's wallet into the contract. the reserve only moves out via burns priced by the inverse curve. there is no admin key, no emergency function, no upgrade path. ether deposited at mint time is ether available at burn time, less protocol fees that accumulate alongside it.</p>
+
+    <p>there is no token without a corresponding ether deposit on-chain. the reserve is the proof. the ordering is the guarantee.</p>
+
+    <h2>curve math</h2>
+
+    <p>issuance happens through one contract, a uniswap v4 hook on robinhood chain, set as the only minter at deployment and locked there.</p>
+
+    <div class="formula">
+      minted supply at cumulative ether e:<br>
+      &nbsp;&nbsp;q(e) = K · (1 − e<sup>−e/S</sup>)&nbsp;&nbsp;&nbsp;&nbsp;K = 21,000,000&nbsp;&nbsp;&nbsp;S = 500 ether<br><br>
+      price per token at position e:<br>
+      &nbsp;&nbsp;p(e) = (S / K) · e<sup>e/S</sup><br><br>
+      ether owed for burning amount b from current supply q:<br>
+      &nbsp;&nbsp;Δe(q, b) = S · ln((K − q + b) / (K − q))
+    </div>
+
+    <p>a 0.3% protocol fee is taken on each side of every mint and every burn. it stays in the hook permanently. it cannot be withdrawn, governed, voted on, or redirected. it is not a treasury. it is a counterweight that prevents the curve from being gamed, and prevents anyone — including us — from extracting value from it.</p>
+
+    <h2>constraints</h2>
+
+    <p>three constraints keep the curve hard to game. a single mint is capped at 5 ether. burning in the same block as your last mint reverts, making flash-loan arbitrage uneconomic. and for the first hundred blocks after deployment, every mint receives a random multiplier between 0.9 and 1.1 — a tax on bots tuned for the exact deployment block.</p>
+
+    <h2>deprecation</h2>
+
+    <p>mint price grows exponentially. each new mint costs more ether than the last. eventually the marginal cost exceeds the market price and minting halts on its own. burns continue to redeem against the reserve.</p>
+
+    <p>the curve is asymptotic; reachable supply is bounded around 20.5 million ord0. anything past ~2,302 cumulative ether is theoretical. the curve transitions from active issuance to dormancy. the reserve persists.</p>
+
+    <h2>why robinhood chain</h2>
+
+    <p>robinhood democratized access to markets. robinhood chain extends that principle to settlement. ord0 does not choose a chain for its narrative — it chooses it for its thesis: mathematical issuance should be available to everyone, not gated by gas wars on congested networks.</p>
+
+    <p>the curve does not care who mints. it prices the next ordinal the same way for a whale and for a first-time buyer. the ordering is the only hierarchy. position, not privilege.</p>
+
+    <h2>no operator</h2>
+
+    <p>we did not pre-mint. we hold no allocation, no admin role, no pause function, no upgrade path. there is nothing to extract from the hook other than by burning ord0 back through the inverse curve like anybody else.</p>
+
+    <p>if everyone who built this disappeared tonight, the contract would run tomorrow against the same rules and the same prices. that is what we mean by "no operator." that is the only feature.</p>
+
+    <div class="contracts">
+      token: <span>tbd</span><br>
+      hook: <span>tbd</span><br>
+      manager: <span>robinhood chain PoolManager</span><br>
+      genesis block: <span>tbd</span><br><br>
+      trade at ord0.org. read it on-chain.
+    </div>
+
+    <footer>
+      ord0 has no socials. no twitter, no telegram, no discord.<br>
+      anyone claiming to represent ord0 is impersonating it.
+    </footer>
+
+  </main>
+
+</body>
+</html>

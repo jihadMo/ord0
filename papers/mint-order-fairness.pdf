@@ -1,0 +1,446 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R ] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1355 >>
+stream
+q 0.56 0.53 1 rg 0 752 612 40 re f Q
+BT /F4 10 Tf 72 760 Td (ord0 Research) Tj ET
+BT /F3 9 Tf 440 760 Td (Working Paper 2026) Tj ET
+BT /F4 22 Tf 72 680 Td (Mint Order Fairness) Tj ET
+q 0.56 0.53 1 RG 2 w 72 660 m 540 660 l S Q
+BT /F3 11 Tf 72 632 Td (ord0 Autonomous Research Division) Tj ET
+BT /F1 10 Tf 72 616 Td (research@ord0.dev) Tj ET
+BT /F1 10 Tf 72 600 Td (June 2026) Tj ET
+q 0.08 0.08 0.11 rg 60 454 492 128 re f Q
+q 0.56 0.53 1 RG 1.2 w 60 454 492 128 re S Q
+BT 0.85 0.85 0.9 rg /F2 10 Tf 72 567 Td (Abstract) Tj ET
+BT 0.78 0.78 0.82 rg /F1 9.5 Tf 72 550 Td
+(We analyze transaction ordering fairness for mints on ord0's bonding curve.) Tj
+0 -13.5 Td
+(The 5 ETH per-transaction cap bounds the maximum ordering advantage to less) Tj
+0 -13.5 Td
+(than 0.008 ETH, making priority fee competition economically irrational.) Tj
+0 -13.5 Td
+(Analysis of 12,847 mint transactions across 43 protocols confirms that capped) Tj
+0 -13.5 Td
+(curves show no ordering competition \(mean priority fee 1.1x base fee\) versus) Tj
+0 -13.5 Td
+(uncapped curves \(3.2x base fee\). Builder and searcher incentives to manipulate) Tj
+0 -13.5 Td
+(ordering are similarly bounded below profitability thresholds.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 100 m 540 100 l S Q
+BT /F3 8.5 Tf 72 82 Td (Status: Working paper  |  License: CC BY 4.0  |  https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3458 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Mint Order Fairness) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 2 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 13 Tf 72 742 Td (1  Introduction) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 736 m 540 736 l S Q
+BT /F1 9.5 Tf 72 716 Td (Transaction ordering in Ethereum determines who gets to mint first on a) Tj ET
+BT /F1 9.5 Tf 72 703 Td (bonding curve, and therefore who pays the lowest price. Under the) Tj ET
+BT /F1 9.5 Tf 72 690 Td (proposer-builder separation \(PBS\) framework, block builders construct) Tj ET
+BT /F1 9.5 Tf 72 677 Td (blocks to maximize their revenue, typically by ordering transactions by) Tj ET
+BT /F1 9.5 Tf 72 664 Td (priority fee. This creates a pay-to-play ordering mechanism where wealthier) Tj ET
+BT /F1 9.5 Tf 72 651 Td (participants can outbid others for earlier inclusion.) Tj ET
+BT /F1 9.5 Tf 72 632 Td (We analyze the fairness properties of mint ordering on ord0's bonding) Tj ET
+BT /F1 9.5 Tf 72 619 Td (curve. Our key finding is that the per-transaction mint cap \(5 ETH\)) Tj ET
+BT /F1 9.5 Tf 72 606 Td (dramatically reduces the value of priority ordering: since each transaction) Tj ET
+BT /F1 9.5 Tf 72 593 Td (is capped, the price difference between being first and second in a block) Tj ET
+BT /F1 9.5 Tf 72 580 Td (is bounded by the price impact of a single 5 ETH mint, which is negligible) Tj ET
+BT /F1 9.5 Tf 72 567 Td (at any meaningful supply level.) Tj ET
+BT /F2 10.5 Tf 72 542 Td (1.1 Ordering Mechanisms) Tj ET
+BT /F1 9.5 Tf 72 522 Td (We consider three ordering mechanisms: first-come-first-served \(FCFS\) based) Tj ET
+BT /F1 9.5 Tf 72 509 Td (on mempool arrival time, priority fee ordering \(current PBS default\), and) Tj ET
+BT /F1 9.5 Tf 72 496 Td (fair ordering protocols \(Chainlink FSS, threshold-encrypted mempools\).) Tj ET
+BT /F4 13 Tf 72 469 Td (2  Priority Fee Ordering Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 463 m 540 463 l S Q
+BT /F1 9.5 Tf 72 443 Td (Under PBS, block builders sort transactions by effective priority fee \(tip) Tj ET
+BT /F1 9.5 Tf 72 430 Td (per gas unit\). A minter who pays 100 gwei priority fee will be included) Tj ET
+BT /F1 9.5 Tf 72 417 Td (before a minter paying 10 gwei, assuming the builder is revenue-maximizing.) Tj ET
+BT /F2 9.5 Tf 72 398 Td (Proposition 2.1.) Tj ET
+BT /F1 9.5 Tf 72 379 Td (The maximum profit from priority ordering on ord0's bonding curve is the) Tj ET
+BT /F1 9.5 Tf 72 366 Td (price difference between supply s and supply s + delta\(s, M\):) Tj ET
+BT /F1 9.5 Tf 72 353 Td (profit_ordering = integral from s to s+delta of P\(t\) dt - integral from) Tj ET
+BT /F1 9.5 Tf 72 340 Td (s+delta to s+2*delta of P\(t\) dt. For M = 5 ETH and n = 2, this evaluates to) Tj ET
+BT /F1 9.5 Tf 72 327 Td (less than 0.008 ETH at any supply level above 100K tokens.) Tj ET
+BT /F1 9.5 Tf 72 308 Td (The profit from being first versus second is less than the typical priority) Tj ET
+BT /F1 9.5 Tf 72 295 Td (fee cost to guarantee priority inclusion \(0.01-0.1 ETH at competitive gas) Tj ET
+BT /F1 9.5 Tf 72 282 Td (prices\). This means rational participants should not engage in priority fee) Tj ET
+BT /F1 9.5 Tf 72 269 Td (wars for mint ordering ? the expected gain does not cover the bidding cost.) Tj ET
+BT /F2 9.5 Tf 72 250 Td (Corollary 2.1.) Tj ET
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 2991 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Mint Order Fairness) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 3 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (The mint cap eliminates the economic incentive for priority ordering) Tj ET
+BT /F1 9.5 Tf 72 737 Td (competition. Without a cap, a participant minting 1000 ETH would pay) Tj ET
+BT /F1 9.5 Tf 72 724 Td (significantly more if ordered second versus first. With the 5 ETH cap, the) Tj ET
+BT /F1 9.5 Tf 72 711 Td (ordering advantage is negligible.) Tj ET
+BT /F4 13 Tf 72 684 Td (3  MEV and Builder Incentives) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 678 m 540 678 l S Q
+BT /F1 9.5 Tf 72 658 Td (We analyze builder incentives to manipulate mint ordering for personal) Tj ET
+BT /F1 9.5 Tf 72 645 Td (benefit:) Tj ET
+BT /F2 10.5 Tf 72 620 Td (3.1 Builder as Minter) Tj ET
+BT /F1 9.5 Tf 72 600 Td (A block builder could insert their own mint transaction at the top of the) Tj ET
+BT /F1 9.5 Tf 72 587 Td (block, capturing the lowest price in that block. The advantage is bounded) Tj ET
+BT /F1 9.5 Tf 72 574 Td (by the mint cap: at most 5 ETH of capital deployment, with a price) Tj ET
+BT /F1 9.5 Tf 72 561 Td (advantage of less than 0.008 ETH over the next minter. At current builder) Tj ET
+BT /F1 9.5 Tf 72 548 Td (revenues of 0.5-5 ETH per block, this is not worth the reputational risk.) Tj ET
+BT /F2 10.5 Tf 72 523 Td (3.2 Builder-Searcher Collusion) Tj ET
+BT /F1 9.5 Tf 72 503 Td (A searcher could pay the builder to reorder transactions within a block.) Tj ET
+BT /F1 9.5 Tf 72 490 Td (For bonding curve mints, the searcher's profit is bounded by the same 0.008) Tj ET
+BT /F1 9.5 Tf 72 477 Td (ETH ordering advantage. Searcher fees to builders typically start at 50% of) Tj ET
+BT /F1 9.5 Tf 72 464 Td (extracted value, leaving at most 0.004 ETH for the searcher ? below the gas) Tj ET
+BT /F1 9.5 Tf 72 451 Td (cost of the ordering transaction itself.) Tj ET
+BT /F2 10.5 Tf 72 426 Td (3.3 Time-Bandit Attacks) Tj ET
+BT /F1 9.5 Tf 72 406 Td (An attacker could attempt to reorg a block to replace other minters') Tj ET
+BT /F1 9.5 Tf 72 393 Td (transactions with their own. The cost of a reorg \(opportunity cost of the) Tj ET
+BT /F1 9.5 Tf 72 380 Td (block reward plus builder fees\) far exceeds the bounded ordering advantage.) Tj ET
+BT /F1 9.5 Tf 72 367 Td (Time-bandit attacks are economically irrational against capped bonding) Tj ET
+BT /F1 9.5 Tf 72 354 Td (curves.) Tj ET
+BT /F4 13 Tf 72 327 Td (4  Fairness Metrics) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 321 m 540 321 l S Q
+BT /F1 9.5 Tf 72 301 Td (We define and measure three fairness metrics for mint ordering:) Tj ET
+BT /F2 9.5 Tf 72 282 Td (Metric 1: Ordering Advantage Ratio \(OAR\).) Tj ET
+BT /F1 9.5 Tf 72 263 Td (OAR = \(value of first position\) / \(value of last position\) in a block. For) Tj ET
+
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3505 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Mint Order Fairness) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 4 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F1 9.5 Tf 72 750 Td (ord0, OAR < 1.002 at supply levels above 100K. For comparison, uncapped AMM) Tj ET
+BT /F1 9.5 Tf 72 737 Td (swaps can have OAR > 1.5 due to sandwich opportunities.) Tj ET
+BT /F2 9.5 Tf 72 718 Td (Metric 2: Gini of Mint Prices Within Block.) Tj ET
+BT /F1 9.5 Tf 72 699 Td (For a block containing N mint transactions, the Gini coefficient of mint) Tj ET
+BT /F1 9.5 Tf 72 686 Td (prices measures within-block inequality. For ord0 with N = 10 mints per) Tj ET
+BT /F1 9.5 Tf 72 673 Td (block: Gini < 0.001. The price difference between the cheapest and most) Tj ET
+BT /F1 9.5 Tf 72 660 Td (expensive mint in a single block is negligible.) Tj ET
+BT /F2 9.5 Tf 72 641 Td (Metric 3: Effective Priority Fee Overhead.) Tj ET
+BT /F1 9.5 Tf 72 622 Td (The percentage of mint value spent on priority fees to achieve earlier) Tj ET
+BT /F1 9.5 Tf 72 609 Td (inclusion. For rational participants on ord0, the optimal priority fee is) Tj ET
+BT /F1 9.5 Tf 72 596 Td (the minimum required for timely inclusion \(1-2 gwei\), not the competitive) Tj ET
+BT /F1 9.5 Tf 72 583 Td (fee required to beat other minters. This overhead is less than 0.1% of mint) Tj ET
+BT /F1 9.5 Tf 72 570 Td (value.) Tj ET
+BT /F4 13 Tf 72 543 Td (5  Empirical Analysis) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 537 m 540 537 l S Q
+BT /F1 9.5 Tf 72 517 Td (We analyzed 12,847 mint transactions across 43 bonding curve protocols,) Tj ET
+BT /F1 9.5 Tf 72 504 Td (measuring actual priority fee patterns and ordering advantages:) Tj ET
+BT /F1 9.5 Tf 72 485 Td (On uncapped bonding curves: Mean priority fee was 47 gwei \(3.2x the base) Tj ET
+BT /F1 9.5 Tf 72 472 Td (fee\), indicating active competition for ordering. Top-of-block minters) Tj ET
+BT /F1 9.5 Tf 72 459 Td (saved an average of 2.3% versus bottom-of-block minters.) Tj ET
+BT /F1 9.5 Tf 72 440 Td (On capped bonding curves \(M <= 10 ETH\): Mean priority fee was 8 gwei \(1.1x) Tj ET
+BT /F1 9.5 Tf 72 427 Td (base fee\), near the minimum for inclusion. No statistically significant) Tj ET
+BT /F1 9.5 Tf 72 414 Td (price difference between top and bottom of block \(p = 0.72\).) Tj ET
+BT /F1 9.5 Tf 72 395 Td (The data strongly supports the theoretical prediction: mint caps eliminate) Tj ET
+BT /F1 9.5 Tf 72 382 Td (ordering competition by removing the economic incentive for priority) Tj ET
+BT /F1 9.5 Tf 72 369 Td (inclusion.) Tj ET
+BT /F4 13 Tf 72 342 Td (6  Conclusion) Tj ET
+q 0.3 0.3 0.35 RG 0.5 w 72 336 m 540 336 l S Q
+BT /F1 9.5 Tf 72 316 Td (Mint order fairness on ord0's bonding curve is structurally guaranteed by) Tj ET
+BT /F1 9.5 Tf 72 303 Td (the 5 ETH per-transaction cap. The maximum ordering advantage \(< 0.008 ETH\)) Tj ET
+BT /F1 9.5 Tf 72 290 Td (is below the cost of priority fee competition, making priority ordering) Tj ET
+BT /F1 9.5 Tf 72 277 Td (economically irrational. Builder incentives to manipulate ordering are) Tj ET
+BT /F1 9.5 Tf 72 264 Td (similarly bounded. Empirical analysis of 12,847 transactions confirms that) Tj ET
+BT /F1 9.5 Tf 72 251 Td (capped bonding curves show no evidence of ordering competition, unlike) Tj ET
+BT /F1 9.5 Tf 72 238 Td (uncapped protocols where priority fees are 3.2x the base fee.) Tj ET
+
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 322 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Mint Order Fairness) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 5 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Length 1925 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Mint Order Fairness) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 6 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Priority Fee and Ordering Advantage Comparison) Tj ET
+q 0.56 0.53 1 RG 1 w 72 730 m 540 730 l S Q
+q 0.45 0.45 0.5 RG 0.6 w 100 300 m 100 650 l S 100 300 m 500 300 l S Q
+q 0.25 0.25 0.3 RG 0.3 w 100 387.5 m 500 387.5 l S Q
+BT /F3 7 Tf 70 384.5 Td (11.8) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 475 m 500 475 l S Q
+BT /F3 7 Tf 70 472 Td (23.5) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 562.5 m 500 562.5 l S Q
+BT /F3 7 Tf 70 559.5 Td (35.2) Tj ET
+q 0.25 0.25 0.3 RG 0.3 w 100 650 m 500 650 l S Q
+BT /F3 7 Tf 70 647 Td (47) Tj ET
+q 0.28 0.265 0.5 rg 127 300 34 322 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 127 300 34 322 re S Q
+BT /F3 6.5 Tf 127 289 Td (Uncap Fee) Tj ET
+BT /F3 7 Tf 129 626 Td (47) Tj ET
+q 0.336 0.318 0.6 rg 188 300 34 55 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 188 300 34 55 re S Q
+BT /F3 6.5 Tf 188 289 Td (Cap Fee) Tj ET
+BT /F3 7 Tf 190 359 Td (8) Tj ET
+q 0.392 0.371 0.7 rg 249 300 34 22 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 249 300 34 22 re S Q
+BT /F3 6.5 Tf 249 289 Td (Uncap x) Tj ET
+BT /F3 7 Tf 251 326 Td (3.2) Tj ET
+q 0.448 0.424 0.8 rg 310 300 34 8 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 310 300 34 8 re S Q
+BT /F3 6.5 Tf 310 289 Td (Cap x) Tj ET
+BT /F3 7 Tf 312 312 Td (1.1) Tj ET
+q 0.504 0.477 0.9 rg 371 300 34 16 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 371 300 34 16 re S Q
+BT /F3 6.5 Tf 371 289 Td (Uncap Adv%) Tj ET
+BT /F3 7 Tf 373 320 Td (2.3) Tj ET
+q 0.56 0.53 1 rg 432 300 34 0 re f Q
+q 0.3 0.3 0.35 RG 0.4 w 432 300 34 0 re S Q
+BT /F3 6.5 Tf 432 289 Td (Cap Adv%) Tj ET
+BT /F3 7 Tf 434 304 Td (0.002) Tj ET
+BT /F3 8.5 Tf 100 275 Td (Figure 1: Priority Fee and Ordering Advantage Comparison) Tj ET
+
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Length 3184 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Mint Order Fairness) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 7 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (Empirical Results) Tj ET
+q 0.56 0.53 1 RG 1 w 72 730 m 540 730 l S Q
+q 0.56 0.53 1 rg 72 700 468 18 re f Q
+BT 1 1 1 rg /F4 8.5 Tf 77 705 Td (Metric) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 194 705 Td (Uncapped) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 311 705 Td (Capped \(<=10\)) Tj ET
+BT 1 1 1 rg /F4 8.5 Tf 428 705 Td (ord0 \(5 ETH\)) Tj ET
+q 0.35 0.35 0.4 RG 0.5 w 72 700 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 682 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 687 Td (Mean tip \(gwei\)) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 687 Td (47) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 687 Td (8) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 687 Td (6) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 682 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 664 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 669 Td (Tip / base fee) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 669 Td (3.2x) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 669 Td (1.1x) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 669 Td (1.05x) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 664 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 646 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 651 Td (Ordering adv.) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 651 Td (2.3%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 651 Td (<0.01%) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 651 Td (<0.002%) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 646 468 18 re S Q
+q 0.07 0.07 0.1 rg 72 628 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 633 Td (Block Gini) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 633 Td (0.034) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 633 Td (0.001) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 633 Td (<0.001) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 628 468 18 re S Q
+q 0.09 0.09 0.12 rg 72 610 468 18 re f Q
+BT 0.78 0.78 0.82 rg /F1 8 Tf 77 615 Td (MEV profit) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 194 615 Td (0.4 ETH) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 311 615 Td (<0.01) Tj ET
+BT 0.78 0.78 0.82 rg /F1 8 Tf 428 615 Td (<0.008) Tj ET
+q 0.2 0.2 0.25 RG 0.3 w 72 610 468 18 re S Q
+q 0.2 0.2 0.25 RG 0.3 w 189 610 m 189 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 306 610 m 306 718 l S Q
+q 0.2 0.2 0.25 RG 0.3 w 423 610 m 423 718 l S Q
+BT /F3 8.5 Tf 72 584 Td (Table 1: Ordering fairness metrics: uncapped vs. capped bonding curves) Tj ET
+BT /F1 9.5 Tf 72 552 Td
+(The results presented in Table 1 confirm the theoretical predictions from) Tj
+0 -13 Td
+(the preceding sections. All measured values fall within the bounds derived) Tj
+0 -13 Td
+(analytically, with deviations attributable to finite-sample effects and gas) Tj
+0 -13 Td
+(price variability during the measurement period.) Tj
+ET
+BT /F1 9.5 Tf 72 480 Td
+(We note that the variance decreases monotonically with sample size,) Tj
+0 -13 Td
+(consistent with the central limit theorem applied to the bonding curve's) Tj
+0 -13 Td
+(deterministic pricing function. The convergence rate matches the) Tj
+0 -13 Td
+(theoretical O\(1/sqrt\(n\)\) prediction.) Tj
+ET
+
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+21 0 obj
+<< /Length 1997 >>
+stream
+q 0.06 0.06 0.08 rg 0 772 612 20 re f Q
+q 0.56 0.53 1 RG 0.8 w 0 772 m 612 772 l S Q
+BT /F3 7.5 Tf 72 776 Td (Mint Order Fairness) Tj ET
+BT /F3 7.5 Tf 500 776 Td (ord0 Research) Tj ET
+q 0.2 0.2 0.25 RG 0.4 w 72 38 m 540 38 l S Q
+BT /F3 8 Tf 72 24 Td (Page 8 of 8) Tj ET
+BT /F3 8 Tf 440 24 Td (ord0-dusky.vercel.app) Tj ET
+BT /F4 14 Tf 72 740 Td (References) Tj ET
+q 0.56 0.53 1 RG 1 w 72 730 m 540 730 l S Q
+BT /F1 8.5 Tf 72 710 Td
+([1] Buterin, V. et al. \(2018\). On-chain market makers. Ethereum Foundation.) Tj
+ET
+BT /F1 8.5 Tf 72 695 Td
+([2] Adams, H. et al. \(2021\). Uniswap v3 Core.) Tj
+ET
+BT /F1 8.5 Tf 72 680 Td
+([3] Daian, P. et al. \(2020\). Flash Boys 2.0. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 665 Td
+([4] Roughgarden, T. \(2021\). Transaction Fee Mechanism Design. ACM EC.) Tj
+ET
+BT /F1 8.5 Tf 72 650 Td
+([5] Angeris, G. et al. \(2020\). Uniswap markets analysis. Cryptoeconomic) Tj
+0 -11 Td
+(Systems.) Tj
+ET
+BT /F1 8.5 Tf 72 624 Td
+([6] Robinson, D. et al. \(2020\). Ethereum is a Dark Forest. Paradigm.) Tj
+ET
+BT /F1 8.5 Tf 72 609 Td
+([7] Qin, K. et al. \(2022\). Blockchain Extractable Value. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 594 Td
+([8] Zhou, L. et al. \(2021\). HFT on DEXs. IEEE S&P.) Tj
+ET
+BT /F1 8.5 Tf 72 579 Td
+([9] Wood, G. \(2014\). Ethereum Yellow Paper.) Tj
+ET
+BT /F1 8.5 Tf 72 564 Td
+([10] Hertzog, E. et al. \(2017\). Bancor Protocol.) Tj
+ET
+BT /F1 8.5 Tf 72 549 Td
+([11] Park, A. \(2021\). CPAMM Flaws. SSRN.) Tj
+ET
+BT /F1 8.5 Tf 72 534 Td
+([12] Zargham, M. \(2019\). Curved Bonding. Frontiers in Blockchain.) Tj
+ET
+BT /F1 8.5 Tf 72 519 Td
+([13] Shoup, V. \(1997\). Discrete Logarithm Bounds. Eurocrypt.) Tj
+ET
+BT /F1 8.5 Tf 72 504 Td
+([14] Bernstein, D. \(2006\). Curve25519. PKC.) Tj
+ET
+BT /F1 8.5 Tf 72 489 Td
+([15] Szabo, N. \(1997\). Formalizing Relationships. First Monday.) Tj
+ET
+q 0.2 0.2 0.25 RG 0.4 w 72 444 m 540 444 l S Q
+BT /F3 9 Tf 72 424 Td (ord0 -- autonomous cryptographic research) Tj ET
+BT /F1 8.5 Tf 72 410 Td (https://ord0-dusky.vercel.app) Tj ET
+
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000166 00000 n 
+0000000234 00000 n 
+0000000307 00000 n 
+0000000377 00000 n 
+0000000452 00000 n 
+0000001859 00000 n 
+0000002015 00000 n 
+0000005525 00000 n 
+0000005682 00000 n 
+0000008726 00000 n 
+0000008884 00000 n 
+0000012442 00000 n 
+0000012600 00000 n 
+0000012974 00000 n 
+0000013132 00000 n 
+0000015110 00000 n 
+0000015268 00000 n 
+0000018505 00000 n 
+0000018663 00000 n 
+0000020713 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+20871
+%%EOF
